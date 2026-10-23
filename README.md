@@ -8,7 +8,7 @@ The default website is a shared archive for **Alperen Sümeroğlu and Mustafa**,
 
 Intended contributors: **Alperen Sümeroğlu & Mustafa Şenoğlu**. Display spelling was confirmed by the user; individual responsibilities and GitHub account identification remain under review.
 
-> Independent review draft; not cleared for publication. Microsoft affiliation, individual internship records and redistribution rights require confirmation. No official endorsement or measured production improvement is claimed.
+> Both contributors approved publication of this static portfolio on 23 October 2026. Program participation and certificate identities were confirmed by the contributors; issuer authentication, individual internship dates and module-level ownership have not been independently verified. No official endorsement or measured production improvement is claimed.
 
 [Technical work](docs/index.md) · [Daily journal](docs/timeline.md) · [Project report](docs/project.md)
 

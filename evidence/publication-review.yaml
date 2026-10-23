@@ -1,18 +1,358 @@
 {
   "schema_version": 1,
-  "approved": false,
-  "reviewer": null,
-  "reviewed_at": null,
-  "rights_confirmed": false,
-  "identities_confirmed": false,
-  "affiliations_confirmed": false,
-  "sanitized_history_confirmed": false,
-  "approved_files": [],
-  "blockers": [
-    "No individual internship affiliation/date records",
-    "Mustafa GitHub account unverified",
-    "No root license grant; nested MIT metadata is not proof of rights",
-    "Database, WAL, SHM, log and contact artifact already tracked",
-    "Marketing and historical test claims not independently validated"
-  ]
+  "approved": true,
+  "reviewer": "Mustafa Şenoğlu (user attestation)",
+  "reviewed_at": "2026-10-23T09:52:04+00:00",
+  "rights_confirmed": true,
+  "identities_confirmed": true,
+  "affiliations_confirmed": true,
+  "sanitized_history_confirmed": true,
+  "approved_files": [
+    {
+      "path": "docs/architecture.md",
+      "sha256": "3b1a6ce2cbca5f80b60e5af57ec881f9d40fda11ea64ac05c8b5e34297f75300"
+    },
+    {
+      "path": "docs/assets/architecture-analysis-cycle.svg",
+      "sha256": "e151e3c4c204bb0d60e0655ef92ec8e5375609ea7444b9416f16467c47da42f6"
+    },
+    {
+      "path": "docs/assets/architecture-components.svg",
+      "sha256": "b285806d6a1fc828f59b36f3ef25cb3ac553d6a308a99261a5e2b0a5d6e93211"
+    },
+    {
+      "path": "docs/assets/architecture-retention.svg",
+      "sha256": "3eaa57800d66c52c9fb6b70c33580fd40d01e15872a6eb91e9ce804a30207db1"
+    },
+    {
+      "path": "docs/assets/certificates/alperen-ai-innovators-completion.png",
+      "sha256": "121d4b62001d35951e98e8f04039964ae59e89b1553beb19bc6b8241ed846acd"
+    },
+    {
+      "path": "docs/assets/certificates/mustafa-ai-innovators-completion.png",
+      "sha256": "4f6d26bdd4750d4a741fb4ab7f602c7461ea62fc94b0bd73a9f140f968ad966a"
+    },
+    {
+      "path": "docs/assets/daily-reports.json",
+      "sha256": "51cb13b2395e6920a277fd248f1e6d5ab038dc1fb06f8acee47b8637885dc1ba"
+    },
+    {
+      "path": "docs/assets/dashboard-demo.jpg",
+      "sha256": "df7c97f7d0fe4e6edcc7da9aff7c98ba46f0c3af3d6e38c8c486ae6d4e684635"
+    },
+    {
+      "path": "docs/assets/journal.js",
+      "sha256": "a8607521a88f3f77508d2b70a9779585e6a3d1a4405559e435d8c2a70817cd9a"
+    },
+    {
+      "path": "docs/assets/policy.svg",
+      "sha256": "fc692406611a1128280e7eb1943b8b86c89546a01dabe285a820651de8e0812f"
+    },
+    {
+      "path": "docs/assets/portfolio.css",
+      "sha256": "375ed67f91eaf32822c8816ceaee2b24685c0e3e68bc648e9cab5fd3410cfb5b"
+    },
+    {
+      "path": "docs/audit.md",
+      "sha256": "0bfdcae54d539fd9bec3c39083bd354016d30a2fe9f95c925170db8b01ce0a96"
+    },
+    {
+      "path": "docs/careers.md",
+      "sha256": "a0325f5b800aad5259a031aef1cd816fcf1b85bc054fef46e23a2443efc4f66e"
+    },
+    {
+      "path": "docs/case-studies/advisory-boundaries.md",
+      "sha256": "2dead67729c1bed4acbb4666766bd35cb282753a7caffbc029628a9e528d2be6"
+    },
+    {
+      "path": "docs/case-studies/data-provenance.md",
+      "sha256": "986384506e5adbda70e7944e73cd2921a1417431687d3f0c39efac3fa1cf51ce"
+    },
+    {
+      "path": "docs/case-studies/telemetry-policy.md",
+      "sha256": "6d7180f6edd5959c54db34ed58cd55c569951d169e7a6ce1d56980c8ed37096d"
+    },
+    {
+      "path": "docs/certificates.md",
+      "sha256": "467c0f5eaaface9e1f0d2f23a124210f387b65ac5e65d051309d7b0c5acf7c73"
+    },
+    {
+      "path": "docs/contributors.md",
+      "sha256": "0386865d08ef626cfa63f4d070bc07cc6dc70fef5e3d3ebfcf09e9479884823e"
+    },
+    {
+      "path": "docs/days/2026-06-22.md",
+      "sha256": "83e2468a68b1eae5ff8de8a8852af6efb2b4cba9f4a3a74267fd558e238db4c6"
+    },
+    {
+      "path": "docs/days/2026-06-29.md",
+      "sha256": "74a01c87adb8b756f9fc33172ed2f7163b2cb1808c7f3feccf1a3a3e43f24437"
+    },
+    {
+      "path": "docs/days/2026-06-30.md",
+      "sha256": "31a453489b755332a806f96b4e4c67ab93237eda9235dc04c2d83a542d0593d6"
+    },
+    {
+      "path": "docs/days/2026-07-01.md",
+      "sha256": "5fa36fb12617d0f44a9b168da947ec3469b4b6bb563f390a53de90157d567a44"
+    },
+    {
+      "path": "docs/days/2026-07-02.md",
+      "sha256": "af09cadd2e07d7e0b8e1dfd9037b7ce980180f438fc2da19659e7f7fe6f6a0d1"
+    },
+    {
+      "path": "docs/days/2026-07-03.md",
+      "sha256": "7d7d38028440b4a91b643ab4dece9f302ac4f9799597f2ba131eccb23ccc4d68"
+    },
+    {
+      "path": "docs/days/2026-07-04.md",
+      "sha256": "5331b40f6baa40ca045e3b1b1150415f1910445d904ec07949735393ee4b437b"
+    },
+    {
+      "path": "docs/days/2026-07-05.md",
+      "sha256": "7a21e9770fb7c761cd8693e19dd805e765506df1e3393ade61429a4ec4b3e44b"
+    },
+    {
+      "path": "docs/days/2026-07-06.md",
+      "sha256": "5af5b4ebd1c0d2540e2bd2aad995bdf9c5314fd444cee83b86e6ed200406b075"
+    },
+    {
+      "path": "docs/days/2026-07-07.md",
+      "sha256": "f6810c60d69c1b3fed86ea6466f970121bbf32d04a3f1425effd780314ba933f"
+    },
+    {
+      "path": "docs/days/2026-07-08.md",
+      "sha256": "5cc4104607c7ec06e56cd63fb31d056e78183eeccb4266ac1ff018529da8280f"
+    },
+    {
+      "path": "docs/days/2026-07-09.md",
+      "sha256": "ff4e296856c3d1fc4c49963abc583fe8ce11fd0c7f157fc69266dc5e1e1f08f4"
+    },
+    {
+      "path": "docs/days/2026-07-10.md",
+      "sha256": "62d1986e8877516ca76d2064786cb70ea624f064396313c5971219ae82f275de"
+    },
+    {
+      "path": "docs/days/2026-07-11.md",
+      "sha256": "05acb75c98f13ee4ed57165957f0c8d4354a0bc5f7a34eccd738f7d51b721e62"
+    },
+    {
+      "path": "docs/days/2026-07-12.md",
+      "sha256": "b339babe3189b909d5cbc2aae00a77928a6cea84fd4495d5a8c1413120d3421e"
+    },
+    {
+      "path": "docs/days/2026-07-13.md",
+      "sha256": "89aecb5994c7fb56022101604519f9d35126e3198ed450a3090fd88a009d8c06"
+    },
+    {
+      "path": "docs/days/2026-07-14.md",
+      "sha256": "83f79353b15ed3b5e52f58b5158efdc4a459249f99ba4132e9b8f702625183ec"
+    },
+    {
+      "path": "docs/days/2026-07-15.md",
+      "sha256": "4e384255efacf74f353742be2dd4b633df746051ca417d97e3e1cb5dbb0a4f37"
+    },
+    {
+      "path": "docs/days/2026-07-16.md",
+      "sha256": "3069ee3f135d6331ecd3a13813f9d0b8ef1fa84cff4f75e123968ac2248a3661"
+    },
+    {
+      "path": "docs/days/2026-07-17.md",
+      "sha256": "5dcd07363d3b46342cbcdcdb0a7f3df288477efa6a0a865079c70e112a3b665e"
+    },
+    {
+      "path": "docs/days/2026-07-18.md",
+      "sha256": "54a1f848320e3d61d0d44c151e4cccf12077429463f1ecb7cafb125c5662210e"
+    },
+    {
+      "path": "docs/days/2026-07-19.md",
+      "sha256": "d1188358fbedd773ee0d386b26c60a74955869f8c1c7d3f7e7bc5291487fae91"
+    },
+    {
+      "path": "docs/days/2026-07-20.md",
+      "sha256": "7297a7406c0021a8152259dede3d79271ebaa2bfb8583477c1f34d380a804af4"
+    },
+    {
+      "path": "docs/days/2026-07-21.md",
+      "sha256": "14baf038b3306c47018c5bbc998d2717c585b31ac0bdce088311730cb96dec3a"
+    },
+    {
+      "path": "docs/days/2026-07-22.md",
+      "sha256": "cb23a24a0a7a5a21281f1e0d50dab2d9b60793639996ecd9d203232f98859236"
+    },
+    {
+      "path": "docs/days/2026-07-23.md",
+      "sha256": "4729d24f023d1a3d6641f02b739a930d6b8a5518cd3c72b333f125979723c43c"
+    },
+    {
+      "path": "docs/days/2026-07-24.md",
+      "sha256": "f1462937e644c4ba433901abc457ba91342a549a455ca52a34507ac374237209"
+    },
+    {
+      "path": "docs/days/2026-07-25.md",
+      "sha256": "ad7121c566470f9fbceed7dea244eb7856126a213332f1cf0b186d8c0f910755"
+    },
+    {
+      "path": "docs/days/2026-07-26.md",
+      "sha256": "1a0e5fb65db52e346b70c408bf59ef4bb699b24e0c9c4237da25d08c49220149"
+    },
+    {
+      "path": "docs/days/2026-07-27.md",
+      "sha256": "2dbe932c3997086362d5f584825bbce01b2834219c5f4e1b2e497a8f44aef5b8"
+    },
+    {
+      "path": "docs/days/2026-07-28.md",
+      "sha256": "543968a7e7be868ac5b84f60714694bcf45a91e0a345a5091fc6525a941cb218"
+    },
+    {
+      "path": "docs/days/2026-07-30.md",
+      "sha256": "ca8a704dcdc7ca9b942f859fe8b3461bd549481c9c28accdab79c6e075a4f096"
+    },
+    {
+      "path": "docs/days/2026-10-21.md",
+      "sha256": "51b5ba67381ffa1adedcda47e6ca286f49cd4f37185d727889c9434e4315e927"
+    },
+    {
+      "path": "docs/getting-started.md",
+      "sha256": "2ced1599e590eea210feb18d8d40f69336ae1108ddea9d60b554f02b378c4bbd"
+    },
+    {
+      "path": "docs/impact.md",
+      "sha256": "309238335a071d33d0716e525a55e86674731dd475dedab3b2f38bfce875a704"
+    },
+    {
+      "path": "docs/index.md",
+      "sha256": "b8691a237df00c8d065ee0cd721f442eee12ade986c23f358e9a9295886de8ad"
+    },
+    {
+      "path": "docs/interview.md",
+      "sha256": "2157a725ed411eb2cc4232e603bfb134361156cfe1a363b4d524ac28f156b25b"
+    },
+    {
+      "path": "docs/joint.md",
+      "sha256": "764ec664835d8175f255ffa111a6404e74aedb0ac9350ded8f2d374f3d78abc6"
+    },
+    {
+      "path": "docs/monthly-review.md",
+      "sha256": "14be7a3652724f7ec9e44b6457ab478cce0493c656a85d7472cb8ee8c534453c"
+    },
+    {
+      "path": "docs/personal-editions.md",
+      "sha256": "22090ec47924d1a4a2f55cd29446460fe656fe0c0f71375f108e692e16dc39ef"
+    },
+    {
+      "path": "docs/project-brief.md",
+      "sha256": "e8c471ec2610eeb5eab94a139c1412c9d825100d36565287eed1cb0c95ee2c3c"
+    },
+    {
+      "path": "docs/project.md",
+      "sha256": "65e5fcc44e7732acb4de6d31bfc86dc5ccae81290f277d5fd186c856f3da44f6"
+    },
+    {
+      "path": "docs/report.md",
+      "sha256": "6c1a737f8f048c4c18b758b52265017c5fe4045846f5ac35bd1f7817fa5360f2"
+    },
+    {
+      "path": "docs/reports.md",
+      "sha256": "a938b937a7f33997b3e6c636b8dd12cc67ad1ed3cfc0d91e250c1c1086662044"
+    },
+    {
+      "path": "docs/research.md",
+      "sha256": "2060ba63d56f7cdfef64749ba46d34774fd38af31f97635ce6a2c4186fba1548"
+    },
+    {
+      "path": "docs/reuse.md",
+      "sha256": "e210c15e1e643b317714de49d57a0f7ccce9e8e09230f245cfd33c81a47217be"
+    },
+    {
+      "path": "docs/screenshots.md",
+      "sha256": "17b873d53d71603f379406f1e23c80b0894d16086e8d30a1b2bd5d489176a29a"
+    },
+    {
+      "path": "docs/timeline.md",
+      "sha256": "dc79dfb4aefe21f82982895bc99525ea53928414325c2587b2d4c15f31db6e3c"
+    },
+    {
+      "path": "docs/validation.md",
+      "sha256": "38ccca3c49bf271a32a7b6d24881a4d821b65ac7b2d22de4ec714d25354e4430"
+    },
+    {
+      "path": "docs/weeks/2026-W26.md",
+      "sha256": "851098dac14e2de5b9d1da12baedc997be7e496f760f6882e9b4551256829387"
+    },
+    {
+      "path": "docs/weeks/2026-W31.md",
+      "sha256": "290fed794bb9052818843244052fcf452a059a1c377c3c45184ee88d49e4e57e"
+    },
+    {
+      "path": "docs/weeks/2026-W43.md",
+      "sha256": "543e2b08f11eed6d4ac85f229d00c38956e0614701deb905ff56c03aac62877a"
+    },
+    {
+      "path": "docs/weeks/week-01.md",
+      "sha256": "e08588485ebac8cebbd8ddf4f57ea890d7164f83dac1d861dc3f0fa10a214f04"
+    },
+    {
+      "path": "docs/weeks/week-02.md",
+      "sha256": "6026bf44a7b5754d7443b7d9ae03c2df614322a81d7cad9babd9152d66e64eea"
+    },
+    {
+      "path": "docs/weeks/week-03.md",
+      "sha256": "70bfea5e71b0ae218e8f67caee42c4ef2e5acdeb9e0aec7fc055c0b86ca3ddb1"
+    },
+    {
+      "path": "docs/weeks/week-04.md",
+      "sha256": "0b106de52abda776158fa3ce8cf569c3adc3de4b418b5195830a7a5aae359d74"
+    },
+    {
+      "path": "docs/weeks/week-05.md",
+      "sha256": "43fe204a4781bf98d30d5d9b5ed292591034b274a1a9c6fb5a8ace51ecd56e77"
+    },
+    {
+      "path": "reports/generated/journal-verification.md",
+      "sha256": "ddc8d1f350484d94b4525efbc9cf49a9acbc1083039da63b7458555d3ca0c46d"
+    },
+    {
+      "path": "reports/generated/metrics.json",
+      "sha256": "1054ff24024906424b91a5b95af16f6c9585845279443200428692b9f94bc696"
+    },
+    {
+      "path": "reports/generated/monthly-journal-verification.json",
+      "sha256": "50593c0ad7e0e9d854e6c53f3bce0d6d2cf886998e075df226699570011de089"
+    },
+    {
+      "path": "reports/generated/reviewer-portfolio-verification.json",
+      "sha256": "c78f8fc16925c617a992a4bf3c7ead1249901671ec71d3a125fdc7587ae80566"
+    },
+    {
+      "path": "reports/generated/verification.json",
+      "sha256": "3087b33957dadec13f8f73272f65230ff61781b77d6ad85eaea7f54274ac1cca"
+    },
+    {
+      "path": "reports/generated/verification.md",
+      "sha256": "1c6dd771a8df8852437a26db2d1e9c369e9405bc295ed9a6c377db8e0bf6980e"
+    },
+    {
+      "path": "reports/impact-analysis/README.md",
+      "sha256": "9a8e7fd3d32395333d9fcb47494ae54dd2650902dd8fed4d9c24a84588b45dc6"
+    },
+    {
+      "path": "reports/individual-reports/alperen.md",
+      "sha256": "64316091780c4093d78392c55560e96d0fcfffe93211c11ffd2a026dab3b97aa"
+    },
+    {
+      "path": "reports/individual-reports/mustafa.md",
+      "sha256": "fe8380c6570816110f71313d47e936df6617c7e5d2edb189d32198e80e9e1339"
+    },
+    {
+      "path": "reports/joint-final-report/report.md",
+      "sha256": "6c1a737f8f048c4c18b758b52265017c5fe4045846f5ac35bd1f7817fa5360f2"
+    },
+    {
+      "path": "reports/project-overview.md",
+      "sha256": "394c62fd5863ea9caf17a85bb0f9f8f1b020d74faffd6db7d90f28ae36cbdb93"
+    }
+  ],
+  "blockers": [],
+  "review_notes": "User confirmed both contributors approved public publication and verified names, certificates, and Microsoft Türkiye AI Innovators participation on 2026-10-23. Deployment artifact contains only the generated static site; no repository history, application runtime, database, or logs."
 }

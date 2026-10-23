@@ -1,0 +1,19 @@
+{
+  "verified_at": "2026-10-23T05:20:21.808191+00:00",
+  "scope": "Sanitized private-upload checkout; post-internship local verification",
+  "python": "3.12.14",
+  "portfolio_tests": {
+    "passed": 41
+  },
+  "application_tests": {
+    "passed": 161
+  },
+  "strict_mkdocs_build": "passed",
+  "curated_local_links": "passed",
+  "targeted_secret_pattern_scan": {
+    "recognized_matches": 0,
+    "not_a_full_history_audit": true
+  },
+  "original_git_history_included": false,
+  "public_deployment_performed": false
+}

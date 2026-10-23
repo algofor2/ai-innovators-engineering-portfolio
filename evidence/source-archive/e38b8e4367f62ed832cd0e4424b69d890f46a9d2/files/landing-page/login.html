@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — SmartScale.AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body style="min-height: 100vh; display: flex; flex-direction: column;">
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#logo-grad)" stroke-width="2.5"/><path d="M2 17L12 22L22 17" stroke="url(#logo-grad)" stroke-width="2.5"/><path d="M2 12L12 17L22 12" stroke="url(#logo-grad)" stroke-width="2.5"/><defs><linearGradient id="logo-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#2563EB"/><stop offset="1" stop-color="#0EA5E9"/></linearGradient></defs></svg>
+        </div>
+        <span class="brand-name">SmartScale<span class="gradient-text">.AI</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="docs.html">Docs</a>
+        <a href="api.html">API</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Sales</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-tertiary">Sign In</a>
+        <a href="contact.html" class="btn btn-primary">Start Free Trial</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Login Form -->
+  <main class="page-main container" style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 120px 24px 60px;">
+    <div class="light-card" style="width: 100%; max-width: 440px; padding: 40px; text-align: center;">
+      <h2 style="font-size: 1.8rem; margin-bottom: 8px;">Welcome Back</h2>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 28px;">Sign in to your SmartScale.AI Autonomous Dashboard</p>
+      
+      <form id="standalone-login-form" class="lead-form">
+        <div class="form-group">
+          <label for="username">Username / Email</label>
+          <input type="text" id="username" required value="admin" />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" required value="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" style="margin-top: 8px;">
+          <span>Sign In to Dashboard</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        </button>
+      </form>
+      <p style="color: var(--text-sub); font-size: 0.8rem; margin-top: 20px;">Protected by 256-bit TLS encryption & Basic Auth.</p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <span class="brand-name">SmartScale<span class="gradient-text">.AI</span></span>
+        <p>Autonomous Cloud Resource Optimization & Resilient Infrastructure Agent.</p>
+        <p class="copyright">&copy; 2026 SmartScale.AI Inc. All rights reserved.</p>
+      </div>
+      <div class="footer-links">
+        <div class="link-group">
+          <h4>Product</h4>
+          <a href="index.html#features">Features</a>
+          <a href="index.html#pricing">Pricing</a>
+          <a href="index.html#roi-calculator">ROI Calculator</a>
+        </div>
+        <div class="link-group">
+          <h4>Resources</h4>
+          <a href="docs.html">Documentation</a>
+          <a href="api.html">API Reference</a>
+          <a href="security.html">Security Overview</a>
+        </div>
+        <div class="link-group">
+          <h4>Company</h4>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact Sales</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('standalone-login-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Authentication successful! Connecting to Dashboard...');
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

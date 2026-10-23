@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "classification": "Retrospective source analysis; implementation dates and individual module ownership unverified",
+  "prepared_at": "2026-10-22",
+  "work": [
+    {
+      "id": "telemetry",
+      "title": "Host telemetry and buffered collection",
+      "technologies": "Python \u00b7 psutil \u00b7 threading",
+      "sources": [
+        "smartscale/collector/metrics_collector.py"
+      ],
+      "problem": "A resource decision needs a useful observation window rather than an isolated CPU reading.",
+      "implementation": "The collector samples CPU, memory, disk and network activity, buffers observations and produces a summary when the configured flush count is reached. The summary includes average and maximum usage and the latest top-process information. A callback connects collection to the rest of the service.",
+      "reasoning": "Buffering separates sampling frequency from database writes and downstream analysis. Shared summary access needs synchronization because collection runs in a background thread.",
+      "outcome": "A structured host-resource summary that can be persisted and inspected.",
+      "validation": "Check empty buffers, aggregate values, callback behavior and start/stop lifecycle.",
+      "test_source": "smartscale/tests/test_metrics_collector.py"
+    },
+    {
+      "id": "policy",
+      "title": "Threshold decisions and debounce",
+      "technologies": "Python \u00b7 deterministic state machine",
+      "sources": [
+        "smartscale/collector/noise_filter.py"
+      ],
+      "problem": "A temporary spike should not immediately become a capacity-change request.",
+      "implementation": "check_thresholds classifies observations as high, low or normal. High CPU or high RAM takes priority. Low CPU is considered only after that branch. get_action_required inspects the last configured number of classifications and emits scale_out, scale_in or no_action.",
+      "reasoning": "Consecutive observations make the trigger explainable. The scale-in branch checks CPU rather than requiring both CPU and RAM to be low; that asymmetry must remain visible in tests and documentation.",
+      "outcome": "An inspectable decision signal with explicit waiting behavior; no measured reduction in incidents is asserted.",
+      "validation": "Exercise exact threshold boundaries, insufficient history, mixed states and sustained high/low observations.",
+      "test_source": "smartscale/tests/test_noise_filter.py"
+    },
+    {
+      "id": "storage",
+      "title": "Metric history, aggregation and retention",
+      "technologies": "SQLite \u00b7 SQL \u00b7 Python",
+      "sources": [
+        "smartscale/database/db_manager.py"
+      ],
+      "problem": "Telemetry needs both recent detail and longer-term summaries without unlimited raw-history growth.",
+      "implementation": "The database layer stores raw observations, hourly and daily summaries, events and server metadata. Dedicated read functions feed the dashboard and advisory context. Retention routines manage the lifecycle of historical records.",
+      "reasoning": "A local relational store keeps deployment simple. Time-window boundaries, transaction behavior and server filtering matter when summaries and charts are compared.",
+      "outcome": "Queryable metric and event history supporting the dashboard and model context.",
+      "validation": "Use an isolated temporary database to check insertion, time filtering, aggregation and retention.",
+      "test_source": "smartscale/tests/test_db_manager.py"
+    },
+    {
+      "id": "advisory",
+      "title": "AI recommendation integration",
+      "technologies": "HTTP APIs \u00b7 Groq / OpenAI / Anthropic",
+      "sources": [
+        "smartscale/analyzer/ai_client.py",
+        "smartscale/analyzer/prompts.py"
+      ],
+      "problem": "A model recommendation must fit a system contract even when its provider is unavailable or returns malformed output.",
+      "implementation": "The prompt layer builds context from resource history, recent events and configured plans. The client selects a provider, applies local request controls and validates the returned recommendation fields. Failure and fallback paths keep provider errors distinct from valid advice.",
+      "reasoning": "Generated text needs parsing and validation before downstream use. A confidence field is a provider output, not an independently calibrated probability of correctness.",
+      "outcome": "A structured recommendation boundary that can be tested without calling a paid service.",
+      "validation": "Mock HTTP outcomes, malformed responses, throttling and fallback paths.",
+      "test_source": "smartscale/tests/test_integration.py"
+    },
+    {
+      "id": "dashboard",
+      "title": "Operator dashboard and API",
+      "technologies": "Flask \u00b7 React \u00b7 Vite \u00b7 Recharts",
+      "sources": [
+        "smartscale/dashboard/app.py",
+        "smartscale/dashboard/templates/index.html",
+        "smartscale/dashboard-ui/src/App.jsx"
+      ],
+      "problem": "Operators need to connect resource charts with events and recommendations in one view.",
+      "implementation": "The Flask implementation renders recent metrics and events and exposes JSON endpoints. The separate React interface uses reusable cards and Recharts time-series plots, polls metrics and events, and has an explicit demo fallback when API data is unavailable.",
+      "reasoning": "The repository contains two presentation implementations. Generated demo values must remain identifiable; a realistic chart is not a record of a live deployment.",
+      "outcome": "A visible interface for inspecting resource history, event severity and advisory context.",
+      "validation": "Check authenticated reads and JSON contracts using an isolated Flask test client; inspect React demo and API states separately.",
+      "test_source": "smartscale/tests/test_dashboard.py"
+    },
+    {
+      "id": "integration",
+      "title": "Notifications and cloud action boundary",
+      "technologies": "Telegram \u00b7 Slack \u00b7 Discord \u00b7 DigitalOcean",
+      "sources": [
+        "smartscale/main.py",
+        "smartscale/actions/vps_provider.py"
+      ],
+      "problem": "Recommendations need a delivery channel and a clear boundary before consequential infrastructure operations.",
+      "implementation": "The orchestration layer coordinates collection, scheduled analysis and notifications. Notification adapters deliver messages; the DigitalOcean adapter represents vertical plan-change actions and supports dry-run configuration.",
+      "reasoning": "The threshold policy uses scale_out/scale_in while the vertical adapter uses scale_up/scale_down. Integration needs an explicit mapping rather than treating these vocabularies as interchangeable.",
+      "outcome": "Separate components for observation, advice, delivery and action; live cloud execution is not demonstrated.",
+      "validation": "Mock notification delivery and cloud responses, including failures and dry-run paths.",
+      "test_source": "smartscale/tests/test_vps_provider.py"
+    }
+  ]
+}

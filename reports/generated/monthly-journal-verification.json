@@ -1,0 +1,41 @@
+{
+  "verified_at": "2026-10-22T07:50:44.762551+00:00",
+  "period": {
+    "schema_version": 1,
+    "start": "2026-06-29",
+    "end": "2026-07-28",
+    "calendar_days": 30,
+    "basis": "User-requested reporting window; not independent verification of either contributor\u2019s employment dates.",
+    "edited_at": "2026-10-22",
+    "language": "en"
+  },
+  "reporting_days": 30,
+  "weekly_reviews": 5,
+  "supporting_snapshots": 3,
+  "in_period_dated_activity_records": 0,
+  "portfolio_unit_tests": {
+    "tests": 17,
+    "failures": 0,
+    "skipped": 0
+  },
+  "strict_mkdocs_build": "passed",
+  "curated_local_links": "passed",
+  "browser_checks": [
+    "Default full-period calendar displays all thirty dates from 29 June to 28 July",
+    "English labels and default Day 01 on 29 June",
+    "June/July-only month navigation",
+    "Disabled dates before 29 June and after 28 July",
+    "Day 30 on 28 July opens the complete English daily report"
+  ],
+  "application_tests": "Not rerun: this revision changes portfolio documentation and generators; earlier 161-test execution remains timestamped separately.",
+  "publication": "Not performed; disclosure and contributor verification remain pending.",
+  "source_hashes": {
+    "scripts/generate_journals.py": "48c064b603964211d4cc4927d49aa8f4b389c7213568e9ee22aad4555fd3554a",
+    "docs/assets/journal.js": "9842f9a06016085c2558dfea8fbe5d9a3f88b18435cedc609ef12da0d432c6e8",
+    "tests/test_journals.py": "d47fed2c7a19b73a211e92dd67cd5a1ef811e570bb09fb4dafbf8c840fbacab4",
+    "evidence/reporting-period.json": "0ff5b9beae85584cdfad43252d0268b589d86c845c57c07c51ecd9274541c854",
+    "evidence/review-agenda.json": "4e5f48c7c29acd8042ebfe95a963c8b4087b0f7078035838dc3858ebfba458fa",
+    "evidence/daily-reports.json": "d0050f6c6868016889ec9882f48d217437399d5f28591b316aa5f1c693d20656"
+  },
+  "javascript_syntax_check": "passed (Node --check)"
+}

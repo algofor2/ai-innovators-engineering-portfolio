@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-10-23",
+  "documents": [
+    {
+      "contributor": "alperen",
+      "display_name": "Alperen Sümeroğlu",
+      "label": "Certificate of Completion",
+      "source_url": "https://www.linkedin.com/in/alperensumeroglu/overlay/Certifications/1590492335/treasury/?profileId=ACoAAEU1cY8BMxGpdyClea_cPLIsrRnRQwCnqfY",
+      "source_basis": "Link supplied directly by the user",
+      "access_status": "Original certificate image supplied by user; LinkedIn source may require sign-in",
+      "certificate_title": "AI Innovators Internship Program",
+      "issuer": "Microsoft Turkey",
+      "issue_date": "2026-08-17",
+      "verified": false,
+      "preview_image": "assets/certificates/alperen-ai-innovators-completion.png",
+      "preview_reuse_approved": true,
+      "program_period": "Summer 2026",
+      "certificate_recipient": "Alperen Sümeroğlu",
+      "preview_sha256": "121d4b62001d35951e98e8f04039964ae59e89b1553beb19bc6b8241ed846acd",
+      "content_inspected": true,
+      "content_basis": "Visual inspection of the original image supplied by the user on 23 October 2026"
+    },
+    {
+      "contributor": "mustafa",
+      "display_name": "Mustafa Şenoğlu",
+      "label": "Certificate of Completion",
+      "source_url": "https://www.linkedin.com/in/mustafasenoglu/overlay/Position/2973531074/treasury/?profileId=ACoAAE9hUQEBqb69Oce2Dp8g9o3U48jaf2l0CBA",
+      "source_basis": "Link supplied directly by the user; described as a certificate",
+      "access_status": "Original certificate image supplied by user; LinkedIn source may require sign-in",
+      "certificate_title": "AI Innovators Internship Program",
+      "issuer": "Microsoft Turkey",
+      "issue_date": "2026-08-17",
+      "verified": false,
+      "preview_image": "assets/certificates/mustafa-ai-innovators-completion.png",
+      "preview_reuse_approved": true,
+      "profile_url": "https://www.linkedin.com/in/mustafasenoglu/",
+      "name_source": "Corrected directly by the user on 23 October 2026",
+      "program_period": "Summer 2026",
+      "certificate_recipient": "Muhammet Mustafa Şenoğlu",
+      "preview_sha256": "4f6d26bdd4750d4a741fb4ab7f602c7461ea62fc94b0bd73a9f140f968ad966a",
+      "content_inspected": true,
+      "content_basis": "Visual inspection of the original image supplied by the user on 23 October 2026"
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "written_at": "2026-10-21",
+  "reports": [
+    {
+      "date": "2026-06-22",
+      "title": "Initial SmartScale system snapshot",
+      "kind": "retrospective",
+      "evidence": [
+        "E01"
+      ],
+      "commit": "3bd6e07525118083f0b5f864ba4c29cb3460dc3d",
+      "owner": "Git author: Mustafa Senoglu. Individual component implementation responsibilities are not independently confirmed.",
+      "summary": "The initial commit contains telemetry collection, storage, AI recommendations and notification components. This is a retrospective source review, not an original daily log.",
+      "tasks": [
+        {
+          "title": "Telemetry collection and buffering",
+          "problem": "A single CPU or memory sample offers limited context for resource decisions.",
+          "work": "The snapshot contains a psutil collector, sample buffer, summary generation and callback integration.",
+          "impact": "An inspectable path connects observations to storage and decision inputs; collection overhead was not measured.",
+          "files": [
+            "smartscale/collector/metrics_collector.py",
+            "smartscale/main.py"
+          ],
+          "limitation": "The snapshot does not establish that all components were authored or deployed on this date."
+        },
+        {
+          "title": "SQLite storage and retention",
+          "problem": "Resource observations need a persistent history and a retention strategy.",
+          "work": "Schema definitions, database operations and housekeeping routines are present.",
+          "impact": "The source provides a persistent model for observations and events; storage savings were not measured.",
+          "files": [
+            "smartscale/database/schema.sql",
+            "smartscale/database/db_manager.py",
+            "smartscale/housekeeping/cleanup_job.py"
+          ],
+          "limitation": "Operational database contents and logs remain excluded from the portfolio pending disclosure review."
+        },
+        {
+          "title": "AI advisory and notification boundaries",
+          "problem": "Model recommendations and consequential infrastructure actions require separate boundaries.",
+          "work": "Provider, notification and DigitalOcean action adapters are represented in the source.",
+          "impact": "Distinct modules make the recommendation-to-action path inspectable; live integration success was not measured.",
+          "files": [
+            "smartscale/analyzer/ai_client.py",
+            "smartscale/notifier/telegram_bot.py",
+            "smartscale/actions/vps_provider.py"
+          ],
+          "limitation": "Live API usage, production deployment and employer responsibilities are unverified."
+        },
+        {
+          "title": "Test infrastructure",
+          "problem": "Configuration, persistence and integration behavior should be testable.",
+          "work": "Pytest modules and shared fixtures exist in the initial snapshot.",
+          "impact": "Test source supports later reproduction; no contemporaneous execution output is supplied.",
+          "files": [
+            "smartscale/tests/conftest.py",
+            "smartscale/tests/test_integration.py",
+            "smartscale/tests/test_db_manager.py"
+          ],
+          "limitation": "Historical test totals and production-readiness statements are not validated results."
+        }
+      ],
+      "decisions": [
+        "Module boundaries are visible; the original author’s personal design reasoning is not recorded.",
+        "SQLite is implemented; no contemporaneous alternative-database evaluation is available."
+      ],
+      "tests": "No execution output from this date was supplied. Later test runs must not be attributed to this date.",
+      "metrics": "Production latency, cost, success rate and efficiency were not measured.",
+      "next": [
+        "Confirm task ownership with the contributors.",
+        "Attach non-sensitive original execution and environment records if available."
+      ]
+    },
+    {
+      "date": "2026-07-30",
+      "title": "Dashboard, trend analysis and scaling revision",
+      "kind": "retrospective",
+      "evidence": [
+        "E02"
+      ],
+      "commit": "e38b8e4367f62ed832cd0e4424b69d890f46a9d2",
+      "owner": "Git author: Mustafa Senoglu. Alperen’s responsibilities and joint task allocation remain unverified.",
+      "summary": "The second snapshot contains the React dashboard, trend-analysis module and backend revisions. A commit date does not establish that all tasks were performed in one day.",
+      "tasks": [
+        {
+          "title": "React dashboard and operational visibility",
+          "problem": "Metrics and events need an inspectable presentation layer.",
+          "work": "React/Vite assets and revisions to the Flask dashboard are present in this commit.",
+          "impact": "An interface implementation exists for displaying resource values and events; adoption and operational benefit were not measured.",
+          "files": [
+            "smartscale/dashboard-ui/src/App.jsx",
+            "smartscale/dashboard-ui/src/App.css",
+            "smartscale/dashboard/app.py"
+          ],
+          "limitation": "React initial and fallback values are synthetic; complete backend integration and real usage are not established."
+        },
+        {
+          "title": "Threshold and debounce policy",
+          "problem": "Transient observations should be distinguished from sustained resource pressure.",
+          "work": "The current filter uses CPU/RAM thresholds and consecutive-state debounce.",
+          "impact": "Decision logic is inspectable; false-alert reduction and optimization percentages were not measured.",
+          "files": [
+            "smartscale/collector/noise_filter.py",
+            "smartscale/collector/metrics_collector.py"
+          ],
+          "limitation": "The older z-score README differs from this implementation. Scale-in is CPU-based after the high-resource check."
+        },
+        {
+          "title": "Historical analysis with pandas",
+          "problem": "Resource history may need temporal aggregation and trend inspection.",
+          "work": "The commit contains a pandas trend-analysis module and database helpers.",
+          "impact": "Source exists for analyzing resource history; forecast accuracy was not measured.",
+          "files": [
+            "smartscale/analyzer/trend_analyzer.py",
+            "smartscale/database/db_manager.py"
+          ],
+          "limitation": "No evidence shows that forecasts controlled live infrastructure or improved predictions."
+        },
+        {
+          "title": "Synthetic data provenance",
+          "problem": "Demonstration charts can be mistaken for observed host telemetry.",
+          "work": "React mock values and a backend seed path are visible at this snapshot.",
+          "impact": "A provenance risk can be identified; later maintenance made Flask seeding opt-in.",
+          "files": [
+            "smartscale/dashboard-ui/src/App.jsx",
+            "smartscale/database/db_manager.py",
+            "smartscale/dashboard/app.py"
+          ],
+          "limitation": "This snapshot does not establish that synthetic and observed data were fully separated."
+        }
+      ],
+      "decisions": [
+        "Fixed thresholds are inspectable; their original experimental selection rationale is unavailable.",
+        "Fallback data permits an interface demonstration but requires explicit provenance labeling."
+      ],
+      "tests": "Test source changed; no independently verified execution log from this date was supplied.",
+      "metrics": "Latency improvement, cost savings, false-alert rate and forecast error were not measured.",
+      "next": [
+        "Review synthetic-data labels and isolated demo storage.",
+        "Confirm responsibilities and provide any original benchmark artifacts."
+      ]
+    },
+    {
+      "date": "2026-10-21",
+      "title": "Independent portfolio infrastructure and validation",
+      "kind": "post-internship",
+      "evidence": [
+        "evidence/post-internship-work.json",
+        "reports/generated/verification.json"
+      ],
+      "commit": null,
+      "owner": "Prepared with automation; no individual human ownership has been attested.",
+      "summary": "Post-internship evidence inventories, report automation, documentation and offline policy reproduction. These activities are not represented as internship accomplishments.",
+      "tasks": [
+        {
+          "title": "Evidence and claim validation",
+          "problem": "Source availability, individual responsibility and measured impact are different claims.",
+          "work": "Source inventories, contribution records, measurement checks and a publication gate were created.",
+          "impact": "Structural checks reject unsupported measured claims and unapproved publication.",
+          "files": [
+            "scripts/validate_evidence.py",
+            "evidence/claims.json",
+            "evidence/publication-review.yaml"
+          ],
+          "limitation": "Structural checks do not establish the truth of arbitrary prose; human review remains necessary."
+        },
+        {
+          "title": "Offline policy reproduction",
+          "problem": "Policy behavior should be reproducible without paid providers or infrastructure actions.",
+          "work": "Seeded synthetic CPU/RAM inputs, raw timing samples and JSON/CSV/Markdown/SVG exports were implemented.",
+          "impact": "A reproducible local experiment and source-policy equivalence check are available.",
+          "files": [
+            "scripts/run_benchmark.py",
+            "benchmarks/methodology.md",
+            "smartscale/tests/test_portfolio_policy.py"
+          ],
+          "limitation": "This is not a production workload, LLM inference or cloud-capacity benchmark; no improvement is claimed."
+        },
+        {
+          "title": "Demo writes and fallback diagnostics",
+          "problem": "Dashboard reads could silently seed synthetic rows, and local rate-limit fallback lacked a specific cause.",
+          "work": "Flask seeding became an explicit, default-off option; the local rate-limit fallback was clarified.",
+          "impact": "Default dashboard reads avoid demo writes; an added test exercises the opt-in boundary.",
+          "files": [
+            "smartscale/config.py",
+            "smartscale/dashboard/app.py",
+            "smartscale/analyzer/ai_client.py",
+            "smartscale/tests/test_dashboard.py"
+          ],
+          "limitation": "React synthetic fallback remains. End-to-end separation of all synthetic data is not claimed."
+        },
+        {
+          "title": "Reports, documentation and quality automation",
+          "problem": "The technical archive needs reproducible review artifacts.",
+          "work": "MkDocs, draft PDF generation, local verification and GitHub Actions definitions were prepared.",
+          "impact": "Local execution outcomes are recorded in a machine-readable verification artifact.",
+          "files": [
+            "scripts/generate_reports.py",
+            "scripts/verify.py",
+            "mkdocs.yml",
+            ".github/workflows/quality.yml"
+          ],
+          "limitation": "Hosted Actions and publication were not executed. Rights and contributor checks still block release."
+        }
+      ],
+      "decisions": [
+        "Keep commit share separate from engineering ownership.",
+        "Do not invent activities for dates without evidence.",
+        "Keep generated PDFs and the site as local review drafts."
+      ],
+      "tests": "Execution outcomes are read from reports/generated/verification.json and retain their original execution timestamp.",
+      "metrics": "Synthetic local measurements exist; production performance and personal impact remain unmeasured.",
+      "next": [
+        "Confirm contributor identities, internship records and responsibilities.",
+        "Complete rights, operational-file and Git-history disclosure review."
+      ]
+    }
+  ]
+}

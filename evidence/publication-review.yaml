@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "approved": false,
+  "reviewer": null,
+  "reviewed_at": null,
+  "rights_confirmed": false,
+  "identities_confirmed": false,
+  "affiliations_confirmed": false,
+  "sanitized_history_confirmed": false,
+  "approved_files": [],
+  "blockers": [
+    "No individual internship affiliation/date records",
+    "Mustafa GitHub account unverified",
+    "No root license grant; nested MIT metadata is not proof of rights",
+    "Database, WAL, SHM, log and contact artifact already tracked",
+    "Marketing and historical test claims not independently validated"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "verified_at": "2026-10-22T12:01:07.981436+00:00",
+  "portfolio_tests": {
+    "tests": 22,
+    "failures": 0,
+    "skipped": 0
+  },
+  "strict_mkdocs_build": "passed",
+  "curated_local_links": "passed",
+  "portable_archive_cli": "passed with an explicitly labeled three-day fixture in temporary storage",
+  "browser_review": "Overview hero and primary case-study navigation inspected",
+  "application_tests": "Not rerun; no application implementation changed in this presentation revision.",
+  "publication": "Not performed; contributor attribution and disclosure clearance remain pending.",
+  "source_hashes": {
+    "portfolio/profile.json": "cd98ed89e79340a9108ea4fd18d1aa629d22df89a26113518bdf3d37ad651b5a",
+    "scripts/generate_portfolio.py": "297d705791cdef067e228216d97170581651f932eb08c1c329252dfc4c7c4eac",
+    "scripts/new_internship.py": "d729d0011ed45caaa4d332769d405cc0db470159fb07594d484255b0ea89800a",
+    "templates/internship/archive.py": "35b41e724e8beffea7a2149bc4e293df6e0b3cd5d84feb23ddde839aef38d63e",
+    "tests/test_reusable_portfolio.py": "7e1789a6cc2229dc6801c34ccd1bfca2fc22031d7391dcea83a60aff0dba2dd0"
+  }
+}

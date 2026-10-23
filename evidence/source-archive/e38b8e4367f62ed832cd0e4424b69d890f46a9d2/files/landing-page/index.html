@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartScale.AI — Autonomous Cloud Infrastructure Scaling & Optimization</title>
+  <meta name="description" content="Eliminate cloud over-provisioning and prevent downtime with SmartScale.AI. Real-time metrics, LLM-powered recommendations, and 1-tap Telegram auto-scaling." />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#logo-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 17L12 22L22 17" stroke="url(#logo-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 12L12 17L22 12" stroke="url(#logo-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="logo-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#2563EB"/>
+                <stop offset="1" stop-color="#0EA5E9"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="brand-name">SmartScale<span class="gradient-text">.AI</span></span>
+        <span class="badge-exp">2026 Enterprise</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="index.html#features">Features</a>
+        <a href="docs.html">Docs</a>
+        <a href="api.html">API</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Sales</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="contact.html" class="btn btn-primary">Start Free Trial</a>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          <span>Next-Gen Autonomous Cloud Ops</span>
+        </div>
+        <h1 class="hero-title">
+          Stop Paying for Idle Cloud VPS. <br />
+          <span class="gradient-text">Auto-Scale with AI Precision.</span>
+        </h1>
+        <p class="hero-subtitle">
+          SmartScale.AI monitors your server metrics every 10 seconds, filters noise using advanced Z-Score debouncing, and recommends or executes DigitalOcean/AWS resizing via 1-tap Telegram approvals.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="contact.html" class="btn btn-primary btn-lg">
+            <span>Deploy Free Trial in 5 Mins</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="docs.html" class="btn btn-secondary btn-lg">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>Explore Documentation</span>
+          </a>
+        </div>
+
+        <div class="hero-trust-metrics">
+          <div class="metric-item">
+            <span class="metric-val">$1.2M+</span>
+            <span class="metric-lbl">Cloud Spend Saved</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-item">
+            <span class="metric-val">10,000+</span>
+            <span class="metric-lbl">Servers Managed</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-item">
+            <span class="metric-val">99.99%</span>
+            <span class="metric-lbl">Zero-Downtime SLA</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Mockup / UI Card -->
+      <div class="hero-preview-container">
+        <div class="light-card preview-card">
+          <div class="preview-header">
+            <div class="traffic-lights">
+              <span class="red"></span><span class="yellow"></span><span class="green"></span>
+            </div>
+            <div class="preview-title">SmartScale.AI Engine — Node #node-us-east-4</div>
+            <span class="status-chip live"><span class="dot"></span> LIVE MONITORED</span>
+          </div>
+
+          <div class="preview-body">
+            <!-- Simulated Metric Gauges -->
+            <div class="metrics-row">
+              <div class="metric-box">
+                <div class="metric-box-title">CPU Utilization</div>
+                <div class="metric-box-val high">88.4%</div>
+                <div class="metric-bar"><div class="metric-fill high" style="width: 88.4%;"></div></div>
+                <div class="metric-sub">Z-Score: +2.8 (Anomaly)</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-box-title">RAM Usage</div>
+                <div class="metric-box-val warn">79.1%</div>
+                <div class="metric-bar"><div class="metric-fill warn" style="width: 79.1%;"></div></div>
+                <div class="metric-sub">7.9 GB / 10 GB</div>
+              </div>
+            </div>
+
+            <!-- Simulated AI Decision Telegram Notification -->
+            <div class="telegram-sim-box">
+              <div class="tg-header">
+                <div class="tg-avatar">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+                </div>
+                <div class="tg-info">
+                  <span class="tg-name">SmartScale.AI Bot</span>
+                  <span class="tg-time">Just Now</span>
+                </div>
+              </div>
+              <div class="tg-msg">
+                <strong>🖥 SmartScale.AI — Capacity Alert</strong><br/>
+                <em>Node: prod-api-cluster-01 (1vCPU / 1GB)</em><br/><br/>
+                ⚡ <strong>AI Recommendation:</strong> <code>scale_up</code><br/>
+                🎯 <strong>Suggested Plan:</strong> <code>2vCPU / 2GB ($12/mo)</code><br/>
+                💡 <strong>Reasoning:</strong> CPU sustained 88%+ for 3 consecutive buffer cycles. Traffic pattern indicates sustained API workload.<br/>
+                💰 <strong>Cost Impact:</strong> +$0.20/day
+              </div>
+              <div class="tg-buttons">
+                <button class="tg-btn approve" id="sim-approve">✅ Approve Resize</button>
+                <button class="tg-btn reject" id="sim-reject">❌ Reject</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Proof Logos -->
+  <section class="social-proof-section">
+    <div class="container">
+      <p class="proof-label">TRUSTED BY DEVOPS & INFRASTRUCTURE LEADERS WORLDWIDE</p>
+      <div class="logos-grid">
+        <div class="logo-item">DigitalOcean</div>
+        <div class="logo-item">AWS EC2</div>
+        <div class="logo-item">Hetzner Cloud</div>
+        <div class="logo-item">Linode / Akamai</div>
+        <div class="logo-item">Vultr</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us Section ("Biz Kimiz") -->
+  <section id="about-us" class="about-section">
+    <div class="container">
+      <div class="about-card light-card">
+        <div class="about-grid">
+          <div class="about-text">
+            <span class="section-tag">WHO WE ARE</span>
+            <h2 class="section-title">Next-Generation Autonomous Infrastructure</h2>
+            <p class="about-desc">
+              Founded in 2026, <strong>SmartScale.AI Inc.</strong> was born out of a simple frustration: traditional cloud monitoring tools send noisy alerts, but force engineers to manually resize servers during peak outage panics.
+            </p>
+            <p class="about-desc">
+              Our mission is simple: eliminate cloud waste and eradicate downtime through context-aware artificial intelligence. Today, SmartScale.AI protects over 10,000+ VPS instances across 45 countries, managing millions of compute hours with zero unplanned outages.
+            </p>
+            <div class="about-stats">
+              <div class="stat-box">
+                <span class="stat-num">Est. 2026</span>
+                <span class="stat-lbl">Next-Gen Architecture</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num">45+ Countries</span>
+                <span class="stat-lbl">Global Footprint</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num">99.999%</span>
+                <span class="stat-lbl">Uptime SLA</span>
+              </div>
+            </div>
+          </div>
+          <div class="about-visual">
+            <div class="visual-badge">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <h3>ISO 27001 Certified</h3>
+              <p>Bank-grade encryption, SOC-2 compliance, and 24/7 dedicated SOC support.</p>
+              <a href="about.html" class="btn btn-secondary" style="margin-top: 16px; display: inline-block;">Read More About Us &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Features Grid -->
+  <section id="features" class="features-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">ENGINEERED FOR EXCELLENCE</span>
+        <h2 class="section-title">Everything You Need for Zero-Downtime Scaling</h2>
+        <p class="section-desc">
+          Built over 10+ years of infrastructure expertise. Replace crude legacy thresholds with context-aware LLM decision making.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="light-card feature-card">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <h3>AI Reasoning Engine</h3>
+          <p>Multi-provider fallback across Groq, OpenAI GPT-4o, and Claude. Evaluates process lists before suggesting actions to prevent false scaling from batch jobs.</p>
+        </div>
+
+        <div class="light-card feature-card">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3>10s High-Freq Telemetry</h3>
+          <p>Collects CPU average/max, RAM, Disk I/O MB/s, and Network throughput. Includes Z-score anomaly detection and rolling debouncing.</p>
+        </div>
+
+        <div class="light-card feature-card">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>ChatOps 1-Tap Execution</h3>
+          <p>Approve infrastructure resizes instantly from Telegram, Slack, or Discord without logging into complex cloud provider dashboards.</p>
+        </div>
+
+        <div class="light-card feature-card">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h3>Sanitized Security & Audit</h3>
+          <p>Built-in log sanitizer masks all API keys and secrets automatically. Bank-grade Basic Auth, timing-attack protection, and complete audit logs.</p>
+        </div>
+
+        <div class="light-card feature-card">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+          </div>
+          <h3>Safe Power-Off Resizing</h3>
+          <p>DigitalOcean droplets are gracefully shut down, resized, and powered back on automatically with rollback mechanisms if status checks fail.</p>
+        </div>
+
+        <div class="light-card feature-card">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <h3>Automated Data Compaction</h3>
+          <p>Raw 10s metrics roll into hourly summaries after 48h, and daily summaries after 90 days. Keeps SQLite databases lean and ultra-fast.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive ROI Calculator Section -->
+  <section id="roi-calculator" class="roi-section">
+    <div class="container">
+      <div class="light-card roi-card">
+        <div class="roi-header">
+          <h2>Calculate Your Estimated Cloud Savings</h2>
+          <p>See how much SmartScale.AI can trim from your monthly VPS bill by eliminating idle capacity.</p>
+        </div>
+
+        <div class="roi-body">
+          <div class="roi-controls">
+            <div class="control-group">
+              <label for="server-count">Number of Active VPS Instances: <span id="server-count-val" class="highlight">15</span></label>
+              <input type="range" id="server-count" min="1" max="100" value="15" />
+            </div>
+
+            <div class="control-group">
+              <label for="avg-cost">Average Monthly Cost per VPS ($): <span id="avg-cost-val" class="highlight">$48</span></label>
+              <input type="range" id="avg-cost" min="10" max="300" value="48" step="2" />
+            </div>
+          </div>
+
+          <div class="roi-results">
+            <div class="result-box">
+              <span class="result-label">Current Monthly Spend</span>
+              <span class="result-value" id="current-spend">$720</span>
+            </div>
+            <div class="result-box glow-box">
+              <span class="result-label">Estimated Monthly Savings (40%)</span>
+              <span class="result-value green" id="estimated-savings">$288 / mo</span>
+            </div>
+            <div class="result-box">
+              <span class="result-label">Annual Spend Reduced</span>
+              <span class="result-value gradient-text" id="annual-savings">$3,456 / yr</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section id="how-it-works" class="how-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">SIMPLICITY IN ACTION</span>
+        <h2 class="section-title">Deploy in 3 Simple Steps</h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card light-card">
+          <div class="step-num">01</div>
+          <h3>Install Agent</h3>
+          <p>Run our lightweight agent on your VPS or Docker container with a single curl command. Takes under 60 seconds.</p>
+          <pre class="code-box"><code>curl -sSL https://get.smartscale.ai | bash</code></pre>
+        </div>
+
+        <div class="step-card light-card">
+          <div class="step-num">02</div>
+          <h3>Connect Notification Bot</h3>
+          <p>Link your Telegram, Slack, or Discord webhook to receive real-time AI recommendations with one-tap approval buttons.</p>
+        </div>
+
+        <div class="step-card light-card">
+          <div class="step-num">03</div>
+          <h3>Sit Back & Save</h3>
+          <p>SmartScale.AI continuously optimizes your infrastructure, preventing downtime while trimming unused capacity automatically.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="pricing-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">SIMPLE, TRANSPARENT PRICING</span>
+        <h2 class="section-title">Predictable Pricing for Growing Infrastructure</h2>
+        <p class="section-desc">Try any plan free for 14 days. Instant setup via email request.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Starter Plan -->
+        <div class="light-card pricing-card">
+          <div class="plan-name">Starter</div>
+          <div class="plan-price"><span class="currency">$</span>29 <span class="period">/ month</span></div>
+          <p class="plan-desc">For small teams & single VPS deployments.</p>
+          <ul class="plan-features">
+            <li>✓ Up to 5 VPS Instances</li>
+            <li>✓ 1-Minute Metric Granularity</li>
+            <li>✓ Groq AI Decision Engine</li>
+            <li>✓ Telegram Bot Integration</li>
+            <li>✓ Basic Email Support</li>
+          </ul>
+          <a href="contact.html" class="btn btn-secondary btn-full">Start 14-Day Free Trial</a>
+        </div>
+
+        <!-- Pro Plan (Featured) -->
+        <div class="light-card pricing-card featured">
+          <div class="badge-featured">MOST POPULAR</div>
+          <div class="plan-name">Professional</div>
+          <div class="plan-price"><span class="currency">$</span>89 <span class="period">/ month</span></div>
+          <p class="plan-desc">For fast-growing SaaS & multi-node clusters.</p>
+          <ul class="plan-features">
+            <li>✓ Up to 25 VPS Instances</li>
+            <li>✓ 10-Second High-Freq Telemetry</li>
+            <li>✓ Groq, GPT-4o & Claude AI Engines</li>
+            <li>✓ Telegram, Slack & Discord Alerts</li>
+            <li>✓ Z-Score Anomaly Noise Filter</li>
+            <li>✓ 1-Tap Automated VPS Resizing</li>
+            <li>✓ Priority 24/7 Support</li>
+          </ul>
+          <a href="contact.html" class="btn btn-primary btn-full">Start 14-Day Free Trial</a>
+        </div>
+
+        <!-- Enterprise Plan -->
+        <div class="light-card pricing-card">
+          <div class="plan-name">Enterprise</div>
+          <div class="plan-price"><span class="currency">$</span>299 <span class="period">/ month</span></div>
+          <p class="plan-desc">Custom enterprise infrastructure at scale.</p>
+          <ul class="plan-features">
+            <li>✓ Unlimited VPS Nodes</li>
+            <li>✓ Multi-Cloud (AWS, DO, Hetzner, GCP)</li>
+            <li>✓ Custom Prompt Fine-Tuning</li>
+            <li>✓ Dedicated Agent & Onboarding</li>
+            <li>✓ 99.99% SLA Guarantee</li>
+            <li>✓ Dedicated Solutions Engineer</li>
+          </ul>
+          <a href="contact.html" class="btn btn-secondary btn-full">Contact Enterprise Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <span class="brand-name">SmartScale<span class="gradient-text">.AI</span></span>
+        <p>Autonomous Cloud Resource Optimization & Resilient Infrastructure Agent.</p>
+        <p class="copyright">&copy; 2026 SmartScale.AI Inc. All rights reserved.</p>
+      </div>
+
+      <div class="footer-links">
+        <div class="link-group">
+          <h4>Product</h4>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#roi-calculator">ROI Calculator</a>
+        </div>
+        <div class="link-group">
+          <h4>Resources</h4>
+          <a href="docs.html">Documentation</a>
+          <a href="api.html">API Reference</a>
+          <a href="security.html">Security Overview</a>
+        </div>
+        <div class="link-group">
+          <h4>Company</h4>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact Sales</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

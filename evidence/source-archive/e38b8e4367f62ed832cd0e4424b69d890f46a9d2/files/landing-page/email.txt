@@ -1,0 +1,39 @@
+Konu: Microsoft AI Skills Challenge 2026 Staj Projesi Teslimi — SmartScale.AI (Otonom Bulut Optimizasyonu)
+
+Sayın Barbaros Bey,
+
+Merhabalar,
+
+Umarım harika bir hafta geçiriyorsunuzdur.
+
+Microsoft AI Skills Challenge 2026 Yaz Stajı kapsamında, sektördeki en büyük problemlerden biri olan "Bulut Sunucularındaki Kaynak İsrafı ve Downtime Riskleri"ni çözmeye yönelik geliştirdiğim SmartScale.AI projesini tamamlamış bulunmaktayım.
+
+Günümüzde bulut bütçelerinin yaklaşık %35'i atıl kaynaklara harcanıyor. Geliştirdiğim bu sistem, sunucu metriklerini 10 saniyelik periyotlarla izliyor, istatistiksel gürültü filtrelerinden geçiriyor ve Yapay Zeka (Groq / OpenAI / Claude) ile analiz ederek maliyetleri minimize eden otonom ölçekleme kararları (Scale Up / Down) alıyor.
+
+Sistemin insan kontrolünden çıkmaması adına, alınan her karar doğrudan Telegram üzerinden yetkiliye tek tıklamalı onay mekanizmasıyla (Zero-Trust) sunuluyor ve onay sonrasında bulut sağlayıcısı (DigitalOcean) API'si üzerinden anında aksiyona dönüşüyor.
+
+Projenin vizyonunu, canlı mimarisini ve kurumsal arayüzünü inceleyebilmeniz için tüm çıktıları aşağıda bilgilerinize sunuyorum:
+
+🌐 1. SmartScale.AI Ürün Web Sitesi
+Projenin kurumsal vizyonunu ve sunduğu çözümü anlatan web platformu:
+👉 https://smartscaleai-seven.vercel.app
+
+📊 2. Proje Sunumu (İnteraktif Slaytlar)
+Geliştirme sürecini, mimari akışı, güvenlik önlemlerini ve ekibin görev dağılımını içeren tam ekran sunum dosyası (klavyedeki ok tuşları ile geçiş yapabilirsiniz):
+👉 https://smartscaleai-seven.vercel.app/presentation.html
+
+💻 3. Kaynak Kodlar (GitHub)
+Otonom AI motoru, gürültü filtreleme algoritmaları, %100 kapsama sahip unit testler ve sistem dokümantasyonunu içeren proje kodları:
+👉 https://github.com/MicrosoftAinnavators/AI-Powered-Resource-Scaling-Advisor
+
+Kullanılan Teknolojiler:
+Python 3.11+ | psutil | SQLite | Flask | Groq / OpenAI GPT-4o / Claude API | Telegram Bot API | DigitalOcean API | Chart.js | pandas | pytest
+
+Bu projeyi tasarlarken özellikle güvenlik (API anahtarı maskeleme, SanitizeFilter), hata toleransı (Z-Score & Debounce algoritmaları, exponential backoff retry) ve kullanıcı deneyimi (Dashboard & ChatOps) kriterlerini kurumsal standartlarda tutmaya özen gösterdim.
+
+Vaktiniz olduğunda inceleyebilirseniz çok sevinirim. Projeyle ilgili her türlü geri bildiriminizi ve değerlendirmenizi duymaktan büyük mutluluk duyarım.
+
+Saygılarımla,
+
+Mustafa Şenoğlu
+Microsoft AI Innovators 2026 — Stajyer Adayı

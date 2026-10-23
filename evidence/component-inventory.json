@@ -1,0 +1,1023 @@
+{
+  "baseline": "e38b8e4367f62ed832cd0e4424b69d890f46a9d2",
+  "components": [
+    {
+      "path": "landing-page/about.html",
+      "lines": 119,
+      "sha256": "825855daa216b9acb0ecf1a34db17c5853e5475379b6a1bfb8c9d2689f38af56",
+      "review": "source structure only; rights pending",
+      "indicators": []
+    },
+    {
+      "path": "landing-page/api.html",
+      "lines": 123,
+      "sha256": "66ad21dc4e75451f75fe0be73979530bef049cb6f4f5cf35e12de9245ebbbd39",
+      "review": "source structure only; rights pending",
+      "indicators": []
+    },
+    {
+      "path": "landing-page/contact.html",
+      "lines": 118,
+      "sha256": "965673ba2ebed09ddabe3d64ceec364f391efc13029411225c12598bf3442b51",
+      "review": "source structure only; rights pending",
+      "indicators": [
+        "unsupported readiness or percentage claim"
+      ]
+    },
+    {
+      "path": "landing-page/docs.html",
+      "lines": 208,
+      "sha256": "990c2ca17ef08e59444dfd27f478ebc7766d806e22b0d48f4cb831cb1d37ff14",
+      "review": "source structure only; rights pending",
+      "indicators": [
+        "credential configuration"
+      ]
+    },
+    {
+      "path": "landing-page/email.txt",
+      "lines": 39,
+      "sha256": "6c5ea2175d4cdf7536d3dc9112dc028e087ff46204e147926619868bcdeb4dee",
+      "review": "source structure only; rights pending",
+      "indicators": [
+        "unsupported readiness or percentage claim"
+      ]
+    },
+    {
+      "path": "landing-page/index.html",
+      "lines": 448,
+      "sha256": "700f9bfc974f6d645fa9c8876c40daec02b21dc311f1c1ecae1668171997fa7a",
+      "review": "source structure only; rights pending",
+      "indicators": [
+        "synthetic data"
+      ]
+    },
+    {
+      "path": "landing-page/login.html",
+      "lines": 100,
+      "sha256": "5c36a711d62d928e279ab14e08d0ac8cfad3aa173fd725f381128943b2fe2b68",
+      "review": "source structure only; rights pending",
+      "indicators": [
+        "credential configuration",
+        "unsupported readiness or percentage claim"
+      ]
+    },
+    {
+      "path": "landing-page/presentation.html",
+      "lines": 560,
+      "sha256": "f20dad915935e6d4464b764d16e3c0d8ff104f1850079fe347799e2f5caf3e6b",
+      "review": "source structure only; rights pending",
+      "indicators": [
+        "unsupported readiness or percentage claim"
+      ]
+    },
+    {
+      "path": "landing-page/privacy.html",
+      "lines": 100,
+      "sha256": "6256f730e0bb5ba16a69fd6b48a0d690369e226f78271da8828d617cba10757b",
+      "review": "source structure only; rights pending",
+      "indicators": []
+    },
+    {
+      "path": "landing-page/script.js",
+      "lines": 119,
+      "sha256": "80c076c42ca7c01685a1a9940256e4598e04dc5489cd450df592b590fceb70c8",
+      "review": "source structure only; rights pending",
+      "indicators": []
+    },
+    {
+      "path": "landing-page/security.html",
+      "lines": 105,
+      "sha256": "2a8a74be1e19550d51d878c879ad055ec73dd5733012255d4cfb159319ce22db",
+      "review": "source structure only; rights pending",
+      "indicators": []
+    },
+    {
+      "path": "smartscale/README.md",
+      "lines": 184,
+      "sha256": "c4f9ec79e680181b1070f2f772c7ca2f904e9671d45741ca93e4bba40f9b5095",
+      "review": "source structure only; rights pending",
+      "indicators": [
+        "credential configuration",
+        "unsupported readiness or percentage claim"
+      ]
+    },
+    {
+      "path": "smartscale/README_AGENT.md",
+      "lines": 984,
+      "sha256": "80d78100f390114c545acb838f97a8b459f488669959573962e37580eedcce86",
+      "review": "source structure only; rights pending",
+      "indicators": [
+        "synthetic data",
+        "credential configuration"
+      ]
+    },
+    {
+      "path": "smartscale/actions/__init__.py",
+      "lines": 1,
+      "sha256": "ee1eeef2e30e1d00cf4060568c1a3c7b6da9216c2b2047dd89ede73baeb513c5",
+      "review": "source structure only; rights pending",
+      "functions": [],
+      "classes": [],
+      "test_functions": 0,
+      "indicators": []
+    },
+    {
+      "path": "smartscale/actions/vps_provider.py",
+      "lines": 295,
+      "sha256": "0f6698cd34cf053aff3642c69f27eae97fc41a91f8ebe2fa64ac73893be33b80",
+      "review": "source structure only; rights pending",
+      "functions": [
+        "_do_headers",
+        "get_droplet_info",
+        "get_action_status",
+        "_wait_for_action_completion",
+        "_wait_for_droplet_status",
+        "shutdown_droplet",
+        "power_on_droplet",
+        "resize_droplet",
+        "_do_vertical_resize",
+        "execute_action"
+      ],
+      "classes": [],
+      "test_functions": 0,
+      "indicators": [
+        "external request",
+        "credential configuration"
+      ]
+    },
+    {
+      "path": "smartscale/analyzer/__init__.py",
+      "lines": 1,
+      "sha256": "546310b36db9400e6deb7db769e19a8d83efda742c165e5b93c59133d4512da7",
+      "review": "source structure only; rights pending",
+      "functions": [],
+      "classes": [],
+      "test_functions": 0,
+      "indicators": []
+    },
+    {
+      "path": "smartscale/analyzer/ai_client.py",
+      "lines": 445,
+      "sha256": "e482eefaaef50bfb66a5c688e791892bdb7eba3fe7244ac5b6694fbc7fc721a3",
+      "review": "source structure only; rights pending",
+      "functions": [
+        "_check_rate_limit",
+        "_get_backoff_delay",
+        "_build_user_prompt",
+        "_parse_json_response",
+        "_validate_ai_response",
+        "_call_groq",
+        "_call_openai",
+        "_call_claude",
+        "get_ai_recommendation",
+        "_attempt"
+      ],
+      "classes": [],
+      "test_functions": 0,
+      "indicators": [
+        "external request",
+        "credential configuration"
+      ]
+    },
+    {
+      "path": "smartscale/analyzer/prompts.py",
+      "lines": 88,
+      "sha256": "d8f688ec4c7964fb265fcca718390577e464e5f36314f51d42e31bbd4b320a39",
+      "review": "source structure only; rights pending",
+      "functions": [],
+      "classes": [],
+      "test_functions": 0,
+      "indicators": []
+    },
+    {
+      "path": "smartscale/analyzer/trend_analyzer.py",
+      "lines": 353,
+      "sha256": "e18acba36fc462cc4868d08791c6e650204e621c46955678835f3288b1aa55c1",
+      "review": "source structure only; rights pending",
+      "functions": [
+        "get_metrics_dataframe",
+        "get_hourly_dataframe",
+        "calculate_z_scores",
+        "detect_anomalies",
+        "predict_trend",
+        "get_hourly_pattern",
+        "generate_trend_report",
+        "get_scaling_recommendation"
+      ],
+      "classes": [],
+      "test_functions": 0,
+      "indicators": []
+    },
+    {
+      "path": "smartscale/collector/__init__.py",
+      "lines": 1,
+      "sha256": "1c231567b2544621829c8deac64016620e59ea33cde873805820113482e8c965",
+      "review": "source structure only; rights pending",
+      "functions": [],
+      "classes": [],
+      "test_functions": 0,
+      "indicators": []
+    },
+    {
+      "path": "smartscale/collector/metrics_collector.py",
+      "lines": 253,
+      "sha256": "41e76ea22e2717775c2d67c446ef7459842fdeb98fc1db954ab194bbeeac1f2f",
+      "review": "source structure only; rights pending",
+      "functions": [
+        "_collect_single_sample",
+        "_flush_buffer",
+        "__init__",
+        "start",
+        "stop",
+        "_run"
+      ],
+      "classes": [
+        "MetricsCollector"
+      ],
+      "test_functions": 0,
+      "indicators": []
+    },
+    {
+      "path": "smartscale/collector/noise_filter.py",
+      "lines": 67,
+      "sha256": "54264032a4217b486e52588cc6cd224e4d2904ff87df5752fcd7ffeda558dec0",
+      "review": "source structure only; rights pending",
+      "functions": [
+        "check_thresholds",
+        "get_action_required"
+      ],
+      "classes": [],
+      "test_functions": 0,
+      "indicators": []
+    },
+    {
+      "path": "smartscale/config.py",
+      "lines": 295,
+      "sha256": "7d44fbbb1f0d56e36257fc3c0837619672ffa2c109a181ef00ab3a134de6b50e",
+      "review": "source structure only; rights pending",
+      "functions": [
+        "_get",
+        "_get_secret",
+        "_mask_value",
+        "setup_logging",
+        "validate_config"
+      ],
+      "classes": [
+        "ConfigValidationError"
+      ],
+      "test_functions": 0,
+      "indicators": [
+        "credential configuration"
+      ]
+    },
+    {
+      "path": "smartscale/dashboard-ui/README.md",
+      "lines": 16,
+      "sha256": "1f8fa46483b514305f44e34a47e85e88428c3a667c9494e1583628ef18d7bc79",
+      "review": "source structure only; rights pending",
+      "indicators": []
+    },
+    {
+      "path": "smartscale/dashboard-ui/index.html",
+      "lines": 13,
+      "sha256": "ec2fec3a0d92dee7028d179f1f4aea8d520d6fff88c4a30662ff0fa09ac35275",
+      "review": "source structure only; rights pending",
+      "indicators": []
+    },
+    {
+      "path": "smartscale/dashboard-ui/src/App.jsx",
+      "lines": 313,
+      "sha256": "f3c63de79e537b7dff70a9bea87f410a9bfb698f366acf01f62d5d5ec0d92faf",
+      "review": "source structure only; rights pending",
+      "indicators": [
+        "synthetic data",
+        "external request",
+        "unsupported readiness or percentage claim"
+      ]
+    },
+    {
+      "path": "smartscale/dashboard-ui/src/main.jsx",
+      "lines": 10,
+      "sha256": "4b4b864dbe45253425d0c925337180ec07e204295179f80f59551216f466f618",
+      "review": "source structure only; rights pending",
+      "indicators": []
+    },
+    {
+      "path": "smartscale/dashboard-ui/vite.config.js",
+      "lines": 7,
+      "sha256": "4d36db3522a7b2dd10e0936e1004373c7ee65f10f7cd7920cd76410459c15a45",
+      "review": "source structure only; rights pending",
+      "indicators": []
+    },
+    {
+      "path": "smartscale/dashboard/app.py",
+      "lines": 424,
+      "sha256": "e5bb8ad2966176cd4756f58ba00ce8d8a64380cb9e48d1584e370689444ba93f",
+      "review": "source structure only; rights pending",
+      "functions": [
+        "_check_auth",
+        "_require_auth",
+        "add_cors_headers",
+        "_format_ts",
+        "_parse_top_process",
+        "index",
+        "health",
+        "api_servers",
+        "api_ingest",
+        "api_metrics",
+        "api_events",
+        "api_settings",
+        "api_test_telegram"
+      ],
+      "classes": [],
+      "test_functions": 0,
+      "indicators": [
+        "synthetic data",
+        "external request",
+        "credential configuration"
+      ]
+    },
+    {
+      "path": "smartscale/dashboard/templates/index.html",
+      "lines": 1438,
+      "sha256": "6deb4c11f6d037d7a4ba9b3ac541b97f981c9888d9308c7b9807504737e41095",
+      "review": "source structure only; rights pending",
+      "indicators": [
+        "external request",
+        "credential configuration",
+        "unsupported readiness or percentage claim"
+      ]
+    },
+    {
+      "path": "smartscale/database/__init__.py",
+      "lines": 1,
+      "sha256": "cf8b499293bc5425767fee79e4ddd3d547b2a50705367a2908da7c3af3324af2",
+      "review": "source structure only; rights pending",
+      "functions": [],
+      "classes": [],
+      "test_functions": 0,
+      "indicators": []
+    },
+    {
+      "path": "smartscale/database/db_manager.py",
+      "lines": 474,
+      "sha256": "6a1cd6e61e07d0b28bf10b76d04ca3bb830deb87fd973a98472c003fe85b5ede",
+      "review": "source structure only; rights pending",
+      "functions": [
+        "_get_pooled_conn",
+        "_get_conn",
+        "init_db",
+        "register_server",
+        "get_all_servers",
+        "get_server_by_id",
+        "insert_raw_metric",
+        "get_raw_metrics",
+        "delete_raw_metrics_before",
+        "insert_hourly_summary",
+        "get_hourly_summaries",
+        "delete_hourly_summaries_before",
+        "insert_daily_summary",
+        "delete_daily_summaries_before",
+        "insert_event",
+        "get_recent_events",
+        "seed_mock_data_if_empty"
+      ],
+      "classes": [],
+      "test_functions": 0,
+      "indicators": [
+        "synthetic data"
+      ]
+    },
+    {
+      "path": "smartscale/housekeeping/__init__.py",
+      "lines": 1,
+      "sha256": "f4cc90af7c1ccb04a9a7ce4af32b599dc080f40670f9a26121559565849d8202",
+      "review": "source structure only; rights pending",
+      "functions": [],
+      "classes": [],
+      "test_functions": 0,
+      "indicators": []
+    },
+    {
+      "path": "smartscale/housekeeping/cleanup_job.py",
+      "lines": 182,
+      "sha256": "cffd300ae19f7f075c1de85c9836f9fd148d40d63bd60c2a338e9a8b35ce4026",
+      "review": "source structure only; rights pending",
+      "functions": [
+        "_aggregate_raw_to_hourly",
+        "_aggregate_hourly_to_daily",
+        "run_cleanup"
+      ],
+      "classes": [],
+      "test_functions": 0,
+      "indicators": []
+    },
+    {
+      "path": "smartscale/main.py",
+      "lines": 229,
+      "sha256": "5db098443323fdce0d5f6561bd6306ce1eb9f6f22115ebc4ec866a7c29ecc447",
+      "review": "source structure only; rights pending",
+      "functions": [
+        "_on_metrics_flush",
+        "_hourly_analysis",
+        "_nightly_cleanup",
+        "_run_schedule_loop",
+        "_run_telegram_bot",
+        "_make_signal_handler",
+        "main",
+        "handler"
+      ],
+      "classes": [],
+      "test_functions": 0,
+      "indicators": [
+        "credential configuration"
+      ]
+    },
+    {
+      "path": "smartscale/notifier/__init__.py",
+      "lines": 162,
+      "sha256": "bb9cafdf72d635e57d8c5b5833e6523bdad3d40042266945d2ac66673dc858d2",
+      "review": "source structure only; rights pending",
+      "functions": [
+        "create_notifier",
+        "create_all_notifiers",
+        "notify_recommendation"
+      ],
+      "classes": [],
+      "test_functions": 0,
+      "indicators": [
+        "credential configuration"
+      ]
+    },
+    {
+      "path": "smartscale/notifier/base.py",
+      "lines": 117,
+      "sha256": "e83fd113eb8b04ac7f0c67a4711afcefd3ed388014ec18add35c77ffa2fcfa88",
+      "review": "source structure only; rights pending",
+      "functions": [
+        "__init__",
+        "enabled",
+        "enabled",
+        "send",
+        "send_with_buttons",
+        "format_metrics",
+        "__repr__"
+      ],
+      "classes": [
+        "BaseNotifier"
+      ],
+      "test_functions": 0,
+      "indicators": []
+    },
+    {
+      "path": "smartscale/notifier/discord_bot.py",
+      "lines": 179,
+      "sha256": "dddb505cf01c7e471e5f0fe68e5725796d200a180e8823a1c550f19b6458c5ad",
+      "review": "source structure only; rights pending",
+      "functions": [
+        "__init__",
+        "send",
+        "_build_components",
+        "test_webhook"
+      ],
+      "classes": [
+        "DiscordNotifier",
+        "DiscordWebhookTester"
+      ],
+      "test_functions": 1,
+      "indicators": [
+        "external request"
+      ]
+    },
+    {
+      "path": "smartscale/notifier/slack_bot.py",
+      "lines": 190,
+      "sha256": "777d61a508edbc04caa91bc99c4b4acfc716d2e271031b57546e517f69343d32",
+      "review": "source structure only; rights pending",
+      "functions": [
+        "__init__",
+        "send",
+        "_build_blocks",
+        "test_webhook"
+      ],
+      "classes": [
+        "SlackNotifier",
+        "SlackWebhookTester"
+      ],
+      "test_functions": 1,
+      "indicators": [
+        "external request"
+      ]
+    },
+    {
+      "path": "smartscale/notifier/telegram_bot.py",
+      "lines": 366,
+      "sha256": "6b480ffafee727238a2092582ef510418db5c0b56e6ddb245a7b11f7f6f7857b",
+      "review": "source structure only; rights pending",
+      "functions": [
+        "_format_message",
+        "_handle_callback",
+        "__init__",
+        "_build_app",
+        "send_recommendation",
+        "_send_message",
+        "run",
+        "__init__",
+        "_ensure_bot",
+        "send",
+        "format_metrics"
+      ],
+      "classes": [
+        "SmartScaleBot",
+        "TelegramNotifier"
+      ],
+      "test_functions": 0,
+      "indicators": [
+        "credential configuration"
+      ]
+    },
+    {
+      "path": "smartscale/pyproject.toml",
+      "lines": 64,
+      "sha256": "1655e90581dcc141be187d29a0216793caaa19dd3dad1335fd2775cf6fd6ec67",
+      "review": "source structure only; rights pending",
+      "indicators": []
+    },
+    {
+      "path": "smartscale/requirements-dev.txt",
+      "lines": 6,
+      "sha256": "7925dcdaeba251758ebf0347390bca00b88d055e3eca2c61cfc4c23b9aab46da",
+      "review": "source structure only; rights pending",
+      "indicators": []
+    },
+    {
+      "path": "smartscale/requirements.txt",
+      "lines": 8,
+      "sha256": "48361b1abe2301cddf595f81b6a137c0de2f43865c2146e240bc672045e6a573",
+      "review": "source structure only; rights pending",
+      "indicators": []
+    },
+    {
+      "path": "smartscale/tests/__init__.py",
+      "lines": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "review": "source structure only; rights pending",
+      "functions": [],
+      "classes": [],
+      "test_functions": 0,
+      "indicators": []
+    },
+    {
+      "path": "smartscale/tests/conftest.py",
+      "lines": 197,
+      "sha256": "20c14a04689e0ecd7d6123943287b26c8f80637fba888998259bfcede940c497",
+      "review": "source structure only; rights pending",
+      "functions": [
+        "reset_db_pool",
+        "tmp_db",
+        "mock_env",
+        "mock_psutil",
+        "sample_metrics",
+        "sample_ai_response",
+        "tmp_env_file"
+      ],
+      "classes": [],
+      "test_functions": 0,
+      "indicators": [
+        "synthetic data",
+        "credential configuration"
+      ]
+    },
+    {
+      "path": "smartscale/tests/test_config.py",
+      "lines": 270,
+      "sha256": "6e657f60c00db12f7a10930a723e9da79a017e75b3f221b7cd3e2855587d9b32",
+      "review": "source structure only; rights pending",
+      "functions": [
+        "test_get_returns_default_when_key_missing",
+        "test_get_returns_env_value",
+        "test_get_cast_int",
+        "test_get_cast_int_invalid",
+        "test_get_cast_float",
+        "test_get_cast_bool_true",
+        "test_get_cast_bool_false",
+        "test_get_cast_bool_one",
+        "test_get_cast_bool_zero",
+        "test_get_none_when_no_default",
+        "_reload_config_with_env",
+        "test_valid_config_passes",
+        "test_missing_groq_key_raises",
+        "test_missing_openai_key_raises",
+        "test_missing_claude_key_raises",
+        "test_invalid_provider_raises",
+        "test_collect_interval_too_low_raises",
+        "test_buffer_flush_count_zero_raises",
+        "test_invalid_zscore_threshold_raises",
+        "test_invalid_debounce_count_raises",
+        "test_invalid_dashboard_port_raises",
+        "test_negative_cost_raises",
+        "test_multiple_errors_collected"
+      ],
+      "classes": [
+        "TestGetHelper",
+        "TestValidateConfig"
+      ],
+      "test_functions": 22,
+      "indicators": [
+        "synthetic data",
+        "credential configuration"
+      ]
+    },
+    {
+      "path": "smartscale/tests/test_dashboard.py",
+      "lines": 217,
+      "sha256": "553cbda0c43c75c3305c8cca7a2bf5cf741fb07f00dcbbb7f6c4032e9e91a5ff",
+      "review": "source structure only; rights pending",
+      "functions": [
+        "app",
+        "client",
+        "_auth_header",
+        "test_health_returns_200",
+        "test_health_returns_json",
+        "test_no_auth_returns_401",
+        "test_wrong_password_returns_401",
+        "test_wrong_username_returns_401",
+        "test_correct_auth_returns_200",
+        "test_auth_for_api_metrics",
+        "test_auth_for_api_events",
+        "test_index_returns_200",
+        "test_index_returns_html",
+        "test_index_with_empty_db",
+        "test_metrics_returns_200",
+        "test_metrics_returns_json",
+        "test_metrics_empty_when_no_data",
+        "test_metrics_with_data",
+        "test_events_returns_200",
+        "test_events_returns_json",
+        "test_events_empty_when_no_data",
+        "test_events_with_data"
+      ],
+      "classes": [
+        "TestHealthEndpoint",
+        "TestAuth",
+        "TestIndexEndpoint",
+        "TestMetricsAPI",
+        "TestEventsAPI"
+      ],
+      "test_functions": 19,
+      "indicators": [
+        "synthetic data",
+        "credential configuration"
+      ]
+    },
+    {
+      "path": "smartscale/tests/test_db_manager.py",
+      "lines": 313,
+      "sha256": "b2c3af5e9ee5f49ebf71551513a58cc80e9f3a93db9abb2402403961ab2ea794",
+      "review": "source structure only; rights pending",
+      "functions": [
+        "setup_test_db",
+        "test_init_db_creates_tables",
+        "test_init_db_creates_indexes",
+        "test_init_db_idempotent",
+        "test_insert_raw_metric",
+        "test_insert_raw_metric_with_timestamp",
+        "test_get_raw_metrics_time_range",
+        "test_delete_raw_metrics_before",
+        "test_insert_raw_metric_stores_top_process_json",
+        "test_insert_hourly_summary",
+        "test_delete_hourly_summaries_before",
+        "test_insert_daily_summary",
+        "test_delete_daily_summaries_before",
+        "test_insert_event",
+        "test_insert_event_with_action_taken",
+        "test_get_recent_events_order",
+        "test_get_recent_events_limit"
+      ],
+      "classes": [
+        "TestInitDB",
+        "TestRawMetrics",
+        "TestHourlySummary",
+        "TestDailySummary",
+        "TestEvents"
+      ],
+      "test_functions": 16,
+      "indicators": [
+        "synthetic data"
+      ]
+    },
+    {
+      "path": "smartscale/tests/test_integration.py",
+      "lines": 197,
+      "sha256": "1f67064858581e45ec64fb4dbfc6d426fcd1f04e77a47fc3fd6fb85cb1a2f6c6",
+      "review": "source structure only; rights pending",
+      "functions": [
+        "full_setup",
+        "test_metrics_to_db_flow",
+        "test_analysis_flow",
+        "test_notification_flow",
+        "test_cleanup_flow",
+        "test_full_pipeline_mock",
+        "test_db_error_handled",
+        "test_ai_fallback_on_error"
+      ],
+      "classes": [
+        "TestEndToEndFlow",
+        "TestErrorHandling"
+      ],
+      "test_functions": 7,
+      "indicators": [
+        "synthetic data",
+        "external request",
+        "credential configuration"
+      ]
+    },
+    {
+      "path": "smartscale/tests/test_metrics_collector.py",
+      "lines": 227,
+      "sha256": "e99229fbcf28da0957640b103053f7d3f80ab2a23523172fbb3eedbaab660a8e",
+      "review": "source structure only; rights pending",
+      "functions": [
+        "mock_psutil",
+        "test_returns_dict_with_expected_keys",
+        "test_cpu_value_from_mock",
+        "test_ram_value_from_mock",
+        "test_top_processes_is_list",
+        "test_empty_buffer_returns_none",
+        "test_single_sample_summary",
+        "test_multiple_samples_averages",
+        "test_summary_added_to_history",
+        "test_init",
+        "test_start_creates_thread",
+        "test_stop_halts_collection",
+        "test_callback_called_on_flush",
+        "test_db_inserted_on_flush"
+      ],
+      "classes": [
+        "TestCollectSingleSample",
+        "TestFlushBuffer",
+        "TestMetricsCollector"
+      ],
+      "test_functions": 13,
+      "indicators": [
+        "synthetic data"
+      ]
+    },
+    {
+      "path": "smartscale/tests/test_noise_filter.py",
+      "lines": 161,
+      "sha256": "540ff3ea77d88ebc661593b6a197518656c173332d73df3ac6fa8738debf674a",
+      "review": "source structure only; rights pending",
+      "functions": [
+        "test_normal_values_return_normal",
+        "test_high_cpu_returns_high",
+        "test_high_ram_returns_high",
+        "test_both_high_returns_high",
+        "test_exact_cpu_threshold_returns_high",
+        "test_low_cpu_returns_low",
+        "test_exact_scale_in_threshold_returns_low",
+        "test_zero_values_return_low",
+        "test_empty_history_no_action",
+        "test_insufficient_history_no_action",
+        "test_consecutive_high_returns_scale_out",
+        "test_interrupted_high_no_action",
+        "test_consecutive_low_returns_scale_in",
+        "test_interrupted_low_no_action",
+        "test_mixed_history_no_action",
+        "test_custom_required_count_respected",
+        "test_uses_config_debounce_count_by_default",
+        "test_exactly_debounce_count_consecutive_high",
+        "test_one_short_of_debounce_count",
+        "test_only_last_n_values_matter"
+      ],
+      "classes": [
+        "TestCheckThresholds",
+        "TestGetActionRequired"
+      ],
+      "test_functions": 20,
+      "indicators": [
+        "synthetic data"
+      ]
+    },
+    {
+      "path": "smartscale/tests/test_notifiers.py",
+      "lines": 533,
+      "sha256": "814fc02e3e5a61547c1ed0e23837880d69a7364e915395d98a870d7f6f438279",
+      "review": "source structure only; rights pending",
+      "functions": [
+        "mock_env",
+        "mock_requests",
+        "sample_metrics",
+        "sample_recommendation",
+        "test_cannot_instantiate_directly",
+        "test_format_metrics",
+        "test_enabled_toggle",
+        "test_repr",
+        "test_init",
+        "test_send_success",
+        "test_send_http_error",
+        "test_send_exception",
+        "test_send_when_disabled",
+        "test_send_without_webhook_url",
+        "test_send_with_buttons",
+        "test_format_metrics",
+        "test_webhook_tester_success",
+        "test_init",
+        "test_send_success",
+        "test_send_http_error",
+        "test_send_exception",
+        "test_send_when_disabled",
+        "test_send_without_webhook_url",
+        "test_send_with_buttons",
+        "test_format_metrics",
+        "test_webhook_tester_success",
+        "test_webhook_tester_failure",
+        "test_create_discord_notifier",
+        "test_create_slack_notifier",
+        "test_create_unknown_notifier_raises",
+        "test_create_all_notifiers_empty",
+        "test_notify_recommendation_discord",
+        "test_notify_recommendation_slack",
+        "test_discord_without_webhook_fails_validation",
+        "test_slack_without_webhook_fails_validation",
+        "test_invalid_notification_provider_fails",
+        "send",
+        "send",
+        "send"
+      ],
+      "classes": [
+        "TestBaseNotifier",
+        "TestDiscordNotifier",
+        "TestSlackNotifier",
+        "TestNotifierFactory",
+        "TestNotificationConfigValidation",
+        "DummyNotifier",
+        "DummyNotifier",
+        "DummyNotifier"
+      ],
+      "test_functions": 32,
+      "indicators": [
+        "synthetic data",
+        "external request",
+        "credential configuration"
+      ]
+    },
+    {
+      "path": "smartscale/tests/test_security.py",
+      "lines": 226,
+      "sha256": "9c2ad3d2859a1bc715d5f3c4a5e9a7e57876bc4929b4a487cb104262290ef395",
+      "review": "source structure only; rights pending",
+      "functions": [
+        "test_groq_api_key",
+        "test_openai_api_key",
+        "test_anthropic_api_key",
+        "test_telegram_bot_token",
+        "test_digitalocean_token",
+        "test_general_api_key_pattern",
+        "test_password_pattern",
+        "test_empty_message",
+        "test_no_sensitive_data",
+        "test_multiple_sensitive_items",
+        "test_filter_returns_true",
+        "test_filter_sanitizes_message",
+        "test_filter_sanitizes_tuple_args",
+        "test_filter_sanitizes_dict_args",
+        "test_rate_limit_allows_normal_calls",
+        "test_rate_limit_blocks_excess_calls",
+        "test_rate_limit_resets_after_window",
+        "test_backoff_delay_increases",
+        "test_backoff_delay_max_cap",
+        "test_backoff_delay_first_attempt",
+        "test_fallback_on_rate_limit",
+        "test_returns_fallback_on_all_retries_failed"
+      ],
+      "classes": [
+        "TestSanitizeLogMessage",
+        "TestSanitizeFilter",
+        "TestRateLimiting",
+        "TestExponentialBackoff",
+        "TestGetAiRecommendation"
+      ],
+      "test_functions": 22,
+      "indicators": [
+        "synthetic data",
+        "credential configuration"
+      ]
+    },
+    {
+      "path": "smartscale/tests/test_vps_provider.py",
+      "lines": 115,
+      "sha256": "30a7dd8f19fd94081a406dfd1408c8b9ada8b45d3fb2dccf6a49855c8f8cdddd",
+      "review": "source structure only; rights pending",
+      "functions": [
+        "mock_config",
+        "mock_requests_post",
+        "mock_requests_get",
+        "test_shutdown_droplet",
+        "test_power_on_droplet",
+        "test_resize_droplet",
+        "test_execute_action_dry_run",
+        "test_execute_action_no_action",
+        "test_execute_action_invalid_action",
+        "test_execute_action_no_plan",
+        "test_execute_action_real"
+      ],
+      "classes": [],
+      "test_functions": 8,
+      "indicators": [
+        "synthetic data",
+        "external request",
+        "credential configuration"
+      ]
+    },
+    {
+      "path": "smartscale/utils/__init__.py",
+      "lines": 92,
+      "sha256": "ffaaae83a29b3f93dfa53fa8ddf1bc123c270544ba69dc07436be7411f5214cb",
+      "review": "source structure only; rights pending",
+      "functions": [
+        "sanitize_log_message",
+        "filter"
+      ],
+      "classes": [
+        "SanitizeFilter"
+      ],
+      "test_functions": 0,
+      "indicators": [
+        "credential configuration"
+      ]
+    }
+  ],
+  "historical_documents": [
+    {
+      "path": "GELISTIRICI_REHBERI.md",
+      "commit": "3bd6e07525118083f0b5f864ba4c29cb3460dc3d",
+      "sha256": "9a8bb553f7803517b34d13030e334ebf47efbfeb7eccc45305e1f4f2fd1b7b52",
+      "lines": 314,
+      "test_count_claims": [],
+      "publication": "not republished; assertions unverified"
+    },
+    {
+      "path": "GELISTIRME_PLANI.md",
+      "commit": "3bd6e07525118083f0b5f864ba4c29cb3460dc3d",
+      "sha256": "4dc6eea686d83fc04b77e8ef0073710407aa1c0deb90de7120b6f5ef64ffc9a5",
+      "lines": 277,
+      "test_count_claims": [
+        "81"
+      ],
+      "publication": "not republished; assertions unverified"
+    },
+    {
+      "path": "PROJE_OZETI.md",
+      "commit": "3bd6e07525118083f0b5f864ba4c29cb3460dc3d",
+      "sha256": "268cd671f95ee3fb7673c9298d15e841191589e72cd5cf59d72cc03680e2502d",
+      "lines": 357,
+      "test_count_claims": [
+        "13",
+        "16",
+        "161",
+        "19",
+        "22",
+        "30",
+        "32",
+        "7"
+      ],
+      "publication": "not republished; assertions unverified"
+    },
+    {
+      "path": "YAPILACAKLAR.md",
+      "commit": "3bd6e07525118083f0b5f864ba4c29cb3460dc3d",
+      "sha256": "7d81e59ee1eea37e6815ff073270aceeebbabdcec7c9a8bb006e7bdacb01848d",
+      "lines": 386,
+      "test_count_claims": [
+        "161"
+      ],
+      "publication": "not republished; assertions unverified"
+    },
+    {
+      "path": "YAPILANLAR.md",
+      "commit": "3bd6e07525118083f0b5f864ba4c29cb3460dc3d",
+      "sha256": "6160e5412021eb208a03b74b70b2380032e5d90286740a278cf9b448809d1be3",
+      "lines": 230,
+      "test_count_claims": [
+        "13",
+        "16",
+        "161",
+        "19",
+        "22",
+        "30",
+        "32",
+        "7"
+      ],
+      "publication": "not republished; assertions unverified"
+    },
+    {
+      "path": "agent_kodlama_prompti.md",
+      "commit": "3bd6e07525118083f0b5f864ba4c29cb3460dc3d",
+      "sha256": "3c907edd248f5a1edbd2fed5a70b24ead51324cbf11fdfcefa51115cf4f1cb5e",
+      "lines": 195,
+      "test_count_claims": [],
+      "publication": "not republished; assertions unverified"
+    }
+  ]
+}

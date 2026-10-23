@@ -1,0 +1,75 @@
+name: Quality
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  portfolio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-portfolio.txt
+      - run: python scripts/validate_evidence.py
+      - run: python scripts/generate_journals.py
+      - run: python scripts/check_links.py
+      - run: python -m pytest tests -q
+      - run: python scripts/run_benchmark.py --samples 1000 --repetitions 3
+      - run: python scripts/validate_evidence.py
+      - run: python scripts/generate_metrics.py
+      - run: python scripts/generate_reports.py
+      - run: python scripts/build_site.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: review-drafts-and-synthetic-results
+          path: |
+            reports/generated/
+            benchmarks/raw-results/
+  markdown:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: DavidAnson/markdownlint-cli2-action@v19
+        with:
+          globs: |
+            README.md
+            CONTRIBUTING.md
+            SECURITY.md
+            docs/**/*.md
+            contributors/**/*.md
+            reports/**/*.md
+            projects/**/*.md
+            research/**/*.md
+            joint-work/**/*.md
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --exclude-path smartscale --exclude-path landing-page --exclude-path site --exclude 'example.invalid' './**/*.md'
+          fail: true
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  application-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r smartscale/requirements.txt -r smartscale/requirements-dev.txt
+      - run: python -m pytest tests -q
+        working-directory: smartscale
+        env:
+          DO_DRY_RUN: 'True'

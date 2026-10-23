@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Reference — SmartScale.AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#logo-grad)" stroke-width="2.5"/><path d="M2 17L12 22L22 17" stroke="url(#logo-grad)" stroke-width="2.5"/><path d="M2 12L12 17L22 12" stroke="url(#logo-grad)" stroke-width="2.5"/><defs><linearGradient id="logo-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#2563EB"/><stop offset="1" stop-color="#0EA5E9"/></linearGradient></defs></svg>
+        </div>
+        <span class="brand-name">SmartScale<span class="gradient-text">.AI</span></span>
+        <span class="badge-exp">2026 Enterprise</span>
+      </a>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#features">Features</a>
+        <a href="docs.html">Docs</a>
+        <a href="api.html" class="active">API</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Sales</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="contact.html" class="btn btn-primary">Start Free Trial</a>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Content -->
+  <main class="page-main container">
+    <div class="page-header">
+      <span class="section-tag">REST API SPECIFICATION</span>
+      <h1 class="page-title">SmartScale.AI API Reference v1</h1>
+      <p class="page-subtitle">Programmatically ingest telemetry metrics, query server node statuses, and fetch AI analysis logs.</p>
+    </div>
+
+    <div class="docs-content light-card" style="max-width: 960px; margin: 0 auto;">
+      <section>
+        <h2>Authentication</h2>
+        <p>Pass your API Key in the HTTP Header with every request:</p>
+        <pre class="code-box"><code>Authorization: Bearer ssk_live_99f8a8123...</code></pre>
+      </section>
+
+      <section style="margin-top: 40px;">
+        <h2>Endpoints Overview</h2>
+        
+        <div class="api-endpoint-box" style="margin-top: 16px;">
+          <span class="http-method post">POST</span> <code>/api/v1/ingest</code>
+          <p>Ingests telemetry payload from remote VPS agent instances.</p>
+          <pre class="code-box"><code>{
+  "server_key": "prod-web-01",
+  "server_name": "Production Web Node 1",
+  "provider": "digitalocean",
+  "cpu_avg": 84.5,
+  "ram_avg": 76.2,
+  "disk_io": 2.4
+}</code></pre>
+        </div>
+
+        <div class="api-endpoint-box" style="margin-top: 24px;">
+          <span class="http-method get">GET</span> <code>/api/servers</code>
+          <p>Returns list of all active registered server nodes.</p>
+        </div>
+
+        <div class="api-endpoint-box" style="margin-top: 24px;">
+          <span class="http-method get">GET</span> <code>/api/metrics?server_id=1</code>
+          <p>Fetches rolling 24-hour metric history for specified server node ID.</p>
+        </div>
+
+        <div class="api-endpoint-box" style="margin-top: 24px;">
+          <span class="http-method get">GET</span> <code>/api/events</code>
+          <p>Retrieves recent AI scaling suggestions and Telegram user approval logs.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <span class="brand-name">SmartScale<span class="gradient-text">.AI</span></span>
+        <p>Autonomous Cloud Resource Optimization & Resilient Infrastructure Agent.</p>
+        <p class="copyright">&copy; 2026 SmartScale.AI Inc. All rights reserved.</p>
+      </div>
+      <div class="footer-links">
+        <div class="link-group">
+          <h4>Product</h4>
+          <a href="index.html#features">Features</a>
+          <a href="index.html#pricing">Pricing</a>
+          <a href="index.html#roi-calculator">ROI Calculator</a>
+        </div>
+        <div class="link-group">
+          <h4>Resources</h4>
+          <a href="docs.html">Documentation</a>
+          <a href="api.html">API Reference</a>
+          <a href="security.html">Security Overview</a>
+        </div>
+        <div class="link-group">
+          <h4>Company</h4>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact Sales</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

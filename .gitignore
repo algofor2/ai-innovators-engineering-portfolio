@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+.env
+.DS_Store
+.vscode/
+.idea/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Portfolio build artifacts and sensitive operational files
+.venv/
+site/
+reports/generated/*.pdf
+smartscale/*.db*
+smartscale/*.log
+
+# Alternate single-presenter documentation exports
+site-mustafa/
+.presentation-*.yml
+
+site-alperen/
+
+# Isolated private-upload checkouts
+/exports/

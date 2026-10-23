@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Offline policy experiment provenance",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "category",
+    "verified",
+    "owner",
+    "measured_at",
+    "environment",
+    "git_revision",
+    "git_dirty",
+    "runner_sha256",
+    "config",
+    "workload_sha256",
+    "runs"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "category": {
+      "const": "reproducible post-internship experiment"
+    },
+    "verified": {
+      "const": false
+    },
+    "owner": {
+      "const": "unknown"
+    },
+    "measured_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "runner_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "workload_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "runs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "repetition",
+          "timings_ns",
+          "actions",
+          "p50_ns",
+          "p95_ns",
+          "p99_ns",
+          "mean_ns",
+          "rps"
+        ],
+        "properties": {
+          "timings_ns": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

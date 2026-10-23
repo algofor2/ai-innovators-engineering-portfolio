@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "claims": [
+    {
+      "id": "C01",
+      "label": "Historical Mustafa authored commits",
+      "value": 2,
+      "unit": "commits",
+      "status": "verified artifact metadata",
+      "source": "evidence/contribution-manifest.yaml",
+      "scope": "e38b8e4 baseline only; not engineering effort"
+    },
+    {
+      "id": "C02",
+      "label": "Historical Alperen authored commits",
+      "value": 0,
+      "unit": "commits",
+      "status": "verified artifact metadata",
+      "source": "evidence/contribution-manifest.yaml",
+      "scope": "e38b8e4 baseline only; not engineering effort"
+    },
+    {
+      "id": "C03",
+      "label": "Production latency reduction",
+      "value": null,
+      "unit": "percent",
+      "status": "Not measured",
+      "source": null,
+      "scope": "No paired real workload measurements supplied"
+    }
+  ]
+}

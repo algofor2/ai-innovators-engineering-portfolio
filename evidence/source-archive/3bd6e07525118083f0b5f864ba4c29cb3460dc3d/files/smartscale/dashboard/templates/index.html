@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartScale — VPS Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"
+          integrity="sha384-iDQMXQkUqJt6kP0O7gE6XkKfLz6YEB5lX7K5l3Y0w3Y0w3Y0w3Y0w3Y0w3Y0w3Y"
+          crossorigin="anonymous"></script>
+  <style>
+    /* ── Reset & Base ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:        #0f1117;
+      --surface:   #1a1d27;
+      --border:    #2a2d3a;
+      --text:      #e2e8f0;
+      --muted:     #8892a4;
+      --accent:    #6c8ef5;
+      --green:     #34d399;
+      --yellow:    #fbbf24;
+      --red:       #f87171;
+      --radius:    10px;
+      --font:      'Inter', 'Segoe UI', system-ui, sans-serif;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ── Layout ───────────────────────────────────────────────── */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.3px;
+    }
+    header .meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    main { max-width: 1400px; margin: 0 auto; padding: 28px 24px; }
+
+    /* ── Stat Cards ────────────────────────────────────────────── */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .stat-card .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
+    .stat-card .value { font-size: 26px; font-weight: 700; margin-top: 4px; }
+    .stat-card .sub   { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* ── Section Titles ────────────────────────────────────────── */
+    .section-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── Charts ────────────────────────────────────────────────── */
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    .chart-container {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .chart-container h3 {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .chart-wrapper {
+      position: relative;
+      height: 220px;
+    }
+
+    /* ── Tables ────────────────────────────────────────────────── */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      margin-bottom: 32px;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    thead tr { border-bottom: 1px solid var(--border); }
+    th {
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      white-space: nowrap;
+    }
+    td {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: rgba(108,142,245,0.04); }
+
+    /* ── Severity badges ───────────────────────────────────────── */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .badge-info     { background: rgba(108,142,245,0.15); color: var(--accent); }
+    .badge-warning  { background: rgba(251,191,36,0.15);  color: var(--yellow); }
+    .badge-critical { background: rgba(248,113,113,0.15); color: var(--red);    }
+
+    /* ── CPU/RAM bar ───────────────────────────────────────────── */
+    .bar-wrap { display: flex; align-items: center; gap: 8px; }
+    .bar {
+      flex: 1;
+      min-width: 60px;
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .bar-low  { background: var(--green); }
+    .bar-mid  { background: var(--yellow); }
+    .bar-high { background: var(--red); }
+
+    /* ── Processes pill ────────────────────────────────────────── */
+    .proc-list { display: flex; flex-wrap: wrap; gap: 4px; }
+    .proc-pill {
+      background: var(--border);
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* ── Empty state ───────────────────────────────────────────── */
+    .empty-row td {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px;
+    }
+
+    /* ── Auto-refresh indicator ────────────────────────────────── */
+    .refresh-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .refresh-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* ── Footer ────────────────────────────────────────────────── */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 24px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>⚡ SmartScale Dashboard</h1>
+  <div class="meta">
+    <div class="refresh-indicator">
+      <span class="refresh-dot"></span>
+      <span id="lastUpdate">{{ generated_at }}</span>
+    </div>
+    <div>Plan: <strong style="color:var(--accent)">{{ current_plan }}</strong></div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ── Özet Kartları ───────────────────────────────────────── -->
+  {% if metrics %}
+  {% set latest = metrics[0] %}
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="label">CPU Ort (son)</div>
+      <div class="value" style="color:
+        {% if latest.cpu_avg|float > 80 %}var(--red)
+        {% elif latest.cpu_avg|float > 60 %}var(--yellow)
+        {% else %}var(--green){% endif %}">
+        {{ latest.cpu_avg }}%
+      </div>
+      <div class="sub">Maks: {{ latest.cpu_max }}%</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">RAM Ort (son)</div>
+      <div class="value" style="color:
+        {% if latest.ram_avg|float > 85 %}var(--red)
+        {% elif latest.ram_avg|float > 65 %}var(--yellow)
+        {% else %}var(--green){% endif %}">
+        {{ latest.ram_avg }}%
+      </div>
+      <div class="sub">Maks: {{ latest.ram_max }}%</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Disk I/O (son)</div>
+      <div class="value" style="color:var(--accent)">{{ latest.disk_io }}</div>
+      <div class="sub">MB/s ort</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Net I/O (son)</div>
+      <div class="value" style="color:var(--accent)">{{ latest.net_io }}</div>
+      <div class="sub">MB/s ort</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Son 24h Kayıt</div>
+      <div class="value" style="color:var(--text)">{{ metrics|length }}</div>
+      <div class="sub">~1 dakika aralıklı</div>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- ── Grafikler ────────────────────────────────────────────── -->
+  <div class="section-title">📈 Zaman Serisi Grafikleri</div>
+  <div class="chart-grid">
+    <div class="chart-container">
+      <h3>CPU Kullanımı (%)</h3>
+      <div class="chart-wrapper">
+        <canvas id="cpuChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-container">
+      <h3>RAM Kullanımı (%)</h3>
+      <div class="chart-wrapper">
+        <canvas id="ramChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Son 24 Saatlik Metrikler ───────────────────────────── -->
+  <div class="section-title">📊 Son 24 Saatlik Ham Metrikler</div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Zaman</th>
+          <th>CPU Ort</th>
+          <th>CPU Maks</th>
+          <th>RAM Ort</th>
+          <th>RAM Maks</th>
+          <th>Disk I/O</th>
+          <th>Net I/O</th>
+          <th>Top Process</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if metrics %}
+          {% for m in metrics %}
+          <tr>
+            <td style="color:var(--muted); font-size:12px">{{ m.time }}</td>
+            <td>
+              <div class="bar-wrap">
+                <div class="bar">
+                  <div class="bar-fill
+                    {% if m.cpu_avg|float > 80 %}bar-high
+                    {% elif m.cpu_avg|float > 60 %}bar-mid
+                    {% else %}bar-low{% endif %}"
+                    style="width:{{ m.cpu_avg }}%"></div>
+                </div>
+                <span>{{ m.cpu_avg }}%</span>
+              </div>
+            </td>
+            <td>{{ m.cpu_max }}%</td>
+            <td>
+              <div class="bar-wrap">
+                <div class="bar">
+                  <div class="bar-fill
+                    {% if m.ram_avg|float > 85 %}bar-high
+                    {% elif m.ram_avg|float > 65 %}bar-mid
+                    {% else %}bar-low{% endif %}"
+                    style="width:{{ m.ram_avg }}%"></div>
+                </div>
+                <span>{{ m.ram_avg }}%</span>
+              </div>
+            </td>
+            <td>{{ m.ram_max }}%</td>
+            <td style="color:var(--muted)">{{ m.disk_io }}</td>
+            <td style="color:var(--muted)">{{ m.net_io }}</td>
+            <td>
+              <div class="proc-list">
+                {% for p in m.top_process %}
+                  <span class="proc-pill" title="CPU:{{ p.cpu }}% MEM:{{ p.mem }}%">
+                    {{ p.name }}
+                  </span>
+                {% endfor %}
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr class="empty-row"><td colspan="8">Henüz veri yok — sistem yeni başlatılmış olabilir.</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ── Son Olaylar ─────────────────────────────────────────── -->
+  <div class="section-title">🔔 Son Olaylar</div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Zaman</th>
+          <th>Tür</th>
+          <th>Önem</th>
+          <th>AI Yorumu</th>
+          <th>Yapılan Aksiyon</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if events %}
+          {% for e in events %}
+          <tr>
+            <td style="color:var(--muted); font-size:12px">{{ e.time }}</td>
+            <td><code style="font-size:12px; color:var(--accent)">{{ e.event_type }}</code></td>
+            <td>
+              <span class="badge badge-{{ e.severity }}">{{ e.severity }}</span>
+            </td>
+            <td style="max-width:380px; white-space:normal; font-size:12px; color:var(--muted)">
+              {{ e.ai_comment[:200] ~ '…' if e.ai_comment|length > 200 else e.ai_comment }}
+            </td>
+            <td style="font-size:12px; color:var(--muted)">{{ e.action_taken }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr class="empty-row"><td colspan="5">Henüz kayıtlı olay yok.</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+<footer>SmartScale &mdash; VPS Kaynak Yönetim Sistemi</footer>
+
+<!-- ── Chart.js Grafik Scripti ───────────────────────────────── -->
+<script>
+  // ── Chart.js Renk Konfigürasyonu ───────────────────────────────
+  const chartColors = {
+    green: 'rgba(52, 211, 153, 1)',
+    greenFill: 'rgba(52, 211, 153, 0.1)',
+    yellow: 'rgba(251, 191, 36, 1)',
+    yellowFill: 'rgba(251, 191, 36, 0.1)',
+    red: 'rgba(248, 113, 113, 1)',
+    redFill: 'rgba(248, 113, 113, 0.1)',
+    blue: 'rgba(108, 142, 245, 1)',
+    blueFill: 'rgba(108, 142, 245, 0.1)',
+    grid: 'rgba(42, 45, 58, 1)',
+    text: 'rgba(136, 146, 164, 1)',
+  };
+
+  // ── Chart.js Varsayılan Ayarları ────────────────────────────────
+  Chart.defaults.color = chartColors.text;
+  Chart.defaults.borderColor = chartColors.grid;
+
+  // ── Grafik Konfigürasyonları ────────────────────────────────────
+  const cpuCtx = document.getElementById('cpuChart').getContext('2d');
+  const ramCtx = document.getElementById('ramChart').getContext('2d');
+
+  let cpuChart, ramChart;
+
+  function getBarColor(value) {
+    if (value > 80) return chartColors.red;
+    if (value > 60) return chartColors.yellow;
+    return chartColors.green;
+  }
+
+  function createChart(ctx, label, data, labels) {
+    return new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: label,
+          data: data,
+          borderColor: chartColors.blue,
+          backgroundColor: chartColors.blueFill,
+          borderWidth: 2,
+          fill: true,
+          tension: 0.3,
+          pointRadius: 0,
+          pointHitRadius: 10,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: {
+          intersect: false,
+          mode: 'index',
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#1a1d27',
+            borderColor: '#2a2d3a',
+            borderWidth: 1,
+            titleColor: '#e2e8f0',
+            bodyColor: '#8892a4',
+            padding: 12,
+            displayColors: false,
+          }
+        },
+        scales: {
+          x: {
+            display: true,
+            grid: { display: false },
+            ticks: {
+              maxTicksLimit: 10,
+              font: { size: 10 },
+            }
+          },
+          y: {
+            display: true,
+            min: 0,
+            max: 100,
+            grid: { color: chartColors.grid },
+            ticks: {
+              font: { size: 10 },
+              callback: value => value + '%',
+            }
+          }
+        }
+      }
+    });
+  }
+
+  // ── Veri Çekme ve Grafik Güncelleme ──────────────────────────────
+  async function fetchAndUpdateCharts() {
+    try {
+      const response = await fetch('/api/metrics');
+      const result = await response.json();
+
+      if (result.status !== 'ok' || !result.data || result.data.length === 0) {
+        console.log('Henüz veri yok');
+        return;
+      }
+
+      const data = result.data.reverse(); // Eski → yeni sırası
+
+      const labels = data.map(d => d.time.split(' ')[1]); // Sadece saat:dakika
+      const cpuData = data.map(d => d.cpu_avg);
+      const ramData = data.map(d => d.ram_avg);
+
+      // CPU Grafiği
+      if (cpuChart) {
+        cpuChart.data.labels = labels;
+        cpuChart.data.datasets[0].data = cpuData;
+        cpuChart.update('none'); // Animasyon olmadan güncelle
+      } else {
+        cpuChart = createChart(cpuCtx, 'CPU Ort', cpuData, labels);
+      }
+
+      // RAM Grafiği
+      if (ramChart) {
+        ramChart.data.labels = labels;
+        ramChart.data.datasets[0].data = ramData;
+        ramChart.update('none');
+      } else {
+        ramChart = createChart(ramCtx, 'RAM Ort', ramData, labels);
+      }
+
+      // Son güncelleme zamanını güncelle
+      document.getElementById('lastUpdate').textContent = new Date().toLocaleString('tr-TR');
+
+    } catch (error) {
+      console.error('Grafik güncelleme hatası:', error);
+    }
+  }
+
+  // ── İlk Yükleme ─────────────────────────────────────────────────
+  fetchAndUpdateCharts();
+
+  // ── Otomatik Yenileme (60 saniyede bir) ─────────────────────────
+  setInterval(fetchAndUpdateCharts, 60000);
+</script>
+
+</body>
+</html>

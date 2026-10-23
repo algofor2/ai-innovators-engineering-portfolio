@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "snapshot": "e38b8e4367f62ed832cd0e4424b69d890f46a9d2",
+  "contributors": {
+    "alperen": {
+      "name": "Alperen Sümeroğlu",
+      "github": "alperensumeroglu",
+      "identity_source": "local git config noreply identity; account control not verified",
+      "historical_commits": 0,
+      "activity_ownership": []
+    },
+    "mustafa": {
+      "name": "Mustafa Şenoğlu",
+      "github": null,
+      "identity_source": "Historical Git author strings preserved separately; display spelling confirmed by the user. GitHub account remains unknown.",
+      "historical_commits": 2,
+      "activity_ownership": [],
+      "historical_git_author_name": "Mustafa Senoglu",
+      "display_name_source": "User correction on 2026-10-23; LinkedIn profile https://www.linkedin.com/in/mustafasenoglu/"
+    }
+  },
+  "joint_outcomes": [],
+  "pull_requests": null,
+  "reviews": null,
+  "issues_resolved": null
+}

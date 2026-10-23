@@ -1,0 +1,9 @@
+{
+  "seed": 42,
+  "samples": 10000,
+  "repetitions": 5,
+  "cpu_high": 85,
+  "ram_high": 90,
+  "cpu_low": 20,
+  "debounce": 3
+}

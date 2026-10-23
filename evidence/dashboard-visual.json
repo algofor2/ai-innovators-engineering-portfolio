@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "prepared_at": "2026-10-22",
+  "classification": "independent documentation demonstration",
+  "source_template": "smartscale/dashboard/templates/index.html",
+  "renderer": "scripts/render_dashboard_preview.py",
+  "artifact": "docs/assets/dashboard-demo.jpg",
+  "sha256": "df7c97f7d0fe4e6edcc7da9aff7c98ba46f0c3af3d6e38c8c486ae6d4e684635",
+  "synthetic_data": true,
+  "historical_internship_screenshot": false,
+  "publication_approved": false,
+  "adaptations": [
+    "Visible labels translated to English",
+    "Unsupported hardcoded KPI claims replaced with unmeasured states",
+    "Static production host label replaced with synthetic-demo-host"
+  ]
+}

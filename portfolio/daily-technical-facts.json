@@ -1,0 +1,491 @@
+{
+  "schema_version": 1,
+  "prepared_at": "2026-10-22",
+  "days": [
+    {
+      "date": "2026-06-29",
+      "title": "System scope and evidence baseline",
+      "technologies": "Python \u00b7 schedule \u00b7 threading \u00b7 SQLite",
+      "implementation": "main() validates configuration, initializes storage, starts MetricsCollector, registers periodic analysis and cleanup, and launches notification polling.",
+      "concrete_output": "An orchestration entry point connecting host collection, stored history, advisory processing and notification delivery.",
+      "technical_effect": "Separates recurring jobs and collection from the operator interface, making the service lifecycle inspectable.",
+      "classification": "Retrospective description of supplied artifacts, not dated personal activity",
+      "sources": [
+        "smartscale/main.py",
+        "smartscale/README.md"
+      ],
+      "inputs": "Validated settings, host resource samples and stored history.",
+      "outputs": "Scheduled collection, analysis, cleanup and notification lifecycles.",
+      "tradeoff": "A lightweight in-process scheduler simplifies operation but shares process availability with the service."
+    },
+    {
+      "date": "2026-06-30",
+      "title": "Configuration and safe startup",
+      "technologies": "Python \u00b7 environment configuration \u00b7 python-dotenv \u00b7 pytest",
+      "implementation": "validate_config() checks model-provider selection and credentials, notification configuration, collection intervals, buffer size and operating thresholds. Startup exits when ConfigValidationError is raised.",
+      "concrete_output": "A centralized configuration module, aggregated validation errors, logging setup and configuration tests.",
+      "technical_effect": "Detects invalid operating settings before the collector starts. Optional integration warnings are distinct from startup-blocking errors.",
+      "classification": "Retrospective description of supplied artifacts, not dated personal activity",
+      "sources": [
+        "smartscale/config.py",
+        "smartscale/tests/test_config.py"
+      ],
+      "inputs": "Environment values, provider selection and numeric operating parameters.",
+      "outputs": "Validated settings or a ConfigValidationError that blocks startup.",
+      "tradeoff": "Strict checks expose invalid settings early; optional integrations use warnings so all missing credentials are not treated identically."
+    },
+    {
+      "date": "2026-07-01",
+      "title": "Telemetry sampling semantics",
+      "technologies": "Python \u00b7 psutil \u00b7 timestamps",
+      "implementation": "_collect_single_sample() assembles CPU, RAM, disk and network observations with process context. MetricsCollector manages repeated sampling in a background thread.",
+      "concrete_output": "A structured resource sample feeding the aggregation pipeline, plus mocked collector test cases.",
+      "technical_effect": "Turns host counters into consistent application inputs. Sampling units and intervals remain essential to interpreting the values.",
+      "classification": "Retrospective description of supplied artifacts, not dated personal activity",
+      "sources": [
+        "smartscale/collector/metrics_collector.py",
+        "smartscale/tests/test_metrics_collector.py"
+      ],
+      "inputs": "psutil resource observations, sampling interval and process information.",
+      "outputs": "A timestamped sample dictionary with CPU, RAM, disk/network fields and process context.",
+      "tradeoff": "Sampling provides a bounded view of host activity; observation frequency affects responsiveness and overhead."
+    },
+    {
+      "date": "2026-07-02",
+      "title": "Buffering and aggregation boundaries",
+      "technologies": "Python \u00b7 in-memory buffers \u00b7 statistical aggregation",
+      "implementation": "_flush_buffer() calculates summary values from accumulated samples, writes the summary to storage and passes it into the callback path. Empty buffers have a separate handling path.",
+      "concrete_output": "Persisted window-level measurements containing averages, maxima and latest process context.",
+      "technical_effect": "Groups observations before downstream processing, separating collection frequency from persistence and advisory consumption. Write reduction has not been measured.",
+      "classification": "Retrospective description of supplied artifacts, not dated personal activity",
+      "sources": [
+        "smartscale/collector/metrics_collector.py",
+        "smartscale/tests/test_metrics_collector.py"
+      ],
+      "inputs": "A non-empty list of resource samples and the configured flush count.",
+      "outputs": "A summary dictionary, a database write and callback input.",
+      "tradeoff": "Window means smooth detail while maxima preserve a different signal; the summary is not the original sample sequence."
+    },
+    {
+      "date": "2026-07-03",
+      "title": "Threshold classification",
+      "technologies": "Python \u00b7 threshold policy \u00b7 pytest",
+      "implementation": "check_thresholds() evaluates high CPU or high RAM first, then low CPU, returning high, low or normal. get_action_required() consumes these classifications.",
+      "concrete_output": "An explicit load-classification function and boundary-oriented policy tests.",
+      "technical_effect": "Makes decision conditions auditable. Branch priority prevents high RAM from being ignored by the later low-CPU branch.",
+      "classification": "Retrospective description of supplied artifacts, not dated personal activity",
+      "sources": [
+        "smartscale/collector/noise_filter.py",
+        "smartscale/tests/test_noise_filter.py"
+      ],
+      "inputs": "CPU and RAM averages plus configured high and low thresholds.",
+      "outputs": "One classification: high, low or normal.",
+      "tradeoff": "Thresholds are transparent but workload-specific; low-CPU classification is asymmetric with the high CPU-or-RAM rule."
+    },
+    {
+      "date": "2026-07-04",
+      "title": "Consecutive-state debounce",
+      "technologies": "Python \u00b7 consecutive-state history \u00b7 deterministic policy",
+      "implementation": "get_action_required() examines the most recent configured number of states. Sustained high states return scale_out; sustained low states return scale_in; insufficient or mixed history returns no_action.",
+      "concrete_output": "A debounce decision function with explicit action labels and testable state sequences.",
+      "technical_effect": "Requires sustained classification before emitting a scaling signal. This describes control behavior, not a measured false-alert reduction.",
+      "classification": "Retrospective description of supplied artifacts, not dated personal activity",
+      "sources": [
+        "smartscale/collector/noise_filter.py",
+        "smartscale/tests/test_noise_filter.py"
+      ],
+      "inputs": "A sequence of high/low/normal states and a required consecutive count.",
+      "outputs": "scale_out, scale_in or no_action.",
+      "tradeoff": "Requiring consecutive states delays action; the delay cannot itself prove improved alert quality."
+    },
+    {
+      "date": "2026-07-05",
+      "title": "First-week integration review",
+      "technologies": "Python \u00b7 pytest \u00b7 mocks \u00b7 integration boundaries",
+      "implementation": "The main callback links collected summaries to analysis paths, while integration tests exercise application components with simulated external dependencies.",
+      "concrete_output": "An orchestration callback and an integration-test module covering selected component interactions.",
+      "technical_effect": "Allows cross-component behavior to be examined without depending on a running provider or cloud account. Mocked outcomes do not establish live deployment.",
+      "classification": "Retrospective description of supplied artifacts, not dated personal activity",
+      "sources": [
+        "smartscale/main.py",
+        "smartscale/tests/test_integration.py"
+      ],
+      "inputs": "Collector callbacks and mocked provider/database/notifier interactions.",
+      "outputs": "Selected cross-component assertions in the integration test module.",
+      "tradeoff": "Mocks isolate contracts and failures but cannot reproduce all timing and network behavior."
+    },
+    {
+      "date": "2026-07-06",
+      "title": "SQLite schema and event model",
+      "technologies": "SQLite \u00b7 SQL schema \u00b7 JSON payloads",
+      "implementation": "schema.sql and db_manager.py define storage for raw metrics, hourly and daily summaries, events and server metadata. Insert/read functions separate these record types.",
+      "concrete_output": "A relational schema and database API for observations, aggregate history and advisory events.",
+      "technical_effect": "Keeps operational observations and decision events queryable without collapsing their different meanings into one table.",
+      "classification": "Retrospective description of supplied artifacts, not dated personal activity",
+      "sources": [
+        "smartscale/database/schema.sql",
+        "smartscale/database/db_manager.py"
+      ],
+      "inputs": "Raw observations, summary statistics, server metadata and event payloads.",
+      "outputs": "Typed record groups stored in SQLite tables and retrieved through database functions.",
+      "tradeoff": "A relational local store is easy to inspect; schema evolution and concurrent access need deliberate handling."
+    },
+    {
+      "date": "2026-07-07",
+      "title": "Database connection lifecycle",
+      "technologies": "Python \u00b7 sqlite3 \u00b7 threading.local \u00b7 SQLite WAL",
+      "implementation": "_get_pooled_conn() reuses a thread-local SQLite connection, assigns row access by field name and configures WAL and a busy timeout. Test fixtures redirect storage into isolated databases.",
+      "concrete_output": "A connection-management layer and temporary-database fixture support.",
+      "technical_effect": "Avoids sharing a single SQLite connection across worker threads and provides controlled test storage. Production contention performance remains unmeasured.",
+      "classification": "Retrospective description of supplied artifacts, not dated personal activity",
+      "sources": [
+        "smartscale/database/db_manager.py",
+        "smartscale/tests/conftest.py"
+      ],
+      "inputs": "A database path and a calling worker thread.",
+      "outputs": "A reusable sqlite3 connection scoped to that thread.",
+      "tradeoff": "Thread-local reuse avoids a shared connection while WAL and busy timeout do not eliminate all write contention."
+    },
+    {
+      "date": "2026-07-08",
+      "title": "Time windows and retrieval contracts",
+      "technologies": "SQLite \u00b7 Unix timestamps \u00b7 Python query helpers",
+      "implementation": "The database API accepts timestamp boundaries for metric and summary retrieval. Dashboard and analysis callers choose their own query windows.",
+      "concrete_output": "Time-bounded history retrieval functions and database tests.",
+      "technical_effect": "Lets consumers request relevant history instead of treating all retained observations as the current operating window. Exact boundary semantics are part of the query contract.",
+      "classification": "Retrospective description of supplied artifacts, not dated personal activity",
+      "sources": [
+        "smartscale/database/db_manager.py",
+        "smartscale/tests/test_db_manager.py"
+      ],
+      "inputs": "Start/end Unix timestamps and optional record-selection arguments.",
+      "outputs": "Rows restricted to the requested history window.",
+      "tradeoff": "Window boundaries determine inclusion; consumers must agree on units and temporal interpretation."
+    },
+    {
+      "date": "2026-07-09",
+      "title": "Raw-to-hourly retention",
+      "technologies": "pandas \u00b7 SQLite \u00b7 hourly aggregation",
+      "implementation": "_aggregate_raw_to_hourly() groups older raw rows by hour and calculates CPU/RAM mean, P95 and maximum before storing hourly summaries. The cleanup module uses a raw-data retention cutoff.",
+      "concrete_output": "An hourly-summary transformation for older raw telemetry.",
+      "technical_effect": "Retains statistical summaries while changing time resolution. P95 here is a usage-distribution statistic, not request latency; storage savings require separate measurement.",
+      "classification": "Retrospective description of supplied artifacts, not dated personal activity",
+      "sources": [
+        "smartscale/housekeeping/cleanup_job.py",
+        "smartscale/database/schema.sql"
+      ],
+      "inputs": "Raw rows older than the selected cutoff.",
+      "outputs": "Hourly buckets with CPU/RAM mean, P95 and maximum.",
+      "tradeoff": "Rollups retain selected statistics while losing the original temporal detail within each hour."
+    },
+    {
+      "date": "2026-07-10",
+      "title": "Hourly-to-daily retention",
+      "technologies": "pandas \u00b7 SQLite \u00b7 daily aggregation",
+      "implementation": "_aggregate_hourly_to_daily() groups older hourly records into UTC-aligned day buckets and writes daily summaries. Cleanup manages the second history tier.",
+      "concrete_output": "A daily-summary transformation extending the retention hierarchy beyond raw and hourly data.",
+      "technical_effect": "Supports longer history at coarser resolution. Daily summaries cannot recover the original short-lived sequence of observations.",
+      "classification": "Retrospective description of supplied artifacts, not dated personal activity",
+      "sources": [
+        "smartscale/housekeeping/cleanup_job.py",
+        "smartscale/database/db_manager.py"
+      ],
+      "inputs": "Older hourly summaries and the daily aggregation cutoff.",
+      "outputs": "Daily summaries aligned to UTC day buckets.",
+      "tradeoff": "A daily view enables coarser history analysis but can hide short-lived bursts and changes in sampling density."
+    },
+    {
+      "date": "2026-07-11",
+      "title": "Threading and scheduling",
+      "technologies": "Python \u00b7 threading.Lock \u00b7 threading.Event \u00b7 schedule \u00b7 signals",
+      "implementation": "main.py protects latest-summary access, schedules hourly analysis and nightly cleanup, starts a daemon notification thread and registers SIGINT/SIGTERM handling.",
+      "concrete_output": "An application lifecycle spanning collection, scheduled work and shutdown signaling.",
+      "technical_effect": "Coordinates concurrent responsibilities with explicit lifecycle primitives. Lock use alone does not establish end-to-end race freedom.",
+      "classification": "Retrospective description of supplied artifacts, not dated personal activity",
+      "sources": [
+        "smartscale/main.py",
+        "smartscale/collector/metrics_collector.py"
+      ],
+      "inputs": "Periodic callbacks, shared latest-summary state and termination signals.",
+      "outputs": "Coordinated background work and stop-event-driven shutdown behavior.",
+      "tradeoff": "Threads share memory conveniently but require synchronization and explicit shutdown coordination."
+    },
+    {
+      "date": "2026-07-12",
+      "title": "Second-week storage review",
+      "technologies": "SQLite \u00b7 pandas \u00b7 retention lifecycle",
+      "implementation": "db_manager.py supplies the storage operations used by cleanup_job.py to aggregate and remove older records. The event log remains separate from telemetry retention.",
+      "concrete_output": "A multi-resolution persistence path: raw observations, hourly summaries and daily summaries.",
+      "technical_effect": "Connects recent detail to longer-term history through explicit transformations. Repeated-run integrity and storage size need dedicated evaluation.",
+      "classification": "Retrospective description of supplied artifacts, not dated personal activity",
+      "sources": [
+        "smartscale/database/db_manager.py",
+        "smartscale/housekeeping/cleanup_job.py"
+      ],
+      "inputs": "Raw/hourly historical rows and configured retention boundaries.",
+      "outputs": "A hierarchy of recent detail and coarser historical summaries.",
+      "tradeoff": "Retention exchanges resolution for history management; row counts and storage savings need measurement."
+    },
+    {
+      "date": "2026-07-13",
+      "title": "AI provider abstraction",
+      "technologies": "Python \u00b7 requests \u00b7 Groq / OpenAI / Anthropic APIs",
+      "implementation": "_call_groq(), _call_openai() and _call_claude() encapsulate provider-specific requests. get_ai_recommendation() dispatches the selected provider and consumes the parsed response.",
+      "concrete_output": "Three provider request adapters behind a common recommendation interface.",
+      "technical_effect": "Keeps provider envelope differences inside the AI client rather than distributing them across collection and notification code.",
+      "classification": "Retrospective description of supplied artifacts, not dated personal activity",
+      "sources": [
+        "smartscale/analyzer/ai_client.py",
+        "smartscale/tests/test_integration.py"
+      ],
+      "inputs": "A provider choice and system/user messages describing resource context.",
+      "outputs": "A response normalized into the shared recommendation path.",
+      "tradeoff": "A common interface reduces provider coupling while each adapter still needs envelope and failure handling."
+    },
+    {
+      "date": "2026-07-14",
+      "title": "Prompt and recommendation contracts",
+      "technologies": "Python \u00b7 prompt templates \u00b7 JSON parsing \u00b7 response validation",
+      "implementation": "_build_user_prompt() prepares telemetry and historical context. _parse_json_response() and _validate_ai_response() check whether returned content can be consumed as a recommendation.",
+      "concrete_output": "Prompt construction, JSON extraction and validation of recommendation fields such as action, confidence and plan.",
+      "technical_effect": "Turns free-form provider responses into a constrained application boundary. Parsed confidence is not a measured accuracy score.",
+      "classification": "Retrospective description of supplied artifacts, not dated personal activity",
+      "sources": [
+        "smartscale/analyzer/prompts.py",
+        "smartscale/analyzer/ai_client.py"
+      ],
+      "inputs": "Telemetry context, historical summaries, recent events and configured plans.",
+      "outputs": "A parsed recommendation checked against expected fields and allowed values.",
+      "tradeoff": "A prompt can request structured output; application-side validation is still required."
+    },
+    {
+      "date": "2026-07-15",
+      "title": "Retry and local rate-limit behavior",
+      "technologies": "Python \u00b7 requests exceptions \u00b7 exponential backoff \u00b7 local rate limiting",
+      "implementation": "_check_rate_limit() applies a local request budget. _get_backoff_delay() supplies retry delays; the client handles HTTP and connection failures and falls back after exhausted attempts.",
+      "concrete_output": "A bounded retry path, local throttling behavior and an explicit fallback result.",
+      "technical_effect": "Separates transient request handling from normal advice. Retries trade additional wait time and request attempts for another opportunity to obtain valid output.",
+      "classification": "Retrospective description of supplied artifacts, not dated personal activity",
+      "sources": [
+        "smartscale/analyzer/ai_client.py",
+        "smartscale/tests/test_security.py"
+      ],
+      "inputs": "A recommendation request, local request history and provider outcomes.",
+      "outputs": "A validated recommendation or fallback after throttling/retry handling.",
+      "tradeoff": "Retries can recover transient failures at the cost of additional delay and attempts."
+    },
+    {
+      "date": "2026-07-16",
+      "title": "Fallback and failure observability",
+      "technologies": "Python \u00b7 structured event persistence \u00b7 diagnostic logging",
+      "implementation": "The AI client records analysis events and uses fallback responses when requests or validation fail. The current local-throttle path records that a recommendation was not requested.",
+      "concrete_output": "Stored advisory/fallback context that can be inspected alongside resource snapshots.",
+      "technical_effect": "Makes unavailable advice distinguishable from a successful no_action recommendation. The clarified local-throttle reason is later maintenance, not an accomplishment assigned to this reporting date.",
+      "classification": "Retrospective description of supplied artifacts, not dated personal activity",
+      "sources": [
+        "smartscale/analyzer/ai_client.py",
+        "smartscale/database/db_manager.py"
+      ],
+      "inputs": "Resource context and the outcome of requesting/parsing/validating advice.",
+      "outputs": "An advisory event with recommendation or failure/fallback context.",
+      "tradeoff": "Fallback preserves an application result shape but must retain enough diagnostic meaning to explain absent advice."
+    },
+    {
+      "date": "2026-07-17",
+      "title": "Notification adapter interfaces",
+      "technologies": "Python \u00b7 abstract base classes \u00b7 Telegram \u00b7 Slack \u00b7 Discord webhooks",
+      "implementation": "BaseNotifier defines the common send/formatting interface. create_notifier() constructs the configured adapter; notifier tests mock transport outcomes.",
+      "concrete_output": "A transport abstraction, provider factory and notification test definitions.",
+      "technical_effect": "Allows delivery channels to share a recommendation role while keeping channel-specific payload and error handling localized.",
+      "classification": "Retrospective description of supplied artifacts, not dated personal activity",
+      "sources": [
+        "smartscale/notifier/base.py",
+        "smartscale/notifier/__init__.py",
+        "smartscale/tests/test_notifiers.py"
+      ],
+      "inputs": "Metrics, a recommendation and notification-provider configuration.",
+      "outputs": "A formatted delivery attempt through the selected adapter.",
+      "tradeoff": "A common interface simplifies orchestration; transport success is narrower than confirmed recipient receipt."
+    },
+    {
+      "date": "2026-07-18",
+      "title": "Human approval and callback handling",
+      "technologies": "Python \u00b7 Telegram callbacks \u00b7 DigitalOcean adapter",
+      "implementation": "telegram_bot.py contains recommendation interaction and callback handling; vps_provider.py contains the infrastructure action boundary. Their integration requires the callback request to map to a supported action.",
+      "concrete_output": "A source-level approval interaction and a separate provider-action module.",
+      "technical_effect": "Places operator interaction between advice and consequential operations. Authorization, replay handling and live action safety require explicit verification.",
+      "classification": "Retrospective description of supplied artifacts, not dated personal activity",
+      "sources": [
+        "smartscale/notifier/telegram_bot.py",
+        "smartscale/actions/vps_provider.py"
+      ],
+      "inputs": "An operator-facing recommendation and a Telegram callback request.",
+      "outputs": "A callback path toward a separately implemented infrastructure action.",
+      "tradeoff": "Approval adds an interaction boundary; identity, replay and action-vocabulary mapping remain distinct concerns."
+    },
+    {
+      "date": "2026-07-19",
+      "title": "Third-week advisory review",
+      "technologies": "Python \u00b7 provider validation \u00b7 notifier factory \u00b7 integration tests",
+      "implementation": "The advisory client produces structured results that notification orchestration can format and route. The integration test module supplies simulated end-to-end context.",
+      "concrete_output": "A recommendation-to-notification path with inspectable adapters and test seams.",
+      "technical_effect": "Connects resource analysis to operator-visible messages without treating an AI response as an infrastructure action by itself.",
+      "classification": "Retrospective description of supplied artifacts, not dated personal activity",
+      "sources": [
+        "smartscale/analyzer/ai_client.py",
+        "smartscale/notifier/__init__.py",
+        "smartscale/tests/test_integration.py"
+      ],
+      "inputs": "Structured recommendations or fallback output plus selected channels.",
+      "outputs": "Messages routed through notification orchestration.",
+      "tradeoff": "Delivery should communicate uncertainty; model confidence and suggested cost fields are not validated business outcomes."
+    },
+    {
+      "date": "2026-07-20",
+      "title": "Infrastructure action safety",
+      "technologies": "Python \u00b7 requests \u00b7 DigitalOcean API \u00b7 dry-run configuration",
+      "implementation": "vps_provider.py implements supported plan-change actions with provider request handling and a dry-run path. Its tests mock cloud responses and unsupported action cases.",
+      "concrete_output": "A cloud action adapter with a testable simulation boundary.",
+      "technical_effect": "Isolates consequential infrastructure operations from the advisory layer. Policy scale_out/scale_in and vertical scale_up/scale_down labels still need an explicit contract.",
+      "classification": "Retrospective description of supplied artifacts, not dated personal activity",
+      "sources": [
+        "smartscale/actions/vps_provider.py",
+        "smartscale/tests/test_vps_provider.py"
+      ],
+      "inputs": "A supported action, target plan and cloud/dry-run settings.",
+      "outputs": "A simulated result or a provider-request action path.",
+      "tradeoff": "Cloud changes are consequential; a dry run does not establish live operational safety or rollback reliability."
+    },
+    {
+      "date": "2026-07-21",
+      "title": "Flask API and access boundaries",
+      "technologies": "Python \u00b7 Flask \u00b7 HTTP Basic authentication \u00b7 JSON APIs",
+      "implementation": "app.py protects operational routes with Basic authentication, serves dashboard HTML and exposes health, metric, event and server endpoints. Flask tests exercise selected request cases.",
+      "concrete_output": "A backend operator interface and machine-readable observation endpoints.",
+      "technical_effect": "Provides shared access to stored telemetry through HTML and JSON. Authentication presence does not replace a deployment or security assessment.",
+      "classification": "Retrospective description of supplied artifacts, not dated personal activity",
+      "sources": [
+        "smartscale/dashboard/app.py",
+        "smartscale/tests/test_dashboard.py"
+      ],
+      "inputs": "Authenticated HTTP requests and stored metric/event rows.",
+      "outputs": "Dashboard HTML and JSON responses; a separate health response.",
+      "tradeoff": "A small Flask interface is maintainable, but public deployment needs appropriate transport and operational controls."
+    },
+    {
+      "date": "2026-07-22",
+      "title": "Synthetic-versus-observed data",
+      "technologies": "Flask \u00b7 SQLite \u00b7 React \u00b7 synthetic fixtures",
+      "implementation": "The Flask dashboard has an opt-in demo-seeding setting in the current source. The React application initializes mock data and retains a fallback path when metrics/events cannot be fetched.",
+      "concrete_output": "Separate visible paths for source-driven dashboard rendering and synthetic UI demonstration.",
+      "technical_effect": "Makes demo provenance an explicit review concern. Flask default-off seeding was introduced during later maintenance and must not be backdated.",
+      "classification": "Retrospective description of supplied artifacts, not dated personal activity",
+      "sources": [
+        "smartscale/dashboard/app.py",
+        "smartscale/database/db_manager.py",
+        "smartscale/dashboard-ui/src/App.jsx"
+      ],
+      "inputs": "An explicit demo-mode setting or frontend API availability.",
+      "outputs": "Observed-data presentation or a clearly identified synthetic demonstration path.",
+      "tradeoff": "Demo fallback improves interface review but can obscure provenance unless its status is visible."
+    },
+    {
+      "date": "2026-07-23",
+      "title": "React presentation and API fallback",
+      "technologies": "React \u00b7 JavaScript \u00b7 Vite \u00b7 Recharts \u00b7 CSS",
+      "implementation": "App.jsx renders reusable statistic cards, CPU/RAM area charts and events. Its fetchData() path requests metrics and events and retains mock values when API access fails.",
+      "concrete_output": "A component-based dashboard source with charting, refresh state and API/demo presentation paths.",
+      "technical_effect": "Turns telemetry structures into a visual operator view. Frontend source completeness does not establish adoption or successful live backend integration.",
+      "classification": "Retrospective description of supplied artifacts, not dated personal activity",
+      "sources": [
+        "smartscale/dashboard-ui/src/App.jsx",
+        "smartscale/dashboard-ui/src/App.css"
+      ],
+      "inputs": "Metrics/event fetch responses, mock fallback data and refresh state.",
+      "outputs": "Statistic cards, resource time-series charts and an event view.",
+      "tradeoff": "Fallback enables UI inspection offline while requiring clear separation from live observations."
+    },
+    {
+      "date": "2026-07-24",
+      "title": "Historical trends and forecasting limits",
+      "technologies": "Python \u00b7 pandas \u00b7 NumPy \u00b7 rolling statistics \u00b7 linear trend estimation",
+      "implementation": "trend_analyzer.py builds history dataframes, calculates rolling z-scores, detects anomalies and estimates a trend from a numeric sequence. It also assembles trend reports.",
+      "concrete_output": "Statistical-analysis functions and a report/recommendation path separate from the fixed-threshold filter.",
+      "technical_effect": "Supports exploration of temporal behavior beyond instantaneous thresholds. Forecast accuracy and the effect on scaling decisions have not been evaluated.",
+      "classification": "Retrospective description of supplied artifacts, not dated personal activity",
+      "sources": [
+        "smartscale/analyzer/trend_analyzer.py",
+        "smartscale/database/db_manager.py"
+      ],
+      "inputs": "Timestamped history converted into pandas dataframes or numeric sequences.",
+      "outputs": "Z-scores, anomaly selections, trend estimates and report structures.",
+      "tradeoff": "Trend assumptions need held-out temporal evaluation; presence of a forecast path is not forecasting accuracy."
+    },
+    {
+      "date": "2026-07-25",
+      "title": "Benchmark design and measurement provenance",
+      "technologies": "Python \u00b7 perf_counter_ns \u00b7 JSON \u00b7 CSV \u00b7 SVG",
+      "implementation": "The independent run_benchmark.py runner generates seeded synthetic policy inputs, records timing samples and exports reproducibility metadata and summaries.",
+      "concrete_output": "An offline synthetic-policy experiment with raw-data and visualization outputs.",
+      "technical_effect": "Provides a reproducible measurement path for Python policy calls. This runner is post-internship work and does not measure LLM inference or company infrastructure.",
+      "classification": "Retrospective description of supplied artifacts, not dated personal activity",
+      "sources": [
+        "scripts/run_benchmark.py",
+        "benchmarks/methodology.md"
+      ],
+      "inputs": "A fixed random seed, synthetic workload size, repetitions and current environment.",
+      "outputs": "Raw timing samples, export files, plots and provenance for the independent experiment.",
+      "tradeoff": "Microbenchmarks characterize the measured function under stated conditions, not real service capacity."
+    },
+    {
+      "date": "2026-07-26",
+      "title": "Test coverage and reproducibility review",
+      "technologies": "pytest \u00b7 unittest \u00b7 mocks \u00b7 provenance checks",
+      "implementation": "Application tests define isolated checks for collector, database, policy, notifier and dashboard behavior. Portfolio tests check formulas, report generation and evidence boundaries.",
+      "concrete_output": "Executable test modules and separately dated verification artifacts.",
+      "technical_effect": "Supports repeatable checks of specified behaviors. A current pass count is not a historical internship result or a production-reliability percentage.",
+      "classification": "Retrospective description of supplied artifacts, not dated personal activity",
+      "sources": [
+        "smartscale/tests/test_integration.py",
+        "tests/test_portfolio.py",
+        "reports/generated/verification.json"
+      ],
+      "inputs": "Isolated fixtures, mocked integrations and current source versions.",
+      "outputs": "Assertions and separately dated execution/verification results.",
+      "tradeoff": "Passing selected cases establishes those observations, not exhaustive correctness or production uptime."
+    },
+    {
+      "date": "2026-07-27",
+      "title": "Individual and shared contribution accounting",
+      "technologies": "Git metadata \u00b7 JSON/YAML manifests \u00b7 contributor workflow",
+      "implementation": "The contribution manifest separates historical authored commits, activity ownership and joint outcomes. CONTRIBUTING.md describes independent accounts, feature branches and review practices.",
+      "concrete_output": "A transparent attribution registry and collaboration instructions.",
+      "technical_effect": "Keeps commit authorship distinct from total engineering contribution. Missing task attribution remains unknown rather than being filled using directory names.",
+      "classification": "Retrospective description of supplied artifacts, not dated personal activity",
+      "sources": [
+        "evidence/contribution-manifest.yaml",
+        "CONTRIBUTING.md"
+      ],
+      "inputs": "Git authorship records and independently supplied responsibility evidence.",
+      "outputs": "Separate records for authored commits, activity ownership and shared outcomes.",
+      "tradeoff": "Commit metadata is reproducible but cannot summarize all engineering effort or justify overall contribution percentages."
+    },
+    {
+      "date": "2026-07-28",
+      "title": "Monthly synthesis and publication readiness",
+      "technologies": "Markdown \u00b7 MkDocs Material \u00b7 Python report generation \u00b7 disclosure gates",
+      "implementation": "The technical archive connects source inventory, daily review pages, contribution records and a draft joint report. Publication review remains a separate gate.",
+      "concrete_output": "A navigable technical portfolio and report sources with an explicit outstanding-evidence list.",
+      "technical_effect": "Connects the engineering narrative to inspectable artifacts. The documentation is a later reconstruction; this reporting slot does not establish a historical closeout activity.",
+      "classification": "Retrospective description of supplied artifacts, not dated personal activity",
+      "sources": [
+        "docs/audit.md",
+        "reports/joint-final-report/report.md",
+        "evidence/publication-review.yaml"
+      ],
+      "inputs": "Source inventory, report text, evidence status and publication-review records.",
+      "outputs": "Linked technical documentation and report drafts with review gates.",
+      "tradeoff": "A polished narrative must remain consistent with the provenance and limits of its supporting material."
+    }
+  ]
+}

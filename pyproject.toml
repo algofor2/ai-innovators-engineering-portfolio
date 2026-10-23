@@ -1,0 +1,8 @@
+[project]
+name = "ai-engineering-internship-portfolio"
+version = "0.1.0"
+requires-python = ">=3.11"
+description = "Evidence validation and offline reproducibility for a draft technical portfolio"
+
+[tool.ruff]
+line-length = 110

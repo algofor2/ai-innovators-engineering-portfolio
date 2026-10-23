@@ -1,0 +1,36 @@
+name: Reviewed publication
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-portfolio.txt
+      - run: python scripts/validate_evidence.py --publication
+      - run: python scripts/build_site.py
+      - name: Verify generated content remains approved
+        run: python scripts/validate_evidence.py --publication
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: review-gate
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy approved documentation
+        id: deployment
+        uses: actions/deploy-pages@v4

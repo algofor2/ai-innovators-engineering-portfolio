@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "activities": [
+    {
+      "id": "E01",
+      "category": "pending verification",
+      "title": "Initial SmartScale source snapshot",
+      "date": "2026-06-22",
+      "owner": "mustafa",
+      "ownership_basis": "Git author metadata; implementation ownership not independently confirmed",
+      "commit": "3bd6e07525118083f0b5f864ba4c29cb3460dc3d",
+      "sources": [
+        "smartscale/main.py",
+        "smartscale/tests/test_integration.py"
+      ],
+      "stack": [
+        "Python",
+        "SQLite",
+        "Flask",
+        "psutil",
+        "pytest"
+      ],
+      "status": "artifact verified; internship relationship unverified"
+    },
+    {
+      "id": "E02",
+      "category": "pending verification",
+      "title": "Dashboard and scaling revision",
+      "date": "2026-07-30",
+      "owner": "mustafa",
+      "ownership_basis": "Git author metadata only",
+      "commit": "e38b8e4367f62ed832cd0e4424b69d890f46a9d2",
+      "sources": [
+        "smartscale/dashboard-ui/src/App.jsx",
+        "smartscale/collector/noise_filter.py",
+        "smartscale/database/db_manager.py"
+      ],
+      "stack": [
+        "React",
+        "Vite",
+        "pandas",
+        "Python"
+      ],
+      "status": "artifact verified; deployment and internship relationship unverified"
+    }
+  ]
+}

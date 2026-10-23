@@ -1,0 +1,15 @@
+{
+  "scope": "historical baseline e38b8e4; Git metadata only",
+  "authored_commits": {
+    "alperen": {
+      "count": 0,
+      "commit_share_percent": 0.0
+    },
+    "mustafa": {
+      "count": 2,
+      "commit_share_percent": 100.0
+    }
+  },
+  "production_performance": "Not measured",
+  "shared_outcomes": "Pending evidence"
+}

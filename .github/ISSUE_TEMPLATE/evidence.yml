@@ -1,0 +1,15 @@
+name: Evidence or correction
+description: Supply a non-sensitive evidence reference or correct attribution
+title: "Evidence: "
+body:
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Activity, source reference and date basis
+      description: Do not attach confidential records or personal documents.
+    validations:
+      required: true
+  - type: textarea
+    id: ownership
+    attributes:
+      label: Ownership and disclosure status

@@ -1,0 +1,28 @@
+{
+  "category": "reproducible post-internship experiment",
+  "date": "2026-10-21",
+  "owner": "unknown",
+  "ownership_basis": "Prepared with automation; no individual author attestation or commit created",
+  "base_revision": "e38b8e4367f62ed832cd0e4424b69d890f46a9d2",
+  "scope": "Uncommitted local portfolio tooling, offline reconstruction and validation maintenance; not internship work",
+  "source_hashes": {
+    "scripts/run_benchmark.py": "a283fefe13d7e1d83a54289fde97f28fd62f6a531104f7392e8056b53a90dd8d",
+    "scripts/validate_evidence.py": "4f8b9ebc9f9b24d54785c7e44966f825170800ad34e7007b0ee5bb70db9787f4",
+    "scripts/generate_reports.py": "4bd49aaca56d94027e1a29fded69c96d4ff193124be4261bee46a1294b5d946e",
+    "scripts/verify.py": "8e8a11659c529752c332677807365f2c971d7b7260ca055df11c6f632aa0028c",
+    "smartscale/config.py": "155ac14a2784d2ac3cf59ff0b9f48396ac09f1aa43ed105cfc87d1476f61debf",
+    "smartscale/dashboard/app.py": "9a2bc0dbbafc73a0b60cbbd17ddfb608974d9304b79d2a9cf2dd293d079b2ad9",
+    "smartscale/analyzer/ai_client.py": "745bce70156791b71ac1efcbe8b808cc8eee8b39b4ab112b65eac3877abcb8a7",
+    "smartscale/tests/test_portfolio_policy.py": "0bd07391ee6a429135d149b6c7e37dbcd3db795aa9c2de851352de8392d7c093",
+    "smartscale/tests/test_dashboard.py": "f8d7e3f11474bb038370baebb697841d282ffd8187336530ac2fc8fa117d1641"
+  },
+  "verification": "reports/generated/verification.json",
+  "changes": [
+    "Offline policy runner and provenance export",
+    "Evidence and publication gates",
+    "Report generation and local verification pipeline",
+    "Opt-in Flask demo seeding",
+    "Specific local rate-limit fallback reason",
+    "Translation-stale assertion repairs and reconstruction-equivalence check"
+  ]
+}

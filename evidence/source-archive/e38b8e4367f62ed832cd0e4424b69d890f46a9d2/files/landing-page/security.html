@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security Overview — SmartScale.AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#logo-grad)" stroke-width="2.5"/><path d="M2 17L12 22L22 17" stroke="url(#logo-grad)" stroke-width="2.5"/><path d="M2 12L12 17L22 12" stroke="url(#logo-grad)" stroke-width="2.5"/><defs><linearGradient id="logo-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#2563EB"/><stop offset="1" stop-color="#0EA5E9"/></linearGradient></defs></svg>
+        </div>
+        <span class="brand-name">SmartScale<span class="gradient-text">.AI</span></span>
+        <span class="badge-exp">2026 Enterprise</span>
+      </a>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#features">Features</a>
+        <a href="docs.html">Docs</a>
+        <a href="api.html">API</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Sales</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="contact.html" class="btn btn-primary">Start Free Trial</a>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Content -->
+  <main class="page-main container">
+    <div class="page-header">
+      <span class="section-tag">ENTERPRISE COMPLIANCE</span>
+      <h1 class="page-title">Bank-Grade Infrastructure Security</h1>
+      <p class="page-subtitle">Learn how SmartScale.AI safeguards your environment with zero secret exposure, timing-attack protection, and strict access controls.</p>
+    </div>
+
+    <div class="docs-content light-card" style="max-width: 960px; margin: 0 auto 60px;">
+      <section>
+        <h2>1. Automated Log Sanitization (SanitizeFilter)</h2>
+        <p>Our custom <code>SanitizeFilter</code> automatically scans log outputs in real-time and masks Groq, OpenAI, Anthropic, Telegram, and DigitalOcean API keys using regex pattern filtering.</p>
+      </section>
+
+      <section style="margin-top: 40px;">
+        <h2>2. Constant-Time Timing Attack Mitigation</h2>
+        <p>Authentication modules utilize Python's <code>secrets.compare_digest()</code> to prevent side-channel timing analysis during credential verification.</p>
+      </section>
+
+      <section style="margin-top: 40px;">
+        <h2>3. Human-in-the-Loop Zero Trust Governance</h2>
+        <p>By default, SmartScale.AI will never alter server state autonomously without explicit Telegram/Slack callback button confirmation from authorized DevOps engineers.</p>
+      </section>
+
+      <section style="margin-top: 40px;">
+        <h2>4. ISO 27001 & SOC-2 Compliance</h2>
+        <p>SmartScale.AI Inc. maintains annual ISO 27001 certification and SOC-2 Type II audit reports available for Enterprise clients upon NDA request.</p>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <span class="brand-name">SmartScale<span class="gradient-text">.AI</span></span>
+        <p>Autonomous Cloud Resource Optimization & Resilient Infrastructure Agent.</p>
+        <p class="copyright">&copy; 2026 SmartScale.AI Inc. All rights reserved.</p>
+      </div>
+      <div class="footer-links">
+        <div class="link-group">
+          <h4>Product</h4>
+          <a href="index.html#features">Features</a>
+          <a href="index.html#pricing">Pricing</a>
+          <a href="index.html#roi-calculator">ROI Calculator</a>
+        </div>
+        <div class="link-group">
+          <h4>Resources</h4>
+          <a href="docs.html">Documentation</a>
+          <a href="api.html">API Reference</a>
+          <a href="security.html">Security Overview</a>
+        </div>
+        <div class="link-group">
+          <h4>Company</h4>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact Sales</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

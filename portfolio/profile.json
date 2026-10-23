@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "title": "SmartScale",
+  "headline": "Making infrastructure decisions inspectable.",
+  "summary": "A resource-scaling advisory system connecting host telemetry, deterministic policy, AI recommendations and operator approval.",
+  "track": "AI infrastructure · Backend systems · Reliability",
+  "authors": [
+    "Alperen Sümeroğlu",
+    "Mustafa Şenoğlu"
+  ],
+  "author_status": "Contributor names supplied by the user; individual task attribution and Mustafa’s GitHub account remain under review.",
+  "period_source": "evidence/reporting-period.json",
+  "publication_status": "Review draft — not cleared for publication",
+  "organization_claim": "User-supplied Microsoft Turkey certificates describe completion of the AI Innovators Internship Program in Summer 2026. Issuer authentication, formal employment titles and individual start/end dates are not independently verified. Independently authored portfolio.",
+  "case_studies": [
+    {
+      "id": "telemetry-policy",
+      "title": "From telemetry to a deterministic decision",
+      "focus": "Sampling, aggregation, threshold semantics and stateful debounce.",
+      "page": "case-studies/telemetry-policy.md",
+      "source_paths": [
+        "smartscale/collector/metrics_collector.py",
+        "smartscale/collector/noise_filter.py",
+        "smartscale/main.py"
+      ]
+    },
+    {
+      "id": "advisory-boundaries",
+      "title": "Keeping model advice behind explicit boundaries",
+      "focus": "Provider contracts, fallback behavior and the approval-to-action interface.",
+      "page": "case-studies/advisory-boundaries.md",
+      "source_paths": [
+        "smartscale/analyzer/ai_client.py",
+        "smartscale/notifier/telegram_bot.py",
+        "smartscale/actions/vps_provider.py"
+      ]
+    },
+    {
+      "id": "data-provenance",
+      "title": "Separating a convincing demo from observed evidence",
+      "focus": "Synthetic fallback data, read-side writes and isolated verification.",
+      "page": "case-studies/data-provenance.md",
+      "source_paths": [
+        "smartscale/dashboard/app.py",
+        "smartscale/dashboard-ui/src/App.jsx",
+        "smartscale/tests/test_dashboard.py"
+      ]
+    }
+  ]
+}

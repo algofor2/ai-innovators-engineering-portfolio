@@ -1,0 +1,38 @@
+site_name: SmartScale | Engineering Portfolio
+site_description: Independently authored SmartScale portfolio · draft review
+use_directory_urls: true
+theme:
+  name: material
+  language: en
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    primary: blue grey
+    accent: teal
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.top
+    - content.code.copy
+extra_css:
+  - assets/portfolio.css?v=20261023b
+extra_javascript:
+  - assets/journal.js?v=20261023b
+markdown_extensions:
+  - admonition
+  - tables
+  - attr_list
+  - md_in_html
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+nav:
+  - Technical work: index.md
+  - Daily journal: timeline.md
+  - Project report: project.md
+  - System architecture: architecture.md
+  - Tests & validation: validation.md
+  - Certificates: certificates.md

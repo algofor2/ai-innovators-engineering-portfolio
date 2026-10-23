@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation — SmartScale.AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#logo-grad)" stroke-width="2.5"/><path d="M2 17L12 22L22 17" stroke="url(#logo-grad)" stroke-width="2.5"/><path d="M2 12L12 17L22 12" stroke="url(#logo-grad)" stroke-width="2.5"/><defs><linearGradient id="logo-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#2563EB"/><stop offset="1" stop-color="#0EA5E9"/></linearGradient></defs></svg>
+        </div>
+        <span class="brand-name">SmartScale<span class="gradient-text">.AI</span></span>
+        <span class="badge-exp">2026 Enterprise</span>
+      </a>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#features">Features</a>
+        <a href="docs.html" class="active">Docs</a>
+        <a href="api.html">API</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Sales</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="contact.html" class="btn btn-primary">Start Free Trial</a>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Content -->
+  <main class="page-main container">
+    <div class="page-header">
+      <span class="section-tag">DEVELOPER DOCUMENTATION</span>
+      <h1 class="page-title">SmartScale.AI Architecture & Setup Guide</h1>
+      <p class="page-subtitle">Everything you need to install the agent, configure environment variables, and link notification bots.</p>
+    </div>
+
+    <!-- Quick Nav Grid -->
+    <div class="quick-nav-grid">
+      <a href="#install" class="quick-nav-card">
+        <span class="quick-nav-num">1</span>
+        <span>Quick Agent Installation</span>
+      </a>
+      <a href="#env" class="quick-nav-card">
+        <span class="quick-nav-num">2</span>
+        <span>Environment Configuration (.env)</span>
+      </a>
+      <a href="#service" class="quick-nav-card">
+        <span class="quick-nav-num">3</span>
+        <span>Systemd Service Management</span>
+      </a>
+      <a href="#telegram" class="quick-nav-card">
+        <span class="quick-nav-num">4</span>
+        <span>Telegram Bot & Callback Setup</span>
+      </a>
+    </div>
+
+    <div class="docs-layout">
+      <!-- Sticky Sidebar -->
+      <aside class="docs-sidebar light-card">
+        <h3>Documentation Index</h3>
+        <ul>
+          <li><a href="#install" class="active">⚡ 1. Agent Installation</a></li>
+          <li><a href="#env">⚙️ 2. Environment Variables</a></li>
+          <li><a href="#service">🛠 3. Systemd Integration</a></li>
+          <li><a href="#telegram">🤖 4. Telegram Bot Callback</a></li>
+        </ul>
+      </aside>
+
+      <!-- Main Docs Article -->
+      <article class="docs-content light-card">
+        <!-- Section 1 -->
+        <section id="install">
+          <h2>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            1. Quick Agent Installation
+          </h2>
+          <p>Deploy the lightweight SmartScale.AI daemon on any Linux instance (Ubuntu 22.04+, Debian 12+, RHEL 9+). The agent runs with sub-1% CPU and 12MB RAM overhead.</p>
+
+          <div class="code-container">
+            <div class="code-header">
+              <span class="code-title">terminal.sh</span>
+              <button class="code-copy-btn">Copy Command</button>
+            </div>
+            <div class="code-box">
+              <code>curl -sSL https://get.smartscale.ai/install.sh | bash -s -- --token YOUR_SERVER_TOKEN</code>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2 -->
+        <section id="env">
+          <h2>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            2. Environment Configuration (.env)
+          </h2>
+          <p>The agent configuration file is located at <code>/etc/smartscale/smartscale.env</code>. All secrets are automatically sanitized from logs.</p>
+
+          <div class="code-container">
+            <div class="code-header">
+              <span class="code-title">/etc/smartscale/smartscale.env</span>
+              <button class="code-copy-btn">Copy Config</button>
+            </div>
+            <div class="code-box">
+              <code># AI Reasoning Engine (groq | openai | claude)
+AI_PROVIDER=groq
+GROQ_API_KEY=gsk_your_api_key_here
+
+# Telegram Notification Bot
+TELEGRAM_BOT_TOKEN=123456:ABCdefGHIjklMNOpqrsTUVwxyz
+TELEGRAM_CHAT_ID=987654321
+
+# DigitalOcean Safety Mode (True = Test Mode, False = Live Resize)
+DO_DRY_RUN=True
+CURRENT_PLAN_NAME=Basic-1vCPU-1GB
+
+# High-Frequency Telemetry & Noise Filter Thresholds
+COLLECT_INTERVAL_SECONDS=10
+BUFFER_FLUSH_COUNT=6
+ANOMALY_ZSCORE_THRESHOLD=2.5
+DEBOUNCE_COUNT=3</code>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3 -->
+        <section id="service">
+          <h2>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            3. Systemd Service Control
+          </h2>
+          <p>Control the background monitoring daemon using standard systemctl commands:</p>
+
+          <div class="code-container">
+            <div class="code-header">
+              <span class="code-title">bash terminal</span>
+              <button class="code-copy-btn">Copy Commands</button>
+            </div>
+            <div class="code-box">
+              <code># Start and enable systemd daemon
+sudo systemctl enable --now smartscale
+
+# Check status & uptime
+sudo systemctl status smartscale
+
+# Inspect real-time sanitized logs
+sudo journalctl -u smartscale -f --no-pager</code>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4 -->
+        <section id="telegram">
+          <h2>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            4. Telegram Bot Callback Setup
+          </h2>
+          <p>Create your bot using <strong>@BotFather</strong> on Telegram, obtain your token, and send <code>/start</code> to your bot to link your account for 1-tap resize approvals.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <span class="brand-name">SmartScale<span class="gradient-text">.AI</span></span>
+        <p>Autonomous Cloud Resource Optimization & Resilient Infrastructure Agent.</p>
+        <p class="copyright">&copy; 2026 SmartScale.AI Inc. All rights reserved.</p>
+      </div>
+      <div class="footer-links">
+        <div class="link-group">
+          <h4>Product</h4>
+          <a href="index.html#features">Features</a>
+          <a href="index.html#pricing">Pricing</a>
+          <a href="index.html#roi-calculator">ROI Calculator</a>
+        </div>
+        <div class="link-group">
+          <h4>Resources</h4>
+          <a href="docs.html">Documentation</a>
+          <a href="api.html">API Reference</a>
+          <a href="security.html">Security Overview</a>
+        </div>
+        <div class="link-group">
+          <h4>Company</h4>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact Sales</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

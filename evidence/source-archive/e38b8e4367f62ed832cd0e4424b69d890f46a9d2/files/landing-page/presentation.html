@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartScale.AI — Microsoft AI Innovators 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --blue:#0078D4;--blue-l:#50E6FF;--purple:#8661C5;--purple-l:#C77DFF;
+      --green:#107C10;--red:#D13438;--orange:#FF8C00;
+      --dark:#0D1117;--surface:#161B22;--surface2:#1C2128;--border:#30363D;
+      --text:#F0F6FC;--text2:#8B949E;--text3:#6E7681;
+      --grad:linear-gradient(135deg,#0078D4 0%,#50E6FF 50%,#8661C5 100%);
+      --grad2:linear-gradient(135deg,#0078D4,#00BCF2);
+    }
+    html,body{width:100%;height:100%;font-family:'Inter',sans-serif;background:var(--dark);overflow:hidden;color:var(--text);-webkit-font-smoothing:antialiased}
+
+    /* ── Top Bar ── */
+    .topbar{position:fixed;top:0;left:0;right:0;height:3px;z-index:400;background:var(--grad)}
+
+    /* ── Slide ── */
+    .deck{position:relative;width:100vw;height:100vh}
+    .slide{
+      position:absolute;inset:0;display:flex;flex-direction:column;
+      justify-content:center;padding:70px 100px 90px;
+      opacity:0;transform:translateY(10px);pointer-events:none;
+      transition:opacity .45s cubic-bezier(.4,0,.2,1),transform .45s cubic-bezier(.4,0,.2,1);
+      background:var(--dark)
+    }
+    .slide.active{opacity:1;transform:translateY(0);pointer-events:auto}
+
+    /* ── Badge ── */
+    .badge{
+      position:absolute;top:24px;left:100px;
+      font-size:.6rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+      color:var(--blue-l);display:flex;align-items:center;gap:8px
+    }
+    .badge::before{content:'';width:20px;height:2px;background:var(--blue-l);border-radius:1px}
+
+    /* ── Counter / Progress / Nav ── */
+    .counter{position:fixed;bottom:22px;right:44px;font-size:.72rem;font-weight:600;color:var(--text3);font-family:'JetBrains Mono',monospace;z-index:400}
+    .prog-track{position:fixed;bottom:0;left:0;right:0;height:3px;background:var(--border);z-index:400}
+    .prog-fill{height:100%;background:var(--grad);transition:width .45s cubic-bezier(.4,0,.2,1)}
+    .nav{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:400}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--border);border:none;cursor:pointer;transition:all .3s}
+    .dot.active{background:var(--blue-l);box-shadow:0 0 8px rgba(80,230,255,.4)}
+    .keyhint{position:fixed;bottom:20px;left:44px;font-size:.6rem;color:var(--text3);z-index:400;font-family:'JetBrains Mono',monospace}
+
+    /* ── Typography ── */
+    h1{font-size:2.8rem;font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:12px}
+    h2{font-size:1.9rem;font-weight:800;line-height:1.12;letter-spacing:-.02em;margin-bottom:10px}
+    h3{font-size:1rem;font-weight:700;margin-bottom:6px}
+    p,li{font-size:.88rem;color:var(--text2);line-height:1.65}
+    .sub{font-size:1.05rem;color:var(--text2);max-width:640px;line-height:1.7}
+    .tag{display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-l);margin-bottom:12px}
+    .gt{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .divider{width:50px;height:3px;background:var(--grad);border-radius:2px;margin:14px 0 22px}
+
+    /* ── Grid ── */
+    .g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+    .g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}
+
+    /* ── Card ── */
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;transition:border-color .3s}
+    .card:hover{border-color:var(--blue)}
+    .card h4{font-size:.82rem;font-weight:700;margin-bottom:4px}
+    .card p{font-size:.8rem;color:var(--text2);line-height:1.5}
+    .card .ic{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;margin-bottom:10px}
+
+    /* ── Team ── */
+    .team{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px;position:relative;overflow:hidden}
+    .team::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+    .team.t1::before{background:linear-gradient(90deg,#0078D4,#50E6FF)}
+    .team.t2::before{background:linear-gradient(90deg,#8661C5,#C77DFF)}
+    .team .av{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:800;margin-bottom:10px}
+    .t1 .av{background:rgba(0,120,212,.15);color:var(--blue-l)}
+    .t2 .av{background:rgba(134,97,197,.15);color:var(--purple-l)}
+    .team .nm{font-size:1rem;font-weight:800;margin-bottom:2px}
+    .team .rl{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px}
+    .t1 .rl{color:var(--blue-l)}
+    .t2 .rl{color:var(--purple-l)}
+    .team ul{list-style:none}
+    .team li{font-size:.8rem;color:var(--text2);padding:4px 0 4px 16px;position:relative;line-height:1.45}
+    .team li::before{content:'';position:absolute;left:0;top:10px;width:5px;height:5px;border-radius:50%}
+    .t1 li::before{background:var(--blue-l)}
+    .t2 li::before{background:var(--purple-l)}
+
+    /* ── Flow ── */
+    .flow{display:flex;align-items:center;gap:0;margin:20px 0;flex-wrap:wrap;justify-content:center}
+    .fs{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 16px;font-size:.75rem;font-weight:600;text-align:center;min-width:100px}
+    .fa{color:var(--blue-l);font-size:1.1rem;padding:0 4px;font-weight:300}
+
+    /* ── Code Block ── */
+    .codeblock{
+      background:#0D1117;border:1px solid var(--border);border-radius:10px;
+      padding:16px 20px;margin-top:14px;
+      font-family:'JetBrains Mono',monospace;font-size:.72rem;
+      line-height:1.8;color:var(--text2);overflow-x:auto
+    }
+    .codeblock .kw{color:#FF7B72}
+    .codeblock .fn{color:#D2A8FF}
+    .codeblock .st{color:#A5D6FF}
+    .codeblock .cm{color:#6E7681;font-style:italic}
+    .codeblock .num{color:#79C0FF}
+
+    /* ── Table ── */
+    .tbl{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:12px}
+    .tbl th{text-align:left;padding:8px 12px;background:var(--surface2);color:var(--text3);font-weight:700;font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--border)}
+    .tbl th:first-child{border-radius:6px 0 0 0}
+    .tbl th:last-child{border-radius:0 6px 0 0}
+    .tbl td{padding:8px 12px;border-bottom:1px solid var(--border);color:var(--text2)}
+    .tbl tr:last-child td{border-bottom:none}
+
+    /* ── Stat ── */
+    .stat{text-align:center;padding:16px 8px}
+    .stat .n{font-size:1.8rem;font-weight:900;line-height:1}
+    .stat .l{font-size:.65rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+
+    /* ── Pills ── */
+    .pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+    .pill{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:4px 12px;font-size:.7rem;font-weight:600;color:var(--text2)}
+
+    /* ── Speaker Script ── */
+    .script-box{
+      position:absolute;bottom:52px;left:100px;right:100px;
+      background:linear-gradient(135deg,rgba(0,120,212,.08),rgba(134,97,197,.08));
+      border:1px solid rgba(0,120,212,.2);
+      border-radius:10px;padding:14px 20px;
+      font-size:.75rem;color:var(--text2);line-height:1.7;
+      font-style:italic;
+    }
+    .script-box span{font-style:normal}
+    .script-box::before{
+      content:'🎬 VİDEO SCRİPTİ — KİM NE DİYECEK:';display:block;
+      font-style:normal;font-size:.6rem;font-weight:700;
+      letter-spacing:.12em;text-transform:uppercase;
+      color:var(--blue-l);margin-bottom:8px
+    }
+
+    /* ── Speaker Badge ── */
+    .speaker-badge{
+      position:absolute;top:24px;right:100px;
+      font-size:.7rem;font-weight:800;
+      letter-spacing:.08em;text-transform:uppercase;
+      padding:6px 16px;border-radius:20px;
+      display:flex;align-items:center;gap:6px;
+    }
+    .speaker-badge.m{
+      background:rgba(0,120,212,.15);color:var(--blue-l);
+      border:1px solid rgba(0,120,212,.3);
+    }
+    .speaker-badge.a{
+      background:rgba(134,97,197,.15);color:var(--purple-l);
+      border:1px solid rgba(134,97,197,.3);
+    }
+    .speaker-badge .dot-s{width:8px;height:8px;border-radius:50%}
+    .speaker-badge.m .dot-s{background:var(--blue-l)}
+    .speaker-badge.a .dot-s{background:var(--purple-l)}
+    .speaker-badge.both{
+      background:linear-gradient(135deg,rgba(0,120,212,.15),rgba(134,97,197,.15));
+      color:var(--text);
+      border:1px solid rgba(0,120,212,.2);
+    }
+    .speaker-badge.both .dot-s{background:var(--grad)}
+
+    /* ── CTA ── */
+    .cta{align-items:center;text-align:center}
+    .cta h1{font-size:3rem}
+    .cta-btn{
+      display:inline-block;margin-top:24px;padding:12px 36px;
+      background:var(--grad);color:#fff;border-radius:50px;
+      text-decoration:none;font-weight:700;font-size:.9rem;
+      box-shadow:0 8px 32px rgba(0,120,212,.35);
+      transition:transform .2s,box-shadow .2s
+    }
+    .cta-btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(0,120,212,.5)}
+
+    /* ── Title center ── */
+    .tc{text-align:center;align-items:center}
+    .tc h1{font-size:3.2rem;max-width:800px}
+    .tc .sub{margin:0 auto;text-align:center}
+    .tc .meta{margin-top:40px;font-size:.82rem;color:var(--text3);line-height:2}
+    .tc .meta strong{color:var(--text2)}
+
+    /* ── Anim ── */
+    @keyframes fu{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    .slide.active .a{animation:fu .55s cubic-bezier(.4,0,.2,1) forwards;opacity:0}
+    .slide.active .a.d1{animation-delay:.08s}
+    .slide.active .a.d2{animation-delay:.16s}
+    .slide.active .a.d3{animation-delay:.24s}
+    .slide.active .a.d4{animation-delay:.32s}
+    .slide.active .a.d5{animation-delay:.40s}
+    .slide.active .a.d6{animation-delay:.48s}
+  </style>
+</head>
+<body>
+
+<div class="topbar"></div>
+<div class="prog-track"><div class="prog-fill" id="pf"></div></div>
+<div class="counter" id="ct">01 / 08</div>
+<div class="nav" id="nd"></div>
+<div class="keyhint">← → veya Space</div>
+
+<div class="deck" id="deck">
+
+  <!-- ════════════════ SLIDE 1: KAPAK ════════════════ -->
+  <div class="slide tc active" data-i="0">
+    <div class="badge a d1">MICROSOFT AI INNOVATORS 2026</div>
+    <div class="speaker-badge m a d1"><span class="dot-s"></span> MUSTAFA SUNUYOR</div>
+    <svg class="a d1" width="52" height="52" viewBox="0 0 24 24" fill="none" style="margin-bottom:20px">
+      <rect x="1" y="1" width="10" height="10" rx="1" fill="#F25022"/>
+      <rect x="13" y="1" width="10" height="10" rx="1" fill="#7FBA00"/>
+      <rect x="1" y="13" width="10" height="10" rx="1" fill="#00A4EF"/>
+      <rect x="13" y="13" width="10" height="10" rx="1" fill="#FFB900"/>
+    </svg>
+    <h1 class="a d2"><span class="gt">SmartScale.AI</span></h1>
+    <p class="sub a d3">Yapay Zeka Destekli Sunucu Kaynak Yönetimi ve Otonom Ölçekleme Platformu</p>
+    <p class="meta a d4">
+      <strong>Mustafa Şenoğlu</strong> & <strong>Alperen [Soyadı]</strong><br>
+      Microsoft AI Skills Challenge — Temmuz 2026
+    </p>
+    <div class="script-box a d5">
+      <span style="color:#50E6FF;font-weight:700;font-style:normal">MUSTAFA:</span> "Merhaba, ben Mustafa."<br>
+      <span style="color:#C77DFF;font-weight:700;font-style:normal">ALPEREN:</span> "Ben Alperen."<br>
+      <span style="color:#50E6FF;font-weight:700;font-style:normal">MUSTAFA:</span> "Bugün SmartScale.AI'ı anlatacağız — yapay zeka kullanarak VPS sunucularını otomatik izleyen ve ölçekleme önerisi üreten bir sistem geliştirdik."
+    </div>
+  </div>
+
+  <!-- ════════════════ SLIDE 2: PROBLEM ════════════════ -->
+  <div class="slide" data-i="1">
+    <div class="badge a d1">PROBLEM</div>
+    <div class="speaker-badge m a d1"><span class="dot-s"></span> MUSTAFA SUNUYOR</div>
+    <h2 class="a d1">Bulut Sunucularında <span class="gt">Kaynak İsrafı</span></h2>
+    <div class="divider a d2"></div>
+    <p class="sub a d2" style="margin-bottom:22px">
+      Her VPS operatörü aynı soruyla boğuşur: <strong style="color:var(--text)">"Sunucuyu ne zaman büyütmeli, ne zaman küçültmeliyim?"</strong>
+    </p>
+    <div class="g2 a d3">
+      <div class="card" style="border-left:3px solid var(--red)">
+        <div class="ic" style="background:rgba(209,52,56,.1);color:var(--red)">!</div>
+        <h4>Overprovisioning</h4>
+        <p>CPU %5'te çalışır ama <strong style="color:var(--red)">tam fiyat ödenir.</strong> Bütçenin %35-45'i israf.</p>
+      </div>
+      <div class="card" style="border-left:3px solid var(--orange)">
+        <div class="ic" style="background:rgba(255,140,0,.1);color:var(--orange)">!</div>
+        <h4>Underprovisioning</h4>
+        <p>Trafik artar sunucu çöker → <strong style="color:var(--orange)">downtime.</strong> Müşteri kaybı, SLA ihlali.</p>
+      </div>
+    </div>
+    <p class="a d4" style="margin-top:18px;font-size:.85rem;color:var(--text3);text-align:center">
+      Manüel izleme yetersiz → <strong style="color:var(--blue-l)">Otomatik, akıllı</strong> bir çözüme ihtiyaç var.
+    </p>
+    <div class="script-box a d5">
+      <span style="color:#C77DFF;font-weight:700;font-style:normal">ALPEREN:</span> "Bulut sunucularında en büyük problem şu: ya fazla para ödüyorsun, ya da sunucun çöküyor. İkisi de şirkete zarar veriyor."<br>
+      <span style="color:#50E6FF;font-weight:700;font-style:normal">MUSTAFA:</span> "Manüel izleme yetersiz. Biz bu problemi çözmek için otomatik ve akıllı bir sistem geliştirdik — SmartScale."
+    </div>
+  </div>
+
+  <!-- ════════════════ SLIDE 3: NASIL ÇALIŞIYOR ════════════════ -->
+  <div class="slide" data-i="2">
+    <div class="badge a d1">SİSTEM MİMARİSİ</div>
+    <div class="speaker-badge m a d1"><span class="dot-s"></span> MUSTAFA SUNUYOR</div>
+    <h2 class="a d1">SmartScale <span class="gt">Nasıl Çalışıyor?</span></h2>
+    <div class="divider a d2"></div>
+
+    <div class="flow a d3">
+      <div class="fs">psutil<br><small style="color:var(--text3)">10sn aralıkla</small></div>
+      <div class="fa">→</div>
+      <div class="fs">Z-Score<br><small style="color:var(--text3)">anomali tespit</small></div>
+      <div class="fa">→</div>
+      <div class="fs">Debounce<br><small style="color:var(--text3)">3x onay</small></div>
+      <div class="fa">→</div>
+      <div class="fs">AI LLM<br><small style="color:var(--text3)">Groq / GPT / Claude</small></div>
+      <div class="fa">→</div>
+      <div class="fs">Telegram<br><small style="color:var(--text3)">onay butonu</small></div>
+      <div class="fa">→</div>
+      <div class="fs">VPS Resize<br><small style="color:var(--text3)">DO API</small></div>
+    </div>
+
+    <div class="codeblock a d4">
+      <span class="cm"># noise_filter.py — Gürültü Filtresi Mantığı</span><br>
+      <span class="kw">def</span> <span class="fn">check_thresholds</span>(cpu_avg, ram_avg):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> cpu_avg >= <span class="num">85.0</span> <span class="kw">or</span> ram_avg >= <span class="num">90.0</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> <span class="st">"high"</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> cpu_avg <= <span class="num">20.0</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> <span class="st">"low"</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> <span class="st">"normal"</span><br><br>
+      <span class="cm"># Debounce: Ardışık 3 "high" = gerçek anomali</span><br>
+      <span class="kw">def</span> <span class="fn">get_action_required</span>(history):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> history[-<span class="num">3</span>:].count(<span class="st">"high"</span>) == <span class="num">3</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> <span class="st">"scale_out"</span>
+    </div>
+
+    <div class="pills a d5">
+      <span class="pill">Python 3.11+</span>
+      <span class="pill">psutil</span>
+      <span class="pill">SQLite</span>
+      <span class="pill">Flask</span>
+      <span class="pill">Groq/OpenAI/Claude</span>
+      <span class="pill">Telegram Bot</span>
+      <span class="pill">DigitalOcean API</span>
+    </div>
+    <div class="script-box a d6">
+      <span style="color:#50E6FF;font-weight:700;font-style:normal">MUSTAFA:</span> "Sistem 6 aşamalı bir pipeline'la çalışıyor: psutil ile her 10 saniyede veri toplanır."<br>
+      <span style="color:#C77DFF;font-weight:700;font-style:normal">ALPEREN:</span> "Z-Score ile anomali tespit edilir, 3 kez üst üste anomali olursa gerçek kabul edilir."<br>
+      <span style="color:#50E6FF;font-weight:700;font-style:normal">MUSTAFA:</span> "AI'a sorulur, Telegram'dan onay istenir, onay gelince VPS otomatik resize edilir."
+    </div>
+  </div>
+
+  <!-- ════════════════ SLIDE 4: MUSTAFA ════════════════ -->
+  <div class="slide" data-i="3">
+    <div class="badge a d1">EKİP — MUSTAFA</div>
+    <div class="speaker-badge m a d1"><span class="dot-s"></span> MUSTAFA SUNUYOR</div>
+    <div class="g2">
+      <div>
+        <div class="team t1 a d1">
+          <div class="av">M</div>
+          <div class="nm">Mustafa Şenoğlu</div>
+          <div class="rl">Backend & Çekirdek Sistem Mimarisi</div>
+          <ul>
+            <li><strong>config.py</strong> — .env yönetimi, validasyon, log maskeleme</li>
+            <li><strong>database/</strong> — SQLite şeması, WAL mode, thread-safe CRUD</li>
+            <li><strong>collector/</strong> — psutil metrik toplama thread'i + Z-Score/Debounce</li>
+            <li><strong>analyzer/</strong> — Groq/OpenAI/Claude API + exponential backoff retry</li>
+            <li><strong>main.py</strong> — Schedule döngüsü, signal handling, modül entegrasyonu</li>
+            <li><strong>housekeeping/</strong> — pandas ile veri sıkıştırma (48h→saatlik, 90g→günlük)</li>
+            <li><strong>tests/</strong> — 172 unit test, %100 kod güvenilirliği</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <h3 class="a d2" style="margin-bottom:8px">ai_client.py — Örnek Kod</h3>
+        <div class="codeblock a d3">
+          <span class="cm"># Groq/OpenAI/Claude provider abstraction</span><br>
+          <span class="kw">def</span> <span class="fn">get_ai_recommendation</span>(metrics, provider=<span class="kw">None</span>):<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">for</span> attempt <span class="kw">in</span> range(<span class="num">3</span>):<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">try</span>:<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;msg = _build_user_prompt(metrics)<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;raw = provider_call(messages)<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;parsed = _parse_json_response(raw)<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> _validate_ai_response(parsed):<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> parsed<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">except</span> APIError:<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sleep(<span class="num">2</span> ** attempt) <span class="cm"># backoff</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> _FALLBACK_RESPONSE
+        </div>
+        <h3 class="a d4" style="margin-top:16px;margin-bottom:8px">Veritabanı Şeması</h3>
+        <div class="codeblock a d5">
+          <span class="cm">-- 4 tablo: raw, hourly, daily, events</span><br>
+          <span class="kw">CREATE TABLE</span> <span class="fn">raw_metrics</span> (<br>
+          &nbsp;&nbsp;id <span class="kw">INTEGER PRIMARY KEY</span>,<br>
+          &nbsp;&nbsp;timestamp <span class="kw">INTEGER</span>,<br>
+          &nbsp;&nbsp;cpu_avg <span class="kw">REAL</span>, ram_avg <span class="kw">REAL</span>,<br>
+          &nbsp;&nbsp;top_process <span class="kw">TEXT</span><br>
+          );
+        </div>
+      </div>
+    </div>
+    <div class="script-box a d6">
+      <span style="color:#50E6FF;font-weight:700;font-style:normal">MUSTAFA:</span> "Ben backend tarafını yazdım. config.py'dan veritabanına, metrik toplamadan AI analiz motoruna kadar tüm çekirdek sistemi kurdum."<br>
+      <span style="color:#C77DFF;font-weight:700;font-style:normal">ALPEREN:</span> "3 farklı LLM provider'ını tek bir abstraction katmanında birleştirdi. Exponential backoff retry ile hata yönetimi de yapıyor."<br>
+      <span style="color:#50E6FF;font-weight:700;font-style:normal">MUSTAFA:</span> "Toplam 172 unit test yazdım, %100 kod güvenilirliği sağladım."
+    </div>
+  </div>
+
+  <!-- ════════════════ SLIDE 5: ALPEREN ════════════════ -->
+  <div class="slide" data-i="4">
+    <div class="badge a d1">EKİP — ALPEREN</div>
+    <div class="speaker-badge a a d1"><span class="dot-s"></span> ALPEREN SUNUYOR</div>
+    <div class="g2">
+      <div>
+        <div class="team t2 a d1">
+          <div class="av">A</div>
+          <div class="nm">Alperen [Soyadı]</div>
+          <div class="rl">Frontend / Bildirim / DevOps</div>
+          <ul>
+            <li><strong>notifier/</strong> — Telegram bot (inline ✅/❌ butonları) + Discord/Slack webhook</li>
+            <li><strong>actions/</strong> — DigitalOcean API: power-off → resize → power-on akışı</li>
+            <li><strong>dashboard/</strong> — Flask web dashboard, Basic Auth, Chart.js grafikleri</li>
+            <li><strong>dashboard-ui/</strong> — React ile modern frontend alternatifi</li>
+            <li><strong>Tanıtım Sitesi</strong> — Vercel'e deploy edilen landing page</li>
+            <li><strong>README.md</strong> — Proje dokümantasyonu, kurulum rehberi</li>
+            <li><strong>.env.example</strong> — Ortam değişkeni şablonu</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <h3 class="a d2" style="margin-bottom:8px">telegram_bot.py — Onay Akışı</h3>
+        <div class="codeblock a d3">
+          <span class="cm"># Inline onay butonları</span><br>
+          <span class="kw">async def</span> <span class="fn">send_recommendation</span>(metrics, rec):<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;keyboard = [[<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;InlineKeyboardButton(<span class="st">"✅ Onayla"</span>,<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;callback_data=<span class="st">"approve"</span>),<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;InlineKeyboardButton(<span class="st">"❌ Reddet"</span>,<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;callback_data=<span class="st">"reject"</span>),<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;]]<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">await</span> bot.send_message(<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;chat_id=CHAT_ID,<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;text=format_message(rec),<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reply_markup=InlineKeyboardMarkup(keyboard)<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;)
+        </div>
+        <h3 class="a d4" style="margin-top:16px;margin-bottom:8px">vps_provider.py — Resize Akışı</h3>
+        <div class="codeblock a d5">
+          <span class="cm"># Dikey ölçekleme: kapalı durumda resize</span><br>
+          <span class="kw">def</span> <span class="fn">_do_vertical_resize</span>(droplet_id, new_size):<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;shutdown_droplet(droplet_id)&nbsp;&nbsp;<span class="cm"># 1. Kapat</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;_wait_for_status(<span class="st">"off"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cm"># 2. Bekle</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;resize_droplet(droplet_id, new_size) <span class="cm"># 3. Resize</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;_wait_for_action(action_id)&nbsp;&nbsp;<span class="cm"># 4. Bekle</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;power_on_droplet(droplet_id)&nbsp;&nbsp;<span class="cm"># 5. Aç</span>
+        </div>
+      </div>
+    </div>
+    <div class="script-box a d6">
+      <span style="color:#C77DFF;font-weight:700;font-style:normal">ALPEREN:</span> "Ben frontend ve bildirim tarafını yazdım. Telegram botu ile inline onay butonlarını, DigitalOcean API ile resize akışını geliştirdim."<br>
+      <span style="color:#50E6FF;font-weight:700;font-style:normal">MUSTAFA:</span> "Flask dashboard'u da o yaptı — Basic Auth korumalı, Chart.js ile grafikler, 60 saniyede bir otomatik yenileniyor."<br>
+      <span style="color:#C77DFF;font-weight:700;font-style:normal">ALPEREN:</span> "Bir de tanıtım sitesini Vercel'e deploy ettim."
+    </div>
+  </div>
+
+  <!-- ════════════════ SLIDE 6: SONUÇ ════════════════ -->
+  <div class="slide" data-i="5">
+    <div class="badge a d1">SONUÇ & RAKAMLAR</div>
+    <div class="speaker-badge a a d1"><span class="dot-s"></span> ALPEREN SUNUYOR</div>
+    <h2 class="a d1">SmartScale <span class="gt">Rakamlarla</span></h2>
+    <div class="divider a d2"></div>
+
+    <div class="g4 a d3">
+      <div class="card stat"><div class="n gt">172</div><div class="l">Unit Test</div></div>
+      <div class="card stat"><div class="n" style="color:var(--green)">100%</div><div class="l">Test Geçme</div></div>
+      <div class="card stat"><div class="n" style="color:var(--orange)">7</div><div class="l">Bağımsız Modül</div></div>
+      <div class="card stat"><div class="n" style="color:var(--purple-l)">5dk</div><div class="l">Kurulum</div></div>
+    </div>
+
+    <div class="g2 a d4" style="margin-top:20px">
+      <div>
+        <h3 style="font-size:.92rem">Güvenlik Önlemleri</h3>
+        <table class="tbl">
+          <tr><td>Log Sanitization</td><td>API key'ler otomatik maskelenir</td></tr>
+          <tr><td>Timing Attack</td><td>secrets.compare_digest()</td></tr>
+          <tr><td>Human-in-Loop</td><td>Onay olmadan aksiyon yok</td></tr>
+          <tr><td>Dry Run</td><td>Canlıya dokunmadan test</td></tr>
+        </table>
+      </div>
+      <div>
+        <h3 style="font-size:.92rem">SmartScale vs Geleneksel</h3>
+        <table class="tbl">
+          <tr><th>Özellik</th><th>Geleneksel</th><th>SmartScale</th></tr>
+          <tr><td>AI Motoru</td><td style="color:var(--red)">Yok</td><td style="color:var(--green)">Multi-LLM</td></tr>
+          <tr><td>ChatOps</td><td style="color:var(--red)">Yok</td><td style="color:var(--green)">Tek Tık</td></tr>
+          <tr><td>Resize</td><td style="color:var(--red)">Script</td><td style="color:var(--green)">Native API</td></tr>
+          <tr><td>Filtre</td><td style="color:var(--red)">Manüel</td><td style="color:var(--green)">Z-Score</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="script-box a d5">
+      <span style="color:#C77DFF;font-weight:700;font-style:normal">ALPEREN:</span> "172 test, %100 geçme oranı, 7 bağımsız modül, 5 dakikada kurulum."<br>
+      <span style="color:#50E6FF;font-weight:700;font-style:normal">MUSTAFA:</span> "Datadog ve Grafana'dan farkımız: AI kullanması, tek tıkla aksiyon alabilmesi, ve 5 dakikada kurulabilmesi."
+    </div>
+  </div>
+
+  <!-- ════════════════ SLIDE 7: GELECEK ════════════════ -->
+  <div class="slide" data-i="6">
+    <div class="badge a d1">GELECEK ADIMLAR</div>
+    <div class="speaker-badge a a d1"><span class="dot-s"></span> ALPEREN SUNUYOR</div>
+    <h2 class="a d1">Nereye <span class="gt">Gidiyoruz?</span></h2>
+    <div class="divider a d2"></div>
+    <div class="g2 a d3">
+      <div>
+        <h3 style="font-size:.95rem;color:var(--blue-l)">Platform Genişletme</h3>
+        <div class="card" style="margin-bottom:12px">
+          <h4>Azure & AWS Desteği</h4>
+          <p>Yalnızca DigitalOcean değil, Azure VM ve AWS EC2 ile çalışacak.</p>
+        </div>
+        <div class="card" style="margin-bottom:12px">
+          <h4>Multi-Tenant Yapı</h4>
+          <p>Çoklu kullanıcı, çoklu sunucu yönetimi. Enterprise seviyesi.</p>
+        </div>
+        <div class="card">
+          <h4>Predictive Scaling</h4>
+          <p>Geçmiş veriden gelecek trend'i tahmin edip önceden önlem alma.</p>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-size:.95rem;color:var(--purple-l)">Ek Entegrasyonlar</h3>
+        <div class="card" style="margin-bottom:12px">
+          <h4>Slack & Discord ChatOps</h4>
+          <p>Telegram dışında tüm mesajlaşma platformlarında çalışma.</p>
+        </div>
+        <div class="card" style="margin-bottom:12px">
+          <h4>Grafana/Prometheus</h4>
+          <p>Mevcut monitoring araçlarıyla entegrasyon.</p>
+        </div>
+        <div class="card">
+          <h4>Azure ML Deployment</h4>
+          <p>Azure Machine Learning ile bulutta model eğitimi ve deployment.</p>
+        </div>
+      </div>
+    </div>
+    <div class="script-box a d4">
+      <span style="color:#50E6FF;font-weight:700;font-style:normal">MUSTAFA:</span> "Gelecek adımlar: Azure ve AWS desteği ekleyeceğiz, multi-tenant yapı ile enterprise'a geçeceğiz."<br>
+      <span style="color:#C77DFF;font-weight:700;font-style:normal">ALPEREN:</span> "Predictive scaling ile anomalileri oluşmadan önce tahmin edeceğiz. Grafana ve Prometheus entegrasyonu da planlarımız arasında."
+    </div>
+  </div>
+
+  <!-- ════════════════ SLIDE 8: TEŞEKKÜR ════════════════ -->
+  <div class="slide cta" data-i="7">
+    <div class="badge a d1" style="color:var(--blue-l)">TEŞEKKÜRLER</div>
+    <div class="speaker-badge both a d1"><span class="dot-s"></span> İKİSİ BİRLİKTE</div>
+    <h1 class="a d2"><span class="gt">SmartScale.AI</span></h1>
+    <div class="divider a d3" style="margin:12px auto 20px"></div>
+    <p class="a d3" style="max-width:480px;margin:0 auto;text-align:center;font-size:.95rem">
+      2 kişi, 7 modül, 172 test — tamamı açık kaynak.
+    </p>
+    <a class="cta-btn a d4" href="https://github.com/MicrosoftAinnavators/AI-Powered-Resource-Scaling-Advisor" target="_blank">GitHub Repository →</a>
+    <p class="a d5" style="margin-top:24px;font-size:.78rem;color:var(--text3)">
+      smartscaleai-seven.vercel.app &nbsp;|&nbsp; Mustafa & Alperen &nbsp;|&nbsp; Microsoft 2026
+    </p>
+    <div class="script-box a d6">
+      <span style="color:#50E6FF;font-weight:700;font-style:normal">MUSTAFA:</span> "Projenin tüm kodu GitHub'da açık kaynak."<br>
+      <span style="color:#C77DFF;font-weight:700;font-style:normal">ALPEREN:</span> "SmartScale.AI ile bulut kaynak yönetimini yapay zeka ile dönüştürüyoruz."<br>
+      <span style="color:#50E6FF;font-weight:700;font-style:normal">MUSTAFA:</span> "İzlediğiniz için teşekkürler."
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const slides=document.querySelectorAll('.slide');
+  const T=slides.length;
+  let C=0;
+  const nd=document.getElementById('nd');
+  for(let i=0;i<T;i++){const d=document.createElement('button');d.className='dot'+(i===0?' active':'');d.onclick=()=>go(i);nd.appendChild(d)}
+  function go(n){
+    slides[C].classList.remove('active');nd.children[C].classList.remove('active');
+    C=n;
+    slides[C].classList.add('active');nd.children[C].classList.add('active');
+    document.getElementById('ct').textContent=String(C+1).padStart(2,'0')+' / '+String(T).padStart(2,'0');
+    document.getElementById('pf').style.width=((C+1)/T*100)+'%';
+  }
+  function next(){if(C<T-1)go(C+1)}
+  function prev(){if(C>0)go(C-1)}
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();next()}
+    if(e.key==='ArrowLeft'){e.preventDefault();prev()}
+  });
+  let tx=0;
+  document.addEventListener('touchstart',e=>{tx=e.changedTouches[0].screenX});
+  document.addEventListener('touchend',e=>{const d=e.changedTouches[0].screenX-tx;if(d<-50)next();if(d>50)prev()});
+  go(0);
+</script>
+</body>
+</html>

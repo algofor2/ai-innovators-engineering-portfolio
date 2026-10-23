@@ -1,0 +1,659 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-10-23T04:28:26.538494+00:00",
+  "source_repository": "https://github.com/MicrosoftAinnavators/AI-Powered-Resource-Scaling-Advisor",
+  "classification": "Sanitized source snapshot archive; original Git objects and history are not included",
+  "commits": {
+    "3bd6e07525118083f0b5f864ba4c29cb3460dc3d": {
+      "author_name": "Mustafa Senoglu",
+      "author_date": "2026-06-22T19:54:58+03:00",
+      "change_stats": {
+        "files": 46,
+        "added": 8862,
+        "removed": 0
+      },
+      "ancestor_authors": [
+        "Mustafa Senoglu"
+      ],
+      "files": {
+        ".gitignore": {
+          "sha256": "5957c9ee0963b4ee80b8245eaffdceee0a97ec72f03ffef6dc90023666567309",
+          "bytes": 81,
+          "status": "available"
+        },
+        "GELISTIRICI_REHBERI.md": {
+          "sha256": "9a8bb553f7803517b34d13030e334ebf47efbfeb7eccc45305e1f4f2fd1b7b52",
+          "bytes": 7206,
+          "status": "withheld",
+          "reason": "Operational data, private/contact material or historical notes excluded from upload; metadata only."
+        },
+        "GELISTIRME_PLANI.md": {
+          "sha256": "4dc6eea686d83fc04b77e8ef0073710407aa1c0deb90de7120b6f5ef64ffc9a5",
+          "bytes": 9802,
+          "status": "withheld",
+          "reason": "Operational data, private/contact material or historical notes excluded from upload; metadata only."
+        },
+        "PROJE_OZETI.md": {
+          "sha256": "268cd671f95ee3fb7673c9298d15e841191589e72cd5cf59d72cc03680e2502d",
+          "bytes": 10928,
+          "status": "withheld",
+          "reason": "Operational data, private/contact material or historical notes excluded from upload; metadata only."
+        },
+        "YAPILACAKLAR.md": {
+          "sha256": "7d81e59ee1eea37e6815ff073270aceeebbabdcec7c9a8bb006e7bdacb01848d",
+          "bytes": 8192,
+          "status": "withheld",
+          "reason": "Operational data, private/contact material or historical notes excluded from upload; metadata only."
+        },
+        "YAPILANLAR.md": {
+          "sha256": "6160e5412021eb208a03b74b70b2380032e5d90286740a278cf9b448809d1be3",
+          "bytes": 8112,
+          "status": "withheld",
+          "reason": "Operational data, private/contact material or historical notes excluded from upload; metadata only."
+        },
+        "agent_kodlama_prompti.md": {
+          "sha256": "3c907edd248f5a1edbd2fed5a70b24ead51324cbf11fdfcefa51115cf4f1cb5e",
+          "bytes": 8844,
+          "status": "withheld",
+          "reason": "Operational data, private/contact material or historical notes excluded from upload; metadata only."
+        },
+        "smartscale/.env.example": {
+          "sha256": "0b30de6a5bbbdcc9f592ae0a0b3e78de88326010ce7ded3712d7d1bca2555979",
+          "bytes": 2599,
+          "status": "available"
+        },
+        "smartscale/README.md": {
+          "sha256": "c4f9ec79e680181b1070f2f772c7ca2f904e9671d45741ca93e4bba40f9b5095",
+          "bytes": 5532,
+          "status": "available"
+        },
+        "smartscale/actions/__init__.py": {
+          "sha256": "ee1eeef2e30e1d00cf4060568c1a3c7b6da9216c2b2047dd89ede73baeb513c5",
+          "bytes": 57,
+          "status": "available"
+        },
+        "smartscale/actions/vps_provider.py": {
+          "sha256": "564d988fd82347e5bd1b07e899f2769756ce242a863f2e70293777fec3769280",
+          "bytes": 18523,
+          "status": "available"
+        },
+        "smartscale/analyzer/__init__.py": {
+          "sha256": "546310b36db9400e6deb7db769e19a8d83efda742c165e5b93c59133d4512da7",
+          "bytes": 59,
+          "status": "available"
+        },
+        "smartscale/analyzer/ai_client.py": {
+          "sha256": "dc8475e3ae843237575947754ecf456a49328018ff91a266b9edf7bd7b260728",
+          "bytes": 14586,
+          "status": "available"
+        },
+        "smartscale/analyzer/prompts.py": {
+          "sha256": "6003b4b76f15d40f28debbde35b6fc375706bf613c4a1bf00875bb644b4995ef",
+          "bytes": 3028,
+          "status": "available"
+        },
+        "smartscale/collector/__init__.py": {
+          "sha256": "1c231567b2544621829c8deac64016620e59ea33cde873805820113482e8c965",
+          "bytes": 61,
+          "status": "available"
+        },
+        "smartscale/collector/metrics_collector.py": {
+          "sha256": "341768c2e110d0468d648263ed4a7c2c35e7c5e40c05a40b4d459ee539c00e6c",
+          "bytes": 8125,
+          "status": "available"
+        },
+        "smartscale/collector/noise_filter.py": {
+          "sha256": "fa6d9cc17c02c2244d2df1327de9fb3ef1eead447cdfbd9b72e01d0df589c675",
+          "bytes": 4591,
+          "status": "available"
+        },
+        "smartscale/config.py": {
+          "sha256": "22a5f0b85c42fd186ac549dd76de0aec2b418d22606395daa83215c0445c99da",
+          "bytes": 13285,
+          "status": "available"
+        },
+        "smartscale/dashboard/app.py": {
+          "sha256": "667421ba24ff07acf7e01aee8e59c7bd35aa4223977f941eb3815a57821fe232",
+          "bytes": 8539,
+          "status": "available"
+        },
+        "smartscale/dashboard/templates/index.html": {
+          "sha256": "05aeee859df0da648f645f3d316e56f10a744b9fe59297421cee2c21f350f0f8",
+          "bytes": 18378,
+          "status": "available"
+        },
+        "smartscale/database/__init__.py": {
+          "sha256": "cf8b499293bc5425767fee79e4ddd3d547b2a50705367a2908da7c3af3324af2",
+          "bytes": 59,
+          "status": "available"
+        },
+        "smartscale/database/db_manager.py": {
+          "sha256": "f00a778a2e202714a692d6f1abe9183e508c36b19f9dd0c0583ab61fa66cf034",
+          "bytes": 12427,
+          "status": "available"
+        },
+        "smartscale/database/schema.sql": {
+          "sha256": "59f4341cb2bc3df028d75d7b83086882a3662a948fc1a70ac36fa941f52ff2a0",
+          "bytes": 2686,
+          "status": "available"
+        },
+        "smartscale/housekeeping/__init__.py": {
+          "sha256": "f4cc90af7c1ccb04a9a7ce4af32b599dc080f40670f9a26121559565849d8202",
+          "bytes": 67,
+          "status": "available"
+        },
+        "smartscale/housekeeping/cleanup_job.py": {
+          "sha256": "3d0fb4900e45a49daa32e25d5a6ec0fd19aa77210763a077b3de4382f4fb96a2",
+          "bytes": 7023,
+          "status": "available"
+        },
+        "smartscale/main.py": {
+          "sha256": "7553db68622a23c051d29c832068c308e265df8a03f7c7df641312f55fc6cc0f",
+          "bytes": 7989,
+          "status": "available"
+        },
+        "smartscale/notifier/__init__.py": {
+          "sha256": "e97ffeac1f0e92ce5eecf1c682cdbc96a5ccb200c66813a4d1c68a78e2dff025",
+          "bytes": 4422,
+          "status": "available"
+        },
+        "smartscale/notifier/base.py": {
+          "sha256": "2033f64f3ec0e13590664749621d5c028023d17cc37c8802aa5e3e86b2533eff",
+          "bytes": 4174,
+          "status": "available"
+        },
+        "smartscale/notifier/discord_bot.py": {
+          "sha256": "9058cb5496a759ac2ee2a96f0af743f23b973110ac3cda4eb5385d92bdfb86d9",
+          "bytes": 5273,
+          "status": "available"
+        },
+        "smartscale/notifier/slack_bot.py": {
+          "sha256": "fa093a7fe7b8ce20a188eac27fe9a62db880daaf7360bb77b80dc21e198cd2a9",
+          "bytes": 5404,
+          "status": "available"
+        },
+        "smartscale/notifier/telegram_bot.py": {
+          "sha256": "fe2dca58ca2794d04c88f48eb4e2ee7dc68adb2aee265653878080683a12b131",
+          "bytes": 13623,
+          "status": "available"
+        },
+        "smartscale/pyproject.toml": {
+          "sha256": "1655e90581dcc141be187d29a0216793caaa19dd3dad1335fd2775cf6fd6ec67",
+          "bytes": 1590,
+          "status": "available"
+        },
+        "smartscale/requirements-dev.txt": {
+          "sha256": "7925dcdaeba251758ebf0347390bca00b88d055e3eca2c61cfc4c23b9aab46da",
+          "bytes": 128,
+          "status": "available"
+        },
+        "smartscale/requirements.txt": {
+          "sha256": "361c891c3854f4aca9419a7d840af831959aebb80b1837f30722877be6895ae3",
+          "bytes": 196,
+          "status": "available"
+        },
+        "smartscale/smartscale.db": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "status": "withheld",
+          "reason": "Operational data, private/contact material or historical notes excluded from upload; metadata only."
+        },
+        "smartscale/tests/__init__.py": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "status": "available"
+        },
+        "smartscale/tests/conftest.py": {
+          "sha256": "03fb62f0aa201509d01a5ab2d05ea3ac89a45a9d937117b888910d5cb63ed9a9",
+          "bytes": 5557,
+          "status": "available"
+        },
+        "smartscale/tests/test_config.py": {
+          "sha256": "4b6d04a36358e21fd1225905f1f6043e01163ab33ffa898854e0da853313e69f",
+          "bytes": 10727,
+          "status": "available"
+        },
+        "smartscale/tests/test_dashboard.py": {
+          "sha256": "553cbda0c43c75c3305c8cca7a2bf5cf741fb07f00dcbbb7f6c4032e9e91a5ff",
+          "bytes": 7153,
+          "status": "available"
+        },
+        "smartscale/tests/test_db_manager.py": {
+          "sha256": "b2c3af5e9ee5f49ebf71551513a58cc80e9f3a93db9abb2402403961ab2ea794",
+          "bytes": 9966,
+          "status": "available"
+        },
+        "smartscale/tests/test_integration.py": {
+          "sha256": "1f67064858581e45ec64fb4dbfc6d426fcd1f04e77a47fc3fd6fb85cb1a2f6c6",
+          "bytes": 7278,
+          "status": "available"
+        },
+        "smartscale/tests/test_metrics_collector.py": {
+          "sha256": "e99229fbcf28da0957640b103053f7d3f80ab2a23523172fbb3eedbaab660a8e",
+          "bytes": 7661,
+          "status": "available"
+        },
+        "smartscale/tests/test_noise_filter.py": {
+          "sha256": "d1d1f41a9e3661e07dee2491d92e1e1fac3c8bc2f04f07aa334d8b3f7646022b",
+          "bytes": 6860,
+          "status": "available"
+        },
+        "smartscale/tests/test_notifiers.py": {
+          "sha256": "814fc02e3e5a61547c1ed0e23837880d69a7364e915395d98a870d7f6f438279",
+          "bytes": 21205,
+          "status": "available"
+        },
+        "smartscale/tests/test_security.py": {
+          "sha256": "9c2ad3d2859a1bc715d5f3c4a5e9a7e57876bc4929b4a487cb104262290ef395",
+          "bytes": 7982,
+          "status": "available"
+        },
+        "smartscale/utils/__init__.py": {
+          "sha256": "3e15bb732d60209206771f0d7785d93359f50ac5ecd401f8a406a2090f828d89",
+          "bytes": 2616,
+          "status": "available"
+        }
+      }
+    },
+    "e38b8e4367f62ed832cd0e4424b69d890f46a9d2": {
+      "author_name": "Mustafa Senoglu",
+      "author_date": "2026-07-30T12:17:52+03:00",
+      "change_stats": {
+        "files": 66,
+        "added": 10386,
+        "removed": 3795
+      },
+      "ancestor_authors": [
+        "Mustafa Senoglu",
+        "Mustafa Senoglu"
+      ],
+      "files": {
+        ".gitignore": {
+          "sha256": "5957c9ee0963b4ee80b8245eaffdceee0a97ec72f03ffef6dc90023666567309",
+          "bytes": 81,
+          "status": "available"
+        },
+        "landing-page/.gitignore": {
+          "sha256": "56537ebe03160a28fdb6e59ae18f408d6f8aba609df73c45917c9358fd3bad52",
+          "bytes": 8,
+          "status": "available"
+        },
+        "landing-page/about.html": {
+          "sha256": "825855daa216b9acb0ecf1a34db17c5853e5475379b6a1bfb8c9d2689f38af56",
+          "bytes": 5388,
+          "status": "available"
+        },
+        "landing-page/api.html": {
+          "sha256": "66ad21dc4e75451f75fe0be73979530bef049cb6f4f5cf35e12de9245ebbbd39",
+          "bytes": 5247,
+          "status": "available"
+        },
+        "landing-page/contact.html": {
+          "sha256": "965673ba2ebed09ddabe3d64ceec364f391efc13029411225c12598bf3442b51",
+          "bytes": 5749,
+          "status": "withheld",
+          "reason": "Operational data, private/contact material or historical notes excluded from upload; metadata only."
+        },
+        "landing-page/docs.html": {
+          "sha256": "990c2ca17ef08e59444dfd27f478ebc7766d806e22b0d48f4cb831cb1d37ff14",
+          "bytes": 9375,
+          "status": "available"
+        },
+        "landing-page/email.txt": {
+          "sha256": "6c5ea2175d4cdf7536d3dc9112dc028e087ff46204e147926619868bcdeb4dee",
+          "bytes": 2612,
+          "status": "available"
+        },
+        "landing-page/index.html": {
+          "sha256": "700f9bfc974f6d645fa9c8876c40daec02b21dc311f1c1ecae1668171997fa7a",
+          "bytes": 21382,
+          "status": "available"
+        },
+        "landing-page/login.html": {
+          "sha256": "5c36a711d62d928e279ab14e08d0ac8cfad3aa173fd725f381128943b2fe2b68",
+          "bytes": 4789,
+          "status": "available"
+        },
+        "landing-page/presentation.html": {
+          "sha256": "f20dad915935e6d4464b764d16e3c0d8ff104f1850079fe347799e2f5caf3e6b",
+          "bytes": 33450,
+          "status": "available"
+        },
+        "landing-page/privacy.html": {
+          "sha256": "6256f730e0bb5ba16a69fd6b48a0d690369e226f78271da8828d617cba10757b",
+          "bytes": 4656,
+          "status": "available"
+        },
+        "landing-page/script.js": {
+          "sha256": "80c076c42ca7c01685a1a9940256e4598e04dc5489cd450df592b590fceb70c8",
+          "bytes": 4370,
+          "status": "available"
+        },
+        "landing-page/security.html": {
+          "sha256": "2a8a74be1e19550d51d878c879ad055ec73dd5733012255d4cfb159319ce22db",
+          "bytes": 4911,
+          "status": "available"
+        },
+        "landing-page/style.css": {
+          "sha256": "afbd9363824ad5dd0be606b6ef6947de7a186cb635e2ecf257c4a7bb8ff7f3a3",
+          "bytes": 21738,
+          "status": "available"
+        },
+        "smartscale/.env.example": {
+          "sha256": "33e0531407b13f6223d724294b5484540b124f2f228142edefa38392b9d37464",
+          "bytes": 2203,
+          "status": "available"
+        },
+        "smartscale/.gitignore": {
+          "sha256": "5957c9ee0963b4ee80b8245eaffdceee0a97ec72f03ffef6dc90023666567309",
+          "bytes": 81,
+          "status": "available"
+        },
+        "smartscale/README.md": {
+          "sha256": "c4f9ec79e680181b1070f2f772c7ca2f904e9671d45741ca93e4bba40f9b5095",
+          "bytes": 5532,
+          "status": "available"
+        },
+        "smartscale/README_AGENT.md": {
+          "sha256": "80d78100f390114c545acb838f97a8b459f488669959573962e37580eedcce86",
+          "bytes": 33367,
+          "status": "available"
+        },
+        "smartscale/actions/__init__.py": {
+          "sha256": "ee1eeef2e30e1d00cf4060568c1a3c7b6da9216c2b2047dd89ede73baeb513c5",
+          "bytes": 57,
+          "status": "available"
+        },
+        "smartscale/actions/vps_provider.py": {
+          "sha256": "0f6698cd34cf053aff3642c69f27eae97fc41a91f8ebe2fa64ac73893be33b80",
+          "bytes": 9744,
+          "status": "available"
+        },
+        "smartscale/analyzer/__init__.py": {
+          "sha256": "546310b36db9400e6deb7db769e19a8d83efda742c165e5b93c59133d4512da7",
+          "bytes": 59,
+          "status": "available"
+        },
+        "smartscale/analyzer/ai_client.py": {
+          "sha256": "e482eefaaef50bfb66a5c688e791892bdb7eba3fe7244ac5b6694fbc7fc721a3",
+          "bytes": 14138,
+          "status": "available"
+        },
+        "smartscale/analyzer/prompts.py": {
+          "sha256": "d8f688ec4c7964fb265fcca718390577e464e5f36314f51d42e31bbd4b320a39",
+          "bytes": 2957,
+          "status": "available"
+        },
+        "smartscale/analyzer/trend_analyzer.py": {
+          "sha256": "e18acba36fc462cc4868d08791c6e650204e621c46955678835f3288b1aa55c1",
+          "bytes": 11066,
+          "status": "available"
+        },
+        "smartscale/collector/__init__.py": {
+          "sha256": "1c231567b2544621829c8deac64016620e59ea33cde873805820113482e8c965",
+          "bytes": 61,
+          "status": "available"
+        },
+        "smartscale/collector/metrics_collector.py": {
+          "sha256": "41e76ea22e2717775c2d67c446ef7459842fdeb98fc1db954ab194bbeeac1f2f",
+          "bytes": 8409,
+          "status": "available"
+        },
+        "smartscale/collector/noise_filter.py": {
+          "sha256": "54264032a4217b486e52588cc6cd224e4d2904ff87df5752fcd7ffeda558dec0",
+          "bytes": 2139,
+          "status": "available"
+        },
+        "smartscale/config.py": {
+          "sha256": "7d44fbbb1f0d56e36257fc3c0837619672ffa2c109a181ef00ab3a134de6b50e",
+          "bytes": 12002,
+          "status": "available"
+        },
+        "smartscale/dashboard-ui/.gitignore": {
+          "sha256": "fe718e7babb14f3cbad2d97f08889b9ce5215ed3fe0e43b2b8cfbfb3b9b844e8",
+          "bytes": 253,
+          "status": "available"
+        },
+        "smartscale/dashboard-ui/.oxlintrc.json": {
+          "sha256": "1be899e45c49b2a2edc715bc3bfb31d8ed8e866ed7ebab2065ff6e55e88c2396",
+          "bytes": 231,
+          "status": "available"
+        },
+        "smartscale/dashboard-ui/README.md": {
+          "sha256": "1f8fa46483b514305f44e34a47e85e88428c3a667c9494e1583628ef18d7bc79",
+          "bytes": 1009,
+          "status": "available"
+        },
+        "smartscale/dashboard-ui/index.html": {
+          "sha256": "ec2fec3a0d92dee7028d179f1f4aea8d520d6fff88c4a30662ff0fa09ac35275",
+          "bytes": 364,
+          "status": "available"
+        },
+        "smartscale/dashboard-ui/package-lock.json": {
+          "sha256": "bfeb021c7c788356914409327b65240d5a9b4b5e89f26c85ff7c13adec89142f",
+          "bytes": 58357,
+          "status": "available"
+        },
+        "smartscale/dashboard-ui/package.json": {
+          "sha256": "81f9fd946488b95b3d117541948bc21df9cfe84f5f752b8bddce958f36f11d95",
+          "bytes": 520,
+          "status": "available"
+        },
+        "smartscale/dashboard-ui/public/favicon.svg": {
+          "sha256": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66",
+          "bytes": 9522,
+          "status": "available"
+        },
+        "smartscale/dashboard-ui/public/icons.svg": {
+          "sha256": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a",
+          "bytes": 5031,
+          "status": "available"
+        },
+        "smartscale/dashboard-ui/src/App.css": {
+          "sha256": "ece867f3dbe9bcc72142b2a1d363302193a204f832a4bb1124e84b2711fdabd7",
+          "bytes": 8481,
+          "status": "available"
+        },
+        "smartscale/dashboard-ui/src/App.jsx": {
+          "sha256": "f3c63de79e537b7dff70a9bea87f410a9bfb698f366acf01f62d5d5ec0d92faf",
+          "bytes": 13100,
+          "status": "available"
+        },
+        "smartscale/dashboard-ui/src/assets/hero.png": {
+          "sha256": "881ffbcaafc212e49addad08846a5b82761355fa20624253af3477ba33262c5c",
+          "bytes": 13057,
+          "status": "available"
+        },
+        "smartscale/dashboard-ui/src/assets/react.svg": {
+          "sha256": "35ef61ed53b323ae94a16a8ec659b3d0af3880698791133f23b084085ab1c2e5",
+          "bytes": 4126,
+          "status": "available"
+        },
+        "smartscale/dashboard-ui/src/assets/vite.svg": {
+          "sha256": "5be21acd42eb7b896e517f4e0f0f11eb5c5d9e54fbbcebe9453f033008fcca6f",
+          "bytes": 8709,
+          "status": "available"
+        },
+        "smartscale/dashboard-ui/src/index.css": {
+          "sha256": "7db871cfc5b99d0b9b13ae3c35c5110feb4e8f8fa03d0ab59c6a72a1fdd23d7d",
+          "bytes": 1015,
+          "status": "available"
+        },
+        "smartscale/dashboard-ui/src/main.jsx": {
+          "sha256": "4b4b864dbe45253425d0c925337180ec07e204295179f80f59551216f466f618",
+          "bytes": 229,
+          "status": "available"
+        },
+        "smartscale/dashboard-ui/vite.config.js": {
+          "sha256": "4d36db3522a7b2dd10e0936e1004373c7ee65f10f7cd7920cd76410459c15a45",
+          "bytes": 161,
+          "status": "available"
+        },
+        "smartscale/dashboard/app.py": {
+          "sha256": "e5bb8ad2966176cd4756f58ba00ce8d8a64380cb9e48d1584e370689444ba93f",
+          "bytes": 14103,
+          "status": "available"
+        },
+        "smartscale/dashboard/templates/index.html": {
+          "sha256": "6deb4c11f6d037d7a4ba9b3ac541b97f981c9888d9308c7b9807504737e41095",
+          "bytes": 50303,
+          "status": "available"
+        },
+        "smartscale/database/__init__.py": {
+          "sha256": "cf8b499293bc5425767fee79e4ddd3d547b2a50705367a2908da7c3af3324af2",
+          "bytes": 59,
+          "status": "available"
+        },
+        "smartscale/database/db_manager.py": {
+          "sha256": "6a1cd6e61e07d0b28bf10b76d04ca3bb830deb87fd973a98472c003fe85b5ede",
+          "bytes": 18171,
+          "status": "available"
+        },
+        "smartscale/database/schema.sql": {
+          "sha256": "7084a78833810975d026a1b6e8568bad8c8a5c40a2fad89492253ebd89b51e86",
+          "bytes": 3867,
+          "status": "available"
+        },
+        "smartscale/housekeeping/__init__.py": {
+          "sha256": "f4cc90af7c1ccb04a9a7ce4af32b599dc080f40670f9a26121559565849d8202",
+          "bytes": 67,
+          "status": "available"
+        },
+        "smartscale/housekeeping/cleanup_job.py": {
+          "sha256": "cffd300ae19f7f075c1de85c9836f9fd148d40d63bd60c2a338e9a8b35ce4026",
+          "bytes": 5820,
+          "status": "available"
+        },
+        "smartscale/main.py": {
+          "sha256": "5db098443323fdce0d5f6561bd6306ce1eb9f6f22115ebc4ec866a7c29ecc447",
+          "bytes": 7276,
+          "status": "available"
+        },
+        "smartscale/notifier/__init__.py": {
+          "sha256": "bb9cafdf72d635e57d8c5b5833e6523bdad3d40042266945d2ac66673dc858d2",
+          "bytes": 4584,
+          "status": "available"
+        },
+        "smartscale/notifier/base.py": {
+          "sha256": "e83fd113eb8b04ac7f0c67a4711afcefd3ed388014ec18add35c77ffa2fcfa88",
+          "bytes": 4088,
+          "status": "available"
+        },
+        "smartscale/notifier/discord_bot.py": {
+          "sha256": "dddb505cf01c7e471e5f0fe68e5725796d200a180e8823a1c550f19b6458c5ad",
+          "bytes": 5170,
+          "status": "available"
+        },
+        "smartscale/notifier/slack_bot.py": {
+          "sha256": "777d61a508edbc04caa91bc99c4b4acfc716d2e271031b57546e517f69343d32",
+          "bytes": 5311,
+          "status": "available"
+        },
+        "smartscale/notifier/telegram_bot.py": {
+          "sha256": "6b480ffafee727238a2092582ef510418db5c0b56e6ddb245a7b11f7f6f7857b",
+          "bytes": 13082,
+          "status": "available"
+        },
+        "smartscale/pyproject.toml": {
+          "sha256": "1655e90581dcc141be187d29a0216793caaa19dd3dad1335fd2775cf6fd6ec67",
+          "bytes": 1590,
+          "status": "available"
+        },
+        "smartscale/requirements-dev.txt": {
+          "sha256": "7925dcdaeba251758ebf0347390bca00b88d055e3eca2c61cfc4c23b9aab46da",
+          "bytes": 128,
+          "status": "available"
+        },
+        "smartscale/requirements.txt": {
+          "sha256": "48361b1abe2301cddf595f81b6a137c0de2f43865c2146e240bc672045e6a573",
+          "bytes": 217,
+          "status": "available"
+        },
+        "smartscale/smartscale.db": {
+          "sha256": "4dae7ab566ff3ca991265878557fdaa025e5adc1f3f6bf0049dbf9fd98d1e939",
+          "bytes": 57344,
+          "status": "withheld",
+          "reason": "Operational data, private/contact material or historical notes excluded from upload; metadata only."
+        },
+        "smartscale/smartscale.db-shm": {
+          "sha256": "588e373cfa17a39c91822255a64257cd1107187849b61111a77aba575ab88247",
+          "bytes": 32768,
+          "status": "withheld",
+          "reason": "Operational data, private/contact material or historical notes excluded from upload; metadata only."
+        },
+        "smartscale/smartscale.db-wal": {
+          "sha256": "f47d92b6fa8399dd17107cf95784f5be50ca746317a0a563ccf5027401031c65",
+          "bytes": 877592,
+          "status": "withheld",
+          "reason": "Operational data, private/contact material or historical notes excluded from upload; metadata only."
+        },
+        "smartscale/smartscale.log": {
+          "sha256": "2842c3c9cce6eb652b3ed53a4186ceb90b514d9cf8608365fa9e22dd990b86aa",
+          "bytes": 22942,
+          "status": "withheld",
+          "reason": "Operational data, private/contact material or historical notes excluded from upload; metadata only."
+        },
+        "smartscale/tests/__init__.py": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "status": "available"
+        },
+        "smartscale/tests/conftest.py": {
+          "sha256": "20c14a04689e0ecd7d6123943287b26c8f80637fba888998259bfcede940c497",
+          "bytes": 5807,
+          "status": "available"
+        },
+        "smartscale/tests/test_config.py": {
+          "sha256": "6e657f60c00db12f7a10930a723e9da79a017e75b3f221b7cd3e2855587d9b32",
+          "bytes": 10778,
+          "status": "available"
+        },
+        "smartscale/tests/test_dashboard.py": {
+          "sha256": "553cbda0c43c75c3305c8cca7a2bf5cf741fb07f00dcbbb7f6c4032e9e91a5ff",
+          "bytes": 7153,
+          "status": "available"
+        },
+        "smartscale/tests/test_db_manager.py": {
+          "sha256": "b2c3af5e9ee5f49ebf71551513a58cc80e9f3a93db9abb2402403961ab2ea794",
+          "bytes": 9966,
+          "status": "available"
+        },
+        "smartscale/tests/test_integration.py": {
+          "sha256": "1f67064858581e45ec64fb4dbfc6d426fcd1f04e77a47fc3fd6fb85cb1a2f6c6",
+          "bytes": 7278,
+          "status": "available"
+        },
+        "smartscale/tests/test_metrics_collector.py": {
+          "sha256": "e99229fbcf28da0957640b103053f7d3f80ab2a23523172fbb3eedbaab660a8e",
+          "bytes": 7661,
+          "status": "available"
+        },
+        "smartscale/tests/test_noise_filter.py": {
+          "sha256": "540ff3ea77d88ebc661593b6a197518656c173332d73df3ac6fa8738debf674a",
+          "bytes": 7340,
+          "status": "available"
+        },
+        "smartscale/tests/test_notifiers.py": {
+          "sha256": "814fc02e3e5a61547c1ed0e23837880d69a7364e915395d98a870d7f6f438279",
+          "bytes": 21205,
+          "status": "available"
+        },
+        "smartscale/tests/test_security.py": {
+          "sha256": "9c2ad3d2859a1bc715d5f3c4a5e9a7e57876bc4929b4a487cb104262290ef395",
+          "bytes": 7982,
+          "status": "available"
+        },
+        "smartscale/tests/test_vps_provider.py": {
+          "sha256": "30a7dd8f19fd94081a406dfd1408c8b9ada8b45d3fb2dccf6a49855c8f8cdddd",
+          "bytes": 3830,
+          "status": "available"
+        },
+        "smartscale/utils/__init__.py": {
+          "sha256": "ffaaae83a29b3f93dfa53fa8ddf1bc123c270544ba69dc07436be7411f5214cb",
+          "bytes": 2566,
+          "status": "available"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "organization": "Microsoft Türkiye",
+  "area": "AI Innovators",
+  "role_label": "Internship program participant",
+  "source": "User-supplied certificate images visually inspected on 23 October 2026",
+  "status": "Program completion is described in the supplied certificate images; issuer authentication, official job titles and exact individual dates have not been independently verified",
+  "official_title_verified": false,
+  "affiliation_verified": false,
+  "individual_dates_verified": false,
+  "independently_authored": true,
+  "program_name": "AI Innovators Internship Program",
+  "program_period": "Summer 2026",
+  "certificate_issue_date": "2026-08-17",
+  "certificate_registry": "portfolio/certificates.json"
+}

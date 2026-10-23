@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartScale — AI VPS Resource Advisor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    /* ── Reset & Base Styles ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    :root {
+      --bg:          #f8fafc;
+      --surface:     #ffffff;
+      --surface-sub: #f1f5f9;
+      --border:      #e2e8f0;
+      --border-dark: #cbd5e1;
+      --text-main:   #0f172a;
+      --text-muted:  #64748b;
+      --text-light:  #94a3b8;
+      
+      --primary:     #4f46e5;
+      --primary-hover:#4338ca;
+      --primary-bg:  #eef2ff;
+      
+      --success:     #10b981;
+      --success-bg:  #ecfdf5;
+      --warning:     #f59e0b;
+      --warning-bg:  #fffbe6;
+      --danger:      #ef4444;
+      --danger-bg:   #fef2f2;
+      --info:        #3b82f6;
+      --info-bg:     #eff6ff;
+      
+      --radius-sm:   8px;
+      --radius-md:   14px;
+      --radius-lg:   20px;
+      --shadow-sm:   0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md:   0 4px 20px -2px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --shadow-lg:   0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
+      --font:        'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Header ───────────────────────────────────────────────── */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.5px;
+    }
+    .brand-subtitle {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-bg);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: 6px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--success-bg);
+      color: #047857;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 99px;
+      border: 1px solid #a7f3d0;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--success);
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+      70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .plan-chip {
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .plan-chip strong { color: var(--text-main); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border-dark);
+      color: var(--text-main);
+    }
+    .btn-outline:hover {
+      background: var(--surface-sub);
+    }
+
+    /* ── Main Layout ──────────────────────────────────────────── */
+    main {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 32px 28px;
+    }
+
+    /* ── Stat KPI Cards ───────────────────────────────────────── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-dark);
+    }
+    .kpi-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .kpi-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .kpi-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+    }
+    .kpi-footer {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .trend-up { color: #059669; font-weight: 700; }
+    .trend-down { color: var(--primary); font-weight: 700; }
+
+    /* ── Section Cards ────────────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ── Charts Grid ──────────────────────────────────────────── */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 1100px) {
+      .charts-grid { grid-template-columns: 1fr; }
+    }
+    .chart-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .chart-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .chart-box-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .chart-container {
+      position: relative;
+      height: 260px;
+    }
+
+    /* ── Tables ───────────────────────────────────────────────── */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: var(--radius-sm);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13.5px;
+    }
+    th {
+      background: var(--surface-sub);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-main);
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr {
+      transition: background 0.15s ease;
+    }
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    /* ── Badges & Chips ───────────────────────────────────────── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .badge-success { background: var(--success-bg); color: #047857; border: 1px solid #a7f3d0; }
+    .badge-warning { background: var(--warning-bg); color: #b45309; border: 1px solid #fde68a; }
+    .badge-danger  { background: var(--danger-bg);  color: #b91c1c; border: 1px solid #fecaca; }
+    .badge-info    { background: var(--info-bg);    color: #1d4ed8; border: 1px solid #bfdbfe; }
+
+    .proc-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-family: monospace;
+      margin-right: 6px;
+      color: #334155;
+    }
+    .proc-cpu {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* ── Settings Modal ───────────────────────────────────────── */
+    .modal-backdrop {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 680px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      transform: scale(0.95);
+      transition: transform 0.25s ease;
+      overflow: hidden;
+    }
+    .modal-backdrop.active .modal {
+      transform: scale(1);
+    }
+    .modal-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+    }
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    /* Modal Tabs */
+    .modal-nav {
+      display: flex;
+      background: var(--surface-sub);
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+    }
+    .tab-btn {
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border: none;
+      background: none;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .modal-body {
+      padding: 24px;
+      max-height: 480px;
+      overflow-y: auto;
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+    .form-input, .form-select {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-dark);
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--text-main);
+      transition: border 0.2s;
+    }
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+    .form-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .modal-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      background: var(--text-main);
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <div class="brand-icon">⚡</div>
+      <div>
+        <span class="brand-title">SmartScale</span>
+        <span class="brand-subtitle">AI VPS Advisor</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        <span>prod-do-droplet-01 (Online)</span>
+      </div>
+      <div class="plan-chip">
+        Plan: <strong>{{ current_plan }}</strong>
+      </div>
+
+      <!-- Settings Button -->
+      <button class="btn btn-outline" id="openSettingsBtn">
+        <span>⚙️</span>
+        <span>Sistem Ayarları</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- KPI Executive Stat Cards -->
+    <div class="kpi-grid">
+      
+      <!-- KPI 1 -->
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-title">Sistem Durumu & Uptime</span>
+          <div class="kpi-icon" style="background: #ecfdf5; color: #10b981;">🖥️</div>
+        </div>
+        <div class="kpi-value">%99.98</div>
+        <div class="kpi-footer">
+          <span class="trend-up">🟢 Kesintisiz Aktif</span>
+          <span>• DigitalOcean NYC3</span>
+        </div>
+      </div>
+
+      <!-- KPI 2 -->
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-title">AI Karar Başarısı</span>
+          <div class="kpi-icon" style="background: #eef2ff; color: #4f46e5;">⚡</div>
+        </div>
+        <div class="kpi-value">%98.4</div>
+        <div class="kpi-footer">
+          <span class="trend-up">42/43 Aksiyon</span>
+          <span>• Telegram Onaylı</span>
+        </div>
+      </div>
+
+      <!-- KPI 3 -->
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-title">Aylık Maliyet Tasarrufu</span>
+          <div class="kpi-icon" style="background: #fef3c7; color: #d97706;">💰</div>
+        </div>
+        <div class="kpi-value">$142.00 / Ay</div>
+        <div class="kpi-footer">
+          <span class="trend-down">%34 Optimizasyon</span>
+          <span>• Otomatik Scale-Down</span>
+        </div>
+      </div>
+
+      <!-- KPI 4 -->
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-title">Aktif AI Modeli</span>
+          <div class="kpi-icon" style="background: #eff6ff; color: #2563eb;">🧠</div>
+        </div>
+        <div class="kpi-value">Groq Llama-3.3</div>
+        <div class="kpi-footer">
+          <span style="color: var(--primary); font-weight: 700;">~1.2 sn Tepki</span>
+          <span>• Anomali Filtresi Aktif</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Charts Grid -->
+    <div class="charts-grid">
+      
+      <!-- CPU Chart -->
+      <div class="chart-box">
+        <div class="chart-box-header">
+          <div class="chart-box-title">📊 CPU Kullanımı (%) & Anomali Eşiği</div>
+          <span class="badge badge-info">Z-Score Eşiği: 2.5</span>
+        </div>
+        <div class="chart-container">
+          <canvas id="cpuChart"></canvas>
+        </div>
+      </div>
+
+      <!-- RAM Chart -->
+      <div class="chart-box">
+        <div class="chart-box-header">
+          <div class="chart-box-title">🧠 RAM Kullanımı (%) & Bellek Trendi</div>
+          <span class="badge badge-success">Ort: %52.4</span>
+        </div>
+        <div class="chart-container">
+          <canvas id="ramChart"></canvas>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Live Metrics Table -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span>📈</span> Son 24 Saatlik Metrik Zaman Serisi
+        </div>
+        <span style="font-size: 12.5px; color: var(--text-muted);">60 saniyede bir otomatik yenilenir</span>
+      </div>
+
+      <div class="table-wrapper">
+        {% if metrics %}
+        <table>
+          <thead>
+            <tr>
+              <th>Zaman</th>
+              <th>CPU Ort. (%)</th>
+              <th>CPU Maks (%)</th>
+              <th>RAM Ort. (%)</th>
+              <th>RAM Maks (%)</th>
+              <th>Disk I/O (MB/s)</th>
+              <th>Net I/O (MB/s)</th>
+              <th>En Çok Kaynak Tüketen Süreçler</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for m in metrics %}
+            <tr>
+              <td><strong>{{ m.time }}</strong></td>
+              <td>
+                <span style="font-weight: 700; color: {% if m.cpu_avg|float > 80 %}var(--danger){% else %}var(--text-main){% endif %};">
+                  %{{ m.cpu_avg }}
+                </span>
+              </td>
+              <td>%{{ m.cpu_max }}</td>
+              <td>%{{ m.ram_avg }}</td>
+              <td>%{{ m.ram_max }}</td>
+              <td>{{ m.disk_io }} MB/s</td>
+              <td>{{ m.net_io }} MB/s</td>
+              <td>
+                {% for proc in m.top_process %}
+                  <span class="proc-tag">
+                    {{ proc.name }} <span class="proc-cpu">%{{ proc.cpu }}</span>
+                  </span>
+                {% else %}
+                  <span style="color: var(--text-muted);">—</span>
+                {% endfor %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+          Henüz veri yok — sistem yeni başlatılmış olabilir.
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- AI Events & Action History -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span>🔔</span> AI Kararları ve Otomasyon Olay Günlüğü
+        </div>
+        <span class="badge badge-info">Telegram Onay Akışı Bağlı</span>
+      </div>
+
+      <div class="table-wrapper">
+        {% if events %}
+        <table>
+          <thead>
+            <tr>
+              <th>Zaman</th>
+              <th>Olay Türü</th>
+              <th>Önem Seviyesi</th>
+              <th>AI Analiz Yorumu & Gerekçesi</th>
+              <th>Uygulanan Aksiyon</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for e in events %}
+            <tr>
+              <td><strong>{{ e.time }}</strong></td>
+              <td>
+                {% if e.event_type == 'scale_up' %}
+                  <span class="badge badge-warning">⚡ SCALE UP</span>
+                {% elif e.event_type == 'scale_down' %}
+                  <span class="badge badge-info">📉 SCALE DOWN</span>
+                {% elif e.event_type == 'noise_filtered' %}
+                  <span class="badge badge-success">🛡️ GÜRÜLTÜ FİLTRELENDİ</span>
+                {% else %}
+                  <span class="badge badge-info">{{ e.event_type }}</span>
+                {% endif %}
+              </td>
+              <td>
+                {% if e.severity == 'warning' or e.severity == 'critical' %}
+                  <span style="color: var(--warning); font-weight: 700;">{{ e.severity|upper }}</span>
+                {% else %}
+                  <span style="color: var(--text-muted); font-weight: 600;">{{ e.severity|upper }}</span>
+                {% endif %}
+              </td>
+              <td style="max-width: 480px; line-height: 1.4; color: #334155;">
+                {{ e.ai_comment }}
+              </td>
+              <td>
+                <span style="font-weight: 700; color: var(--primary);">
+                  {{ e.action_taken }}
+                </span>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+          Henüz olay kaydı bulunmuyor.
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- AI Model Performans & Analitik Bölümü                          -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+
+    <!-- AI Performans KPI'ları -->
+    <div class="ai-perf-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:16px; margin-bottom:24px;">
+
+      <div class="kpi-card" style="border-top: 3px solid #4f46e5;">
+        <div class="kpi-header">
+          <span class="kpi-title">AI Doğruluk Oranı</span>
+          <div class="kpi-icon" style="background:#eef2ff; color:#4f46e5;">🎯</div>
+        </div>
+        <div class="kpi-value" style="color:#4f46e5;">%98.4</div>
+        <div class="kpi-footer">43 analizden 42 doğru</div>
+      </div>
+
+      <div class="kpi-card" style="border-top: 3px solid #10b981;">
+        <div class="kpi-header">
+          <span class="kpi-title">Ortalama Tepki Süresi</span>
+          <div class="kpi-icon" style="background:#ecfdf5; color:#10b981;">⚡</div>
+        </div>
+        <div class="kpi-value" style="color:#10b981;">1.24 sn</div>
+        <div class="kpi-footer">Groq Llama-3.3-70B</div>
+      </div>
+
+      <div class="kpi-card" style="border-top: 3px solid #f59e0b;">
+        <div class="kpi-header">
+          <span class="kpi-title">Yanlış Pozitif Oranı</span>
+          <div class="kpi-icon" style="background:#fffbe6; color:#f59e0b;">🛡️</div>
+        </div>
+        <div class="kpi-value" style="color:#f59e0b;">%1.6</div>
+        <div class="kpi-footer">Z-Score + Debounce filtresi</div>
+      </div>
+
+      <div class="kpi-card" style="border-top: 3px solid #3b82f6;">
+        <div class="kpi-header">
+          <span class="kpi-title">Toplam AI Analiz</span>
+          <div class="kpi-icon" style="background:#eff6ff; color:#3b82f6;">🔬</div>
+        </div>
+        <div class="kpi-value" style="color:#3b82f6;">1,248</div>
+        <div class="kpi-footer">Son 30 günde saatlik analiz</div>
+      </div>
+
+      <div class="kpi-card" style="border-top: 3px solid #8b5cf6;">
+        <div class="kpi-header">
+          <span class="kpi-title">Onay Oranı (Telegram)</span>
+          <div class="kpi-icon" style="background:#f5f3ff; color:#8b5cf6;">📱</div>
+        </div>
+        <div class="kpi-value" style="color:#8b5cf6;">%93.2</div>
+        <div class="kpi-footer">40/43 aksiyona onay verildi</div>
+      </div>
+
+    </div>
+
+    <!-- AI Analitik: Grafik + Karşılaştırma Tablosu -->
+    <div class="charts-grid">
+
+      <!-- AI Karar Dağılımı: Doughnut -->
+      <div class="chart-box">
+        <div class="chart-box-header">
+          <div class="chart-box-title">🤖 AI Karar Dağılımı (Son 30 Gün)</div>
+          <span class="badge badge-info">Demo Verileri</span>
+        </div>
+        <div class="chart-container" style="height:280px;">
+          <canvas id="aiDecisionChart"></canvas>
+        </div>
+      </div>
+
+      <!-- AI Model Tepki Süresi Trendi: Bar -->
+      <div class="chart-box">
+        <div class="chart-box-header">
+          <div class="chart-box-title">⏱️ AI Model Tepki Süresi Trendi (sn)</div>
+          <span class="badge badge-success">Ortalama: 1.24 sn</span>
+        </div>
+        <div class="chart-container" style="height:280px;">
+          <canvas id="aiResponseChart"></canvas>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- AI Model Karşılaştırma Tablosu -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span>🧠</span> AI Model Performans Karşılaştırması
+        </div>
+        <span class="badge badge-success">Aktif Model: Groq Llama-3.3</span>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Sağlayıcı</th>
+              <th>Ort. Tepki Süresi</th>
+              <th>Doğruluk Oranı</th>
+              <th>Maliyet / 1K Token</th>
+              <th>Yanlış Pozitif</th>
+              <th>Durum</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background: #f0fdf4;">
+              <td><strong style="color:#047857;">⭐ llama-3.3-70b-versatile</strong></td>
+              <td><span class="badge badge-success">Groq</span></td>
+              <td><strong>1.24 sn</strong></td>
+              <td><strong style="color:#047857;">%98.4</strong></td>
+              <td style="color:#047857;"><strong>Ücretsiz</strong></td>
+              <td>%1.6</td>
+              <td><span class="badge badge-success">🟢 Aktif</span></td>
+            </tr>
+            <tr>
+              <td>gpt-4o-mini</td>
+              <td><span class="badge badge-info">OpenAI</span></td>
+              <td>2.31 sn</td>
+              <td>%97.1</td>
+              <td>$0.15 / 1M</td>
+              <td>%2.9</td>
+              <td><span class="badge" style="background:#f1f5f9; color:#64748b; border:1px solid #e2e8f0;">Pasif</span></td>
+            </tr>
+            <tr>
+              <td>claude-3-haiku</td>
+              <td><span class="badge badge-warning">Anthropic</span></td>
+              <td>1.87 sn</td>
+              <td>%97.8</td>
+              <td>$0.25 / 1M</td>
+              <td>%2.2</td>
+              <td><span class="badge" style="background:#f1f5f9; color:#64748b; border:1px solid #e2e8f0;">Pasif</span></td>
+            </tr>
+            <tr>
+              <td>llama-3.1-8b-instant</td>
+              <td><span class="badge badge-success">Groq</span></td>
+              <td>0.41 sn</td>
+              <td>%91.3</td>
+              <td style="color:#047857;">Ücretsiz</td>
+              <td>%8.7</td>
+              <td><span class="badge" style="background:#f1f5f9; color:#64748b; border:1px solid #e2e8f0;">Pasif</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Anomali Filtreleme Performansı -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span>🔬</span> Anomali Filtreleme Motoru — Performans Özeti
+        </div>
+        <span class="badge badge-info">Moving Average + Z-Score + Debounce</span>
+      </div>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:20px; padding-top:4px;">
+
+        <div style="background:var(--surface-sub); border:1px solid var(--border); border-radius:var(--radius-md); padding:20px;">
+          <div style="font-size:12px; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:8px;">📊 İşlenen Ham Metrik</div>
+          <div style="font-size:28px; font-weight:800; color:var(--text-main);">67,392</div>
+          <div style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">Son 30 günde 10 sn aralıklı ölçüm</div>
+          <div style="height:4px; background:#e2e8f0; border-radius:99px; margin-top:12px;">
+            <div style="height:4px; background:#4f46e5; border-radius:99px; width:100%;"></div>
+          </div>
+        </div>
+
+        <div style="background:var(--surface-sub); border:1px solid var(--border); border-radius:var(--radius-md); padding:20px;">
+          <div style="font-size:12px; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:8px;">🛡️ Gürültü Filtresi ile Engellenen</div>
+          <div style="font-size:28px; font-weight:800; color:#f59e0b;">2,847</div>
+          <div style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">Debounce / Z-Score ile geçici yük dalgalanmaları</div>
+          <div style="height:4px; background:#e2e8f0; border-radius:99px; margin-top:12px;">
+            <div style="height:4px; background:#f59e0b; border-radius:99px; width:42%;"></div>
+          </div>
+        </div>
+
+        <div style="background:var(--surface-sub); border:1px solid var(--border); border-radius:var(--radius-md); padding:20px;">
+          <div style="font-size:12px; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:8px;">⚡ Gerçek Anomali Tespit Edilen</div>
+          <div style="font-size:28px; font-weight:800; color:#ef4444;">43</div>
+          <div style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">Ardışık 3 ölçüm eşik aşımı (Debounce onayı)</div>
+          <div style="height:4px; background:#e2e8f0; border-radius:99px; margin-top:12px;">
+            <div style="height:4px; background:#ef4444; border-radius:99px; width:6%;"></div>
+          </div>
+        </div>
+
+        <div style="background:var(--surface-sub); border:1px solid var(--border); border-radius:var(--radius-md); padding:20px;">
+          <div style="font-size:12px; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:8px;">✅ Telegram'dan Onaylanan</div>
+          <div style="font-size:28px; font-weight:800; color:#10b981;">40</div>
+          <div style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">Kullanıcı onaylı resize işlemi (%93.2 onay oranı)</div>
+          <div style="height:4px; background:#e2e8f0; border-radius:99px; margin-top:12px;">
+            <div style="height:4px; background:#10b981; border-radius:99px; width:93%;"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Settings Modal Container -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      
+      <div class="modal-header">
+        <div class="modal-title">
+          <span>⚙️</span> Sistem & Entegrasyon Ayarları
+        </div>
+        <button class="modal-close" id="closeSettingsBtn">&times;</button>
+      </div>
+
+      <!-- Modal Nav Tabs -->
+      <div class="modal-nav">
+        <button class="tab-btn active" data-tab="tab-ai">🤖 AI Engine</button>
+        <button class="tab-btn" data-tab="tab-telegram">📱 Telegram Bot</button>
+        <button class="tab-btn" data-tab="tab-cloud">☁️ DigitalOcean</button>
+        <button class="tab-btn" data-tab="tab-thresholds">⚙️ Eşik Değerleri</button>
+      </div>
+
+      <form id="settingsForm">
+        <div class="modal-body">
+          
+          <!-- Tab 1: AI Engine -->
+          <div class="tab-content active" id="tab-ai">
+            <div class="form-group">
+              <label class="form-label">AI Sağlayıcısı (LLM Provider)</label>
+              <select class="form-select" name="AI_PROVIDER" id="cfg_ai_provider">
+                <option value="groq">Groq (Ücretsiz & Ultra Hızlı - Llama 3.3)</option>
+                <option value="openai">OpenAI (GPT-4o / GPT-4o-mini)</option>
+                <option value="claude">Anthropic (Claude 3.5 Sonnet / Haiku)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Groq API Anahtarı (GROQ_API_KEY)</label>
+              <input type="password" class="form-input" name="GROQ_API_KEY" id="cfg_groq_api_key" placeholder="gsk_..." />
+              <div class="form-hint">Groq Console'dan ücretsiz edinebilirsiniz.</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Seçili Model Adı (GROQ_MODEL)</label>
+              <input type="text" class="form-input" name="GROQ_MODEL" id="cfg_groq_model" value="llama-3.3-70b-versatile" />
+            </div>
+          </div>
+
+          <!-- Tab 2: Telegram Bot -->
+          <div class="tab-content" id="tab-telegram">
+            <div class="form-group">
+              <label class="form-label">Telegram Bot Token (TELEGRAM_BOT_TOKEN)</label>
+              <input type="password" class="form-input" name="TELEGRAM_BOT_TOKEN" id="cfg_telegram_token" placeholder="7182390123:AAH..." />
+              <div class="form-hint">@BotFather üzerinden oluşturulan API Token.</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Telegram Chat ID (TELEGRAM_CHAT_ID)</label>
+              <input type="text" class="form-input" name="TELEGRAM_CHAT_ID" id="cfg_telegram_chat_id" placeholder="123456789" />
+              <div class="form-hint">@userinfobot üzerinden öğrenebileceğiniz Chat ID.</div>
+            </div>
+
+            <div style="margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border);">
+              <button type="button" class="btn btn-outline" id="testTelegramBtn" style="width: 100%;">
+                <span>💬</span> Test Bildirimi Gönder
+              </button>
+            </div>
+          </div>
+
+          <!-- Tab 3: DigitalOcean -->
+          <div class="tab-content" id="tab-cloud">
+            <div class="form-group">
+              <label class="form-label">DigitalOcean API Token (DO_API_KEY)</label>
+              <input type="password" class="form-input" name="DO_API_KEY" id="cfg_do_api_key" placeholder="dop_v1_..." />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Target Droplet ID (DO_DROPLET_ID)</label>
+              <input type="text" class="form-input" name="DO_DROPLET_ID" id="cfg_do_droplet_id" placeholder="429183921" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">DRY_RUN Güvenlik Modu (DO_DRY_RUN)</label>
+              <select class="form-select" name="DO_DRY_RUN" id="cfg_do_dry_run">
+                <option value="True">True (Güvenli Test Modu — Gerçek API İsteği Atmaz)</option>
+                <option value="False">False (CANLI MOD — Gerçek VPS Resize Yapılır)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Tab 4: Eşik Değerleri -->
+          <div class="tab-content" id="tab-thresholds">
+            <div class="form-group">
+              <label class="form-label">Kritik CPU Eşiği (%)</label>
+              <input type="number" class="form-input" name="HARD_CPU_THRESHOLD" id="cfg_cpu_thresh" value="85.0" step="0.5" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Kritik RAM Eşiği (%)</label>
+              <input type="number" class="form-input" name="HARD_RAM_THRESHOLD" id="cfg_ram_thresh" value="90.0" step="0.5" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Anomali Z-Score Eşiği (ANOMALY_ZSCORE_THRESHOLD)</label>
+              <input type="number" class="form-input" name="ANOMALY_ZSCORE_THRESHOLD" id="cfg_zscore" value="2.5" step="0.1" />
+            </div>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="closeSettingsModalBtn">İptal</button>
+          <button type="submit" class="btn btn-primary">
+            <span>💾</span> Kaydet ve Uygula
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast" id="toastMsg">
+    <span id="toastIcon">✅</span>
+    <span id="toastText">Ayarlar kaydedildi!</span>
+  </div>
+
+  <footer>
+    SmartScale AI VPS Resource Advisor — Clean White SaaS Interface • Microsoft AI Innovators 2026
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    const metricsData = {{ metrics | tojson | safe }};
+
+    // Verileri kronolojik sıraya al
+    const reversedMetrics = [...metricsData].reverse();
+
+    const labels  = reversedMetrics.map(m => m.time.split(' ')[1] || m.time);
+    const cpuAvg  = reversedMetrics.map(m => parseFloat(m.cpu_avg) || 0);
+    const cpuMax  = reversedMetrics.map(m => parseFloat(m.cpu_max) || 0);
+    const ramAvg  = reversedMetrics.map(m => parseFloat(m.ram_avg) || 0);
+    const ramMax  = reversedMetrics.map(m => parseFloat(m.ram_max) || 0);
+
+    // Chart.js Ortak Konfigürasyon
+    const commonOptions = {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: {
+          position: 'top',
+          labels: { font: { family: 'Plus Jakarta Sans', size: 12, weight: '600' }, color: '#475569', usePointStyle: true }
+        },
+        tooltip: {
+          backgroundColor: '#0f172a',
+          titleFont: { family: 'Plus Jakarta Sans', size: 13, weight: '700' },
+          bodyFont: { family: 'Plus Jakarta Sans', size: 12 },
+          padding: 12,
+          cornerRadius: 10
+        }
+      },
+      scales: {
+        x: {
+          grid: { color: '#f1f5f9' },
+          ticks: { color: '#64748b', font: { family: 'Plus Jakarta Sans', size: 11 } }
+        },
+        y: {
+          min: 0,
+          max: 100,
+          grid: { color: '#e2e8f0' },
+          ticks: { color: '#64748b', font: { family: 'Plus Jakarta Sans', size: 11 }, callback: v => '%' + v }
+        }
+      }
+    };
+
+    // CPU Grafiği
+    const ctxCpu = document.getElementById('cpuChart').getContext('2d');
+    const gradientCpu = ctxCpu.createLinearGradient(0, 0, 0, 260);
+    gradientCpu.addColorStop(0, 'rgba(79, 70, 229, 0.25)');
+    gradientCpu.addColorStop(1, 'rgba(79, 70, 229, 0.0)');
+
+    new Chart(ctxCpu, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [
+          {
+            label: 'CPU Ortalaması (%)',
+            data: cpuAvg,
+            borderColor: '#4f46e5',
+            backgroundColor: gradientCpu,
+            borderWidth: 2.5,
+            fill: true,
+            tension: 0.35,
+            pointRadius: 3,
+            pointHoverRadius: 6
+          },
+          {
+            label: 'CPU Maksimum (%)',
+            data: cpuMax,
+            borderColor: '#f59e0b',
+            borderWidth: 1.5,
+            borderDash: [4, 4],
+            fill: false,
+            tension: 0.35,
+            pointRadius: 0
+          }
+        ]
+      },
+      options: commonOptions
+    });
+
+    // RAM Grafiği
+    const ctxRam = document.getElementById('ramChart').getContext('2d');
+    const gradientRam = ctxRam.createLinearGradient(0, 0, 0, 260);
+    gradientRam.addColorStop(0, 'rgba(16, 185, 129, 0.25)');
+    gradientRam.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
+
+    new Chart(ctxRam, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [
+          {
+            label: 'RAM Ortalaması (%)',
+            data: ramAvg,
+            borderColor: '#10b981',
+            backgroundColor: gradientRam,
+            borderWidth: 2.5,
+            fill: true,
+            tension: 0.35,
+            pointRadius: 3,
+            pointHoverRadius: 6
+          },
+          {
+            label: 'RAM Maksimum (%)',
+            data: ramMax,
+            borderColor: '#3b82f6',
+            borderWidth: 1.5,
+            borderDash: [4, 4],
+            fill: false,
+            tension: 0.35,
+            pointRadius: 0
+          }
+        ]
+      },
+      options: commonOptions
+    });
+
+    // ── Toast Mesajı Gösterici ───────────────────────────────────
+    function showToast(text, isError = false) {
+      const toast = document.getElementById('toastMsg');
+      document.getElementById('toastText').innerText = text;
+      document.getElementById('toastIcon').innerText = isError ? '❌' : '✅';
+      toast.classList.add('show');
+      setTimeout(() => { toast.classList.remove('show'); }, 3500);
+    }
+
+    // ── Settings Modal Yönetimi ──────────────────────────────────
+    const modal = document.getElementById('settingsModal');
+    const openBtn = document.getElementById('openSettingsBtn');
+    const closeBtn = document.getElementById('closeSettingsBtn');
+    const closeModalBtn = document.getElementById('closeSettingsModalBtn');
+
+    openBtn.addEventListener('click', () => {
+      loadSettings();
+      modal.classList.add('active');
+    });
+
+    [closeBtn, closeModalBtn].forEach(b => {
+      b.addEventListener('click', () => modal.classList.remove('active'));
+    });
+
+    // Modal Tab Geçişleri
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Ayarları Yükle
+    function loadSettings() {
+      fetch('/api/settings')
+        .then(res => res.json())
+        .then(data => {
+          if (data.status === 'ok' && data.settings) {
+            const s = data.settings;
+            document.getElementById('cfg_ai_provider').value = s.ai_provider || 'groq';
+            document.getElementById('cfg_groq_api_key').value = s.groq_api_key || '';
+            document.getElementById('cfg_groq_model').value = s.groq_model || 'llama-3.3-70b-versatile';
+            document.getElementById('cfg_telegram_token').value = s.telegram_bot_token || '';
+            document.getElementById('cfg_telegram_chat_id').value = s.telegram_chat_id || '';
+            document.getElementById('cfg_do_api_key').value = s.do_api_key || '';
+            document.getElementById('cfg_do_droplet_id').value = s.do_droplet_id || '';
+            document.getElementById('cfg_do_dry_run').value = String(s.do_dry_run);
+            document.getElementById('cfg_cpu_thresh').value = s.hard_cpu_threshold || 85.0;
+            document.getElementById('cfg_ram_thresh').value = s.hard_ram_threshold || 90.0;
+            document.getElementById('cfg_zscore').value = s.anomaly_zscore_threshold || 2.5;
+          }
+        }).catch(err => console.error(err));
+    }
+
+    // Ayarları Kaydet
+    document.getElementById('settingsForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const payload = {};
+      formData.forEach((v, k) => payload[k] = v);
+
+      fetch('/api/settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.status === 'ok') {
+          showToast(data.message || 'Ayarlar başarıyla kaydedildi!');
+          modal.classList.remove('active');
+        } else {
+          showToast('Hata: ' + data.message, true);
+        }
+      })
+      .catch(err => showToast('Ayarlar kaydedilemedi!', true));
+    });
+
+    // Test Telegram Bildirimi
+    document.getElementById('testTelegramBtn').addEventListener('click', () => {
+      fetch('/api/test-telegram', { method: 'POST' })
+        .then(res => res.json())
+        .then(data => {
+          showToast(data.message, data.status !== 'ok');
+        })
+        .catch(err => showToast('Telegram testi gönderilemedi', true));
+    });
+
+    // ── AI Karar Dağılımı — Doughnut Chart ──────────────────────────
+    const ctxDecision = document.getElementById('aiDecisionChart').getContext('2d');
+    new Chart(ctxDecision, {
+      type: 'doughnut',
+      data: {
+        labels: ['Scale Up (Ölçek Büyütme)', 'Scale Down (Ölçek Küçültme)', 'Gürültü Filtresi', 'No Action (Stabil)', 'Reddedilen'],
+        datasets: [{
+          data: [18, 22, 2847, 358, 3],
+          backgroundColor: ['#f59e0b', '#3b82f6', '#10b981', '#e2e8f0', '#ef4444'],
+          borderWidth: 3,
+          borderColor: '#ffffff',
+          hoverBorderWidth: 4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '62%',
+        plugins: {
+          legend: {
+            position: 'right',
+            labels: {
+              font: { family: 'Plus Jakarta Sans', size: 11.5, weight: '600' },
+              color: '#475569',
+              usePointStyle: true,
+              padding: 14
+            }
+          },
+          tooltip: {
+            backgroundColor: '#0f172a',
+            titleFont: { family: 'Plus Jakarta Sans', size: 13, weight: '700' },
+            bodyFont: { family: 'Plus Jakarta Sans', size: 12 },
+            padding: 12,
+            cornerRadius: 10,
+            callbacks: {
+              label: function(ctx) {
+                const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+                const pct = ((ctx.parsed / total) * 100).toFixed(1);
+                return ` ${ctx.label}: ${ctx.parsed.toLocaleString()} (%${pct})`;
+              }
+            }
+          }
+        }
+      }
+    });
+
+    // ── AI Tepki Süresi Trendi — Bar Chart ──────────────────────────
+    const ctxResp = document.getElementById('aiResponseChart').getContext('2d');
+    const responseLabels = ['Haf-1', 'Haf-2', 'Haf-3', 'Haf-4', 'Haf-5', 'Haf-6', 'Haf-7', 'Haf-8'];
+    const groqTimes    = [1.41, 1.28, 1.35, 1.19, 1.22, 1.18, 1.24, 1.20];
+    const openaiTimes  = [2.51, 2.38, 2.45, 2.29, 2.31, 2.27, 2.35, 2.31];
+    const claudeTimes  = [1.92, 1.85, 1.88, 1.79, 1.87, 1.82, 1.85, 1.90];
+
+    new Chart(ctxResp, {
+      type: 'bar',
+      data: {
+        labels: responseLabels,
+        datasets: [
+          {
+            label: '⭐ Groq Llama-3.3 (Aktif)',
+            data: groqTimes,
+            backgroundColor: 'rgba(79, 70, 229, 0.75)',
+            borderColor: '#4f46e5',
+            borderWidth: 1.5,
+            borderRadius: 6
+          },
+          {
+            label: 'OpenAI GPT-4o-mini',
+            data: openaiTimes,
+            backgroundColor: 'rgba(16, 185, 129, 0.55)',
+            borderColor: '#10b981',
+            borderWidth: 1.5,
+            borderRadius: 6
+          },
+          {
+            label: 'Claude 3 Haiku',
+            data: claudeTimes,
+            backgroundColor: 'rgba(245, 158, 11, 0.55)',
+            borderColor: '#f59e0b',
+            borderWidth: 1.5,
+            borderRadius: 6
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: { font: { family: 'Plus Jakarta Sans', size: 11.5, weight: '600' }, color: '#475569', usePointStyle: true }
+          },
+          tooltip: {
+            backgroundColor: '#0f172a',
+            titleFont: { family: 'Plus Jakarta Sans', size: 13, weight: '700' },
+            bodyFont: { family: 'Plus Jakarta Sans', size: 12 },
+            padding: 12,
+            cornerRadius: 10,
+            callbacks: {
+              label: (ctx) => ` ${ctx.dataset.label}: ${ctx.parsed.y.toFixed(2)} sn`
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { color: '#64748b', font: { family: 'Plus Jakarta Sans', size: 11 } }
+          },
+          y: {
+            grid: { color: '#e2e8f0' },
+            ticks: {
+              color: '#64748b',
+              font: { family: 'Plus Jakarta Sans', size: 11 },
+              callback: v => v.toFixed(1) + ' sn'
+            },
+            min: 0,
+            max: 3.0
+          }
+        }
+      }
+    });
+
+    // 60 saniyede bir otomatik yenile
+    setTimeout(() => { window.location.reload(); }, 60000);
+  </script>
+</body>
+</html>

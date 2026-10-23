@@ -33,6 +33,15 @@ def render_overview(profile, period):
     validate_profile(profile)
     person = presenter()
     context = read('portfolio/internship-context.json')
+    publication_review = read('evidence/publication-review.yaml')
+    publication_note = (
+        'Both contributors approved publication of this static portfolio on 23 October 2026. '
+        'Program participation and certificate identities are contributor-confirmed; '
+        'issuer authentication remains independently unverified.'
+        if publication_review.get('approved')
+        else 'This independently authored archive is not cleared for publication. '
+        'Affiliation and disclosure details remain in the evidence review.'
+    )
     work = read('portfolio/technical-work.json')['work']
     cards = '\n'.join(f'<a class="work-tile" href="# {w["id"]}"><small>{escape(w["technologies"])}</small><h3>{escape(w["title"])}</h3><p>{escape(w["problem"])}</p><span>Explore implementation ↓</span></a>'.replace('# ', '#') for w in work)
     sections = []
@@ -71,7 +80,7 @@ Python handles collection, policy and orchestration. SQLite keeps metric and eve
 
 The [daily journal](timeline.md) covers **29 June–28 July 2026**. Select a date to open its technical focus and source walkthrough. The [project report](project.md) connects the components into a complete system, including architecture, validation and limitations.
 
-<details class="scope-note"><summary>Dates, authorship and publication status</summary><p>No contemporaneous activity records within the selected window were supplied. Calendar topics organize a later source review and do not establish daily accomplishments. Task ownership remains unverified at module level. Mustafa is named in historical Git authorship; the selected presenter is {escape(person['name'])}. Presentation identity does not establish sole authorship or individual module ownership. This independently authored archive is not cleared for publication. Affiliation and disclosure details remain in the evidence review.</p></details>
+<details class="scope-note"><summary>Dates, authorship and publication status</summary><p>No contemporaneous activity records within the selected window were supplied. Calendar topics organize a later source review and do not establish daily accomplishments. Task ownership remains unverified at module level. Mustafa is named in historical Git authorship; the selected presenter is {escape(person['name'])}. Presentation identity does not establish sole authorship or individual module ownership. {publication_note}</p></details>
 
 [Detailed policy analysis](case-studies/telemetry-policy.md) · [Contribution records](contributors.md) · [Evidence review](audit.md) · [Personal site editions](personal-editions.md) · [Reuse this format](reuse.md)
 '''

@@ -11,8 +11,8 @@
     },
     "mustafa": {
       "name": "Mustafa Şenoğlu",
-      "github": null,
-      "identity_source": "Historical Git author strings preserved separately; display spelling confirmed by the user. GitHub account remains unknown.",
+      "github": "mmustafasenoglu",
+      "identity_source": "Confirmed by Mustafa Senoglu in the deployment chat on 2026-10-23.",
       "historical_commits": 2,
       "activity_ownership": [],
       "historical_git_author_name": "Mustafa Senoglu",

@@ -1,5 +1,6 @@
 site_name: SmartScale | Engineering Portfolio
-site_description: Independently authored SmartScale portfolio · draft review
+site_description: Independently authored SmartScale engineering portfolio
+site_url: https://ai-innovators.algoforge.com.tr/
 use_directory_urls: true
 theme:
   name: material
